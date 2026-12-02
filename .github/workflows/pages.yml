@@ -29,8 +29,6 @@ jobs:
             worlds-site/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm --dir worlds-site install --frozen-lockfile
-      - run: pnpm test
-      - run: pnpm --dir worlds-site test
       - name: Check Pages configuration
         id: pages
         if: github.event_name != 'pull_request'
@@ -59,6 +57,8 @@ jobs:
           NODE
       - run: pnpm build
       - run: pnpm run check:dist
+      - run: pnpm test
+      - run: pnpm --dir worlds-site test
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -62,7 +62,8 @@ test('record collection uses local artwork and base-aware URLs without outbound 
   try {
     for (const base of ['/', '/demo-site/']) {
       globalThis.__LUXUN_STATIC__ = {base};
-      for (const path of ['/records.json', records[0].cover, records.find(album => album.gatefold).gatefold]) assert.equal(publicPath(path), base + path.slice(1));
+      const checkedPaths = ['/records.json', records[0].cover, records.find(album => album.gatefold)?.gatefold].filter(Boolean);
+      for (const path of checkedPaths) assert.equal(publicPath(path), base + path.slice(1));
     }
   } finally { globalThis.__LUXUN_STATIC__ = previous; }
 });

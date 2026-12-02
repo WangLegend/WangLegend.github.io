@@ -8,6 +8,7 @@ import {randomUUID} from 'node:crypto';
 import {createApp} from '../server/index.mjs';
 
 test('local spring VIP Manager displays full amounts but manages through the autumn session',async t=>{
+ if(!existsSync(new URL('../../integrations/vip-manager/dist/index.html',import.meta.url))){t.skip('local vip-manager build not present in CI');return;}
  const dir=await mkdtemp(path.join(tmpdir(),'luxun-vip-integration-'));
  for(const folder of ['data','content','public','dist'])await mkdir(path.join(dir,folder));
  const server=createApp({dataDir:path.join(dir,'data'),contentDir:path.join(dir,'content'),publicDir:path.join(dir,'public'),distDir:path.join(dir,'dist')});

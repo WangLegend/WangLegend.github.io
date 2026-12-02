@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.astro/
+.generated/
+.frontend-check/
+dist/
+.cache/
+*.log
+src/generated/
+.env*
+backups/
+.maintenance/
+runtime/
+playwright-output/
+worlds-site/data/
+*.sqlite*

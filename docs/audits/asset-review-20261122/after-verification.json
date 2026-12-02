@@ -1,0 +1,871 @@
+{
+  "checkedAt": "2026-11-22T04:36:14.000Z",
+  "desktopSilver": [
+    {
+      "alt": "流光之间",
+      "box": {
+        "bottom": 339.3110046386719,
+        "height": 208.9537353515625,
+        "left": 10.400336265563965,
+        "right": 367.04181575775146,
+        "top": 130.35726928710938,
+        "width": 356.6414794921875,
+        "x": 10.400336265563965,
+        "y": 130.35726928710938
+      },
+      "loaded": true,
+      "ratioError": 0.0011280315848842817,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+    },
+    {
+      "alt": "水下图",
+      "box": {
+        "bottom": 107.70916748046876,
+        "height": 214.2603759765625,
+        "left": 75.06585693359375,
+        "right": 406.06243896484375,
+        "top": -106.55120849609376,
+        "width": 330.99658203125,
+        "x": 75.06585693359375,
+        "y": -106.55120849609376
+      },
+      "loaded": true,
+      "ratioError": 0.004995907638780883,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+    },
+    {
+      "alt": "水中特写",
+      "box": {
+        "bottom": 277.2635803222656,
+        "height": 235.66786193847656,
+        "left": 387.63629150390625,
+        "right": 798.0016479492188,
+        "top": 41.59571838378906,
+        "width": 410.3653564453125,
+        "x": 387.63629150390625,
+        "y": 41.59571838378906
+      },
+      "loaded": true,
+      "ratioError": 0.004852013585638026,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+    },
+    {
+      "alt": "海边白裙",
+      "box": {
+        "bottom": 78.52335357666016,
+        "height": 195.47036743164065,
+        "left": 761.9273681640625,
+        "right": 1095.5611572265625,
+        "top": -116.94701385498048,
+        "width": 333.6337890625,
+        "x": 761.9273681640625,
+        "y": -116.94701385498048
+      },
+      "loaded": true,
+      "ratioError": 0.0006038647342994086,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+    },
+    {
+      "alt": "钢琴图",
+      "box": {
+        "bottom": 483.8167114257813,
+        "height": 195.47036743164065,
+        "left": 754.6171264648438,
+        "right": 1088.2508544921875,
+        "top": 288.3463439941406,
+        "width": 333.63372802734375,
+        "x": 754.6171264648438,
+        "y": 288.3463439941406
+      },
+      "loaded": true,
+      "ratioError": 0.0006038647342994086,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+    },
+    {
+      "alt": "白玫瑰",
+      "box": {
+        "bottom": 525.0662841796875,
+        "height": 157.00244140625,
+        "left": 356.263671875,
+        "right": 629.83349609375,
+        "top": 368.0638427734375,
+        "width": 273.56982421875,
+        "x": 356.263671875,
+        "y": 368.0638427734375
+      },
+      "loaded": true,
+      "ratioError": 0.003881533228484724,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+    }
+  ],
+  "mobileSilver": [
+    {
+      "alt": "流光之间",
+      "box": {
+        "bottom": 809.7920532226562,
+        "height": 147.77154541015625,
+        "left": 5.146052837371826,
+        "right": 257.3539385795593,
+        "top": 662.0205078125,
+        "width": 252.2078857421875,
+        "x": 5.146052837371826,
+        "y": 662.0205078125
+      },
+      "loaded": true,
+      "ratioError": 0.006394884092725928,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+    },
+    {
+      "alt": "水下图",
+      "box": {
+        "bottom": 350.830078125,
+        "height": 152.16014099121094,
+        "left": 17.475135803222656,
+        "right": 252.52484893798828,
+        "top": 198.66993713378903,
+        "width": 235.0497131347656,
+        "x": 17.475135803222656,
+        "y": 198.66993713378903
+      },
+      "loaded": true,
+      "ratioError": 0.004735115250136701,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+    },
+    {
+      "alt": "水中特写",
+      "box": {
+        "bottom": 657.638916015625,
+        "height": 178.30905151367188,
+        "left": 28.514057159423828,
+        "right": 338.9859199523926,
+        "top": 479.3298645019531,
+        "width": 310.47186279296875,
+        "x": 28.514057159423828,
+        "y": 479.3298645019531
+      },
+      "loaded": true,
+      "ratioError": 0.0025690430314708745,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+    },
+    {
+      "alt": "海边白裙",
+      "box": {
+        "bottom": 471.2984924316406,
+        "height": 138.81570434570312,
+        "left": 125.2887191772461,
+        "right": 362.2112655639648,
+        "top": 332.4827880859375,
+        "width": 236.92254638671875,
+        "x": 125.2887191772461,
+        "y": 332.4827880859375
+      },
+      "loaded": true,
+      "ratioError": 0.0008481764206955678,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+    },
+    {
+      "alt": "钢琴图",
+      "box": {
+        "bottom": 964.9951782226562,
+        "height": 147.7716064453125,
+        "left": 110.14604949951172,
+        "right": 362.3539352416992,
+        "top": 817.2235717773438,
+        "width": 252.2078857421875,
+        "x": 110.14604949951172,
+        "y": 817.2235717773438
+      },
+      "loaded": true,
+      "ratioError": 0.006394884092725928,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+    },
+    {
+      "alt": "白玫瑰",
+      "box": {
+        "bottom": 1110.529296875,
+        "height": 126.02728271484376,
+        "left": 28.949785232543945,
+        "right": 248.55021858215332,
+        "top": 984.5020141601562,
+        "width": 219.60043334960935,
+        "x": 28.949785232543945,
+        "y": 984.5020141601562
+      },
+      "loaded": true,
+      "ratioError": 0.007872042288018744,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+    }
+  ],
+  "mobileTravel": [
+    {
+      "alt": "车站走廊",
+      "box": {
+        "bottom": 182.79205322265625,
+        "height": 147.77157592773438,
+        "left": 5.146052837371826,
+        "right": 257.3539385795593,
+        "top": 35.020477294921875,
+        "width": 252.2078857421875,
+        "x": 5.146052837371826,
+        "y": 35.020477294921875
+      },
+      "loaded": true,
+      "ratioError": 0.006394884092725928,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/ac05e4c0760e41dc.webp"
+    },
+    {
+      "alt": "雪地",
+      "box": {
+        "bottom": -301.6054992675781,
+        "height": 126.72650146484376,
+        "left": 17.69710922241211,
+        "right": 252.30288314819336,
+        "top": -428.3320007324219,
+        "width": 234.60577392578125,
+        "x": 17.69710922241211,
+        "y": -428.3320007324219
+      },
+      "loaded": true,
+      "ratioError": 0.0005837290053136712,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/adc183049e70f7c6.webp"
+    },
+    {
+      "alt": "香港街头",
+      "box": {
+        "bottom": 30.513885498046875,
+        "height": 178.18402099609375,
+        "left": 28.515146255493164,
+        "right": 338.98487281799316,
+        "top": -147.67013549804688,
+        "width": 310.4697265625,
+        "x": 28.515146255493164,
+        "y": -147.67013549804688
+      },
+      "loaded": true,
+      "ratioError": 0.0013336171956279674,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/5adc3d8c1002ff6b.webp"
+    },
+    {
+      "alt": "樱花树下",
+      "box": {
+        "bottom": -155.70150756835938,
+        "height": 138.81570434570312,
+        "left": 125.2887191772461,
+        "right": 362.2112655639648,
+        "top": -294.5172119140625,
+        "width": 236.92254638671875,
+        "x": 125.2887191772461,
+        "y": -294.5172119140625
+      },
+      "loaded": true,
+      "ratioError": 0.0008481764206955678,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/bdea6ad3f4e0de27.webp"
+    },
+    {
+      "alt": "湖边亭子",
+      "box": {
+        "bottom": 337.88580322265625,
+        "height": 147.6622314453125,
+        "left": 110.14796447753906,
+        "right": 362.35205078125,
+        "top": 190.22357177734375,
+        "width": 252.20408630371097,
+        "x": 110.14796447753906,
+        "y": 190.22357177734375
+      },
+      "loaded": true,
+      "ratioError": 0.0051594582568830205,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/ae86250218ad1b75.webp"
+    }
+  ],
+  "narrowTravel": [
+    {
+      "alt": "车站走廊",
+      "box": {
+        "bottom": 155.99371337890625,
+        "height": 120.1749267578125,
+        "left": 4.179423809051514,
+        "right": 209.30494260787964,
+        "top": 35.81878662109375,
+        "width": 205.12551879882812,
+        "x": 4.179423809051514,
+        "y": 35.81878662109375
+      },
+      "loaded": true,
+      "ratioError": 0.000983284169125076,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/ac05e4c0760e41dc.webp"
+    },
+    {
+      "alt": "雪地",
+      "box": {
+        "bottom": -324.8887939453125,
+        "height": 103.06619262695312,
+        "left": 14.393688201904297,
+        "right": 205.20005416870117,
+        "top": -427.9549865722656,
+        "width": 190.80636596679688,
+        "x": 14.393688201904297,
+        "y": -427.9549865722656
+      },
+      "loaded": true,
+      "ratioError": 0.004892672094744643,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/adc183049e70f7c6.webp"
+    },
+    {
+      "alt": "香港街头",
+      "box": {
+        "bottom": -2.250213623046875,
+        "height": 144.92144775390625,
+        "left": 23.18295669555664,
+        "right": 275.6920509338379,
+        "top": -147.17166137695312,
+        "width": 252.50909423828125,
+        "x": 23.18295669555664,
+        "y": -147.17166137695312
+      },
+      "loaded": true,
+      "ratioError": 0.00596355822354977,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/5adc3d8c1002ff6b.webp"
+    },
+    {
+      "alt": "樱花树下",
+      "box": {
+        "bottom": -180.87338256835935,
+        "height": 112.89385986328124,
+        "left": 101.92040252685548,
+        "right": 294.61083221435547,
+        "top": -293.7672424316406,
+        "width": 192.6904296875,
+        "x": 101.92040252685548,
+        "y": -293.7672424316406
+      },
+      "loaded": true,
+      "ratioError": 0.00524109014675056,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/bdea6ad3f4e0de27.webp"
+    },
+    {
+      "alt": "湖边亭子",
+      "box": {
+        "bottom": 311.11871337890625,
+        "height": 120.0968017578125,
+        "left": 89.6026611328125,
+        "right": 294.7254638671875,
+        "top": 191.02191162109375,
+        "width": 205.122802734375,
+        "x": 89.6026611328125,
+        "y": 191.02191162109375
+      },
+      "loaded": true,
+      "ratioError": 0.0002521416667178311,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/travel/ae86250218ad1b75.webp"
+    }
+  ],
+  "tabletSilver": [
+    {
+      "alt": "流光之间",
+      "box": {
+        "bottom": 146.32373046875,
+        "height": 293.5537109375,
+        "left": 10.21444034576416,
+        "right": 511.2542963027954,
+        "top": -147.22998046875,
+        "width": 501.0398559570313,
+        "x": 10.21444034576416,
+        "y": -147.22998046875
+      },
+      "loaded": true,
+      "ratioError": 0.0016044925792217946,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+    },
+    {
+      "alt": "水下图",
+      "box": {
+        "bottom": -643.0074462890625,
+        "height": 302.28192138671875,
+        "left": 34.71735382080078,
+        "right": 501.6732864379883,
+        "top": -945.2893676757812,
+        "width": 466.9559326171875,
+        "x": 34.71735382080078,
+        "y": -945.2893676757812
+      },
+      "loaded": true,
+      "ratioError": 0.0018393623543837556,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+    },
+    {
+      "alt": "水中特写",
+      "box": {
+        "bottom": -107.4766845703125,
+        "height": 354.2341613769531,
+        "left": 56.641727447509766,
+        "right": 673.4364051818848,
+        "top": -461.7108459472656,
+        "width": 616.794677734375,
+        "x": 56.641727447509766,
+        "y": -461.7108459472656
+      },
+      "loaded": true,
+      "ratioError": 0.001614987080103214,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+    },
+    {
+      "alt": "海边白裙",
+      "box": {
+        "bottom": -439.409912109375,
+        "height": 275.77392578125,
+        "left": 248.9195251464844,
+        "right": 719.5961303710938,
+        "top": -715.183837890625,
+        "width": 470.6766052246094,
+        "x": 248.9195251464844,
+        "y": -715.183837890625
+      },
+      "loaded": true,
+      "ratioError": 0.0008547008547008517,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+    },
+    {
+      "alt": "钢琴图",
+      "box": {
+        "bottom": 413.85498046875,
+        "height": 293.5537109375,
+        "left": 218.8394470214844,
+        "right": 719.8793334960938,
+        "top": 120.30126953125,
+        "width": 501.0398864746094,
+        "x": 218.8394470214844,
+        "y": 120.30126953125
+      },
+      "loaded": true,
+      "ratioError": 0.0016044925792217946,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+    },
+    {
+      "alt": "白玫瑰",
+      "box": {
+        "bottom": 659.6583251953125,
+        "height": 250.379150390625,
+        "left": 57.50727844238281,
+        "right": 493.7740020751953,
+        "top": 409.2791748046875,
+        "width": 436.2667236328125,
+        "x": 57.50727844238281,
+        "y": 409.2791748046875
+      },
+      "loaded": true,
+      "ratioError": 0.001235425835842907,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+    }
+  ],
+  "wideSilver": [
+    {
+      "alt": "流光之间",
+      "box": {
+        "bottom": 538.8113403320312,
+        "height": 259.1226806640625,
+        "left": 596.3722534179688,
+        "right": 1038.627685546875,
+        "top": 279.68865966796875,
+        "width": 442.25543212890625,
+        "x": 596.3722534179688,
+        "y": 279.68865966796875
+      },
+      "loaded": true,
+      "ratioError": 0.0009107468123863428,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+    },
+    {
+      "alt": "水下图",
+      "box": {
+        "bottom": 212.77312469482425,
+        "height": 265.7025146484375,
+        "left": 668.2738037109375,
+        "right": 1078.7261962890625,
+        "top": -52.92938995361328,
+        "width": 410.452392578125,
+        "x": 668.2738037109375,
+        "y": -52.92938995361328
+      },
+      "loaded": true,
+      "ratioError": 0.0020216415066200977,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+    },
+    {
+      "alt": "水中特写",
+      "box": {
+        "bottom": 446.3763885498047,
+        "height": 292.2528076171875,
+        "left": 1060.064453125,
+        "right": 1568.935546875,
+        "top": 154.1235809326172,
+        "width": 508.87109375,
+        "x": 1060.064453125,
+        "y": 154.1235809326172
+      },
+      "loaded": true,
+      "ratioError": 0.003129890453833939,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+    },
+    {
+      "alt": "海边白裙",
+      "box": {
+        "bottom": 176.07755279541016,
+        "height": 242.40509033203125,
+        "left": 1520.6385498046875,
+        "right": 1934.3614501953125,
+        "top": -66.3275375366211,
+        "width": 413.722900390625,
+        "x": 1520.6385498046875,
+        "y": -66.3275375366211
+      },
+      "loaded": true,
+      "ratioError": 0.0029239766081872176,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+    },
+    {
+      "alt": "钢琴图",
+      "box": {
+        "bottom": 740.3900146484375,
+        "height": 242.405029296875,
+        "left": 1520.6385498046875,
+        "right": 1934.3614501953125,
+        "top": 497.9849853515625,
+        "width": 413.722900390625,
+        "x": 1520.6385498046875,
+        "y": 497.9849853515625
+      },
+      "loaded": true,
+      "ratioError": 0.0029239766081872176,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+    },
+    {
+      "alt": "白玫瑰",
+      "box": {
+        "bottom": 775.9644775390625,
+        "height": 194.694580078125,
+        "left": 1018.8775634765624,
+        "right": 1358.1224365234375,
+        "top": 581.2698974609375,
+        "width": 339.244873046875,
+        "x": 1018.8775634765624,
+        "y": 581.2698974609375
+      },
+      "loaded": true,
+      "ratioError": 0.001235425835842907,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+    }
+  ],
+  "autumnOrdinary": [
+    {
+      "loaded": true,
+      "ratioError": 0.0006948063227376622,
+      "src": "/media/autumn/easter-egg/62820a3218ea767d.webp"
+    },
+    {
+      "loaded": true,
+      "ratioError": 0.00027020110789977014,
+      "src": "/media/autumn/easter-egg/7438b6e9768c4b2f.webp"
+    },
+    {
+      "loaded": true,
+      "ratioError": 0.0008126507234725855,
+      "src": "/media/autumn/easter-egg/153fc0b64be1a3d3.webp"
+    },
+    {
+      "loaded": true,
+      "ratioError": 0.0005564074933687158,
+      "src": "/media/autumn/easter-egg/c3c7e8944c048b58.webp"
+    },
+    {
+      "loaded": true,
+      "ratioError": 0,
+      "src": "/media/autumn/easter-egg/64203fecf47d8375.webp"
+    }
+  ],
+  "moon": {
+    "fit": "contain",
+    "frame": [
+      348,
+      232
+    ],
+    "natural": [
+      2560,
+      1707
+    ]
+  },
+  "springAbout": {
+    "fit": "contain",
+    "frame": [
+      435,
+      245
+    ],
+    "natural": [
+      2560,
+      1440
+    ]
+  },
+  "artwork": [
+    {
+      "route": "/autumn/about",
+      "images": [
+        {
+          "fit": "contain",
+          "frame": [
+            647,
+            404
+          ],
+          "loaded": true,
+          "natural": [
+            2400,
+            1500
+          ],
+          "src": "/media/autumn/image-1.webp"
+        }
+      ]
+    },
+    {
+      "route": "/autumn/projects",
+      "images": [
+        {
+          "fit": "contain",
+          "frame": [
+            780,
+            488
+          ],
+          "loaded": true,
+          "natural": [
+            2400,
+            1500
+          ],
+          "src": "/media/autumn/image-2.webp"
+        }
+      ]
+    },
+    {
+      "route": "/winter/archive",
+      "images": [
+        {
+          "fit": "contain",
+          "frame": [
+            780,
+            433
+          ],
+          "loaded": true,
+          "natural": [
+            2560,
+            1420
+          ],
+          "src": "/media/winter/library/83a83f6e12e3c729.webp"
+        }
+      ]
+    },
+    {
+      "route": "/winter/guestbook",
+      "images": [
+        {
+          "fit": "contain",
+          "frame": [
+            780,
+            545
+          ],
+          "loaded": true,
+          "natural": [
+            2400,
+            1676
+          ],
+          "src": "/media/winter/image-4.webp"
+        }
+      ]
+    },
+    {
+      "route": "/winter/notes",
+      "images": [
+        {
+          "fit": "contain",
+          "frame": [
+            780,
+            585
+          ],
+          "loaded": true,
+          "natural": [
+            2400,
+            1799
+          ],
+          "src": "/media/winter/image-5.webp"
+        }
+      ]
+    }
+  ],
+  "mobileAutumn": [
+    {
+      "loaded": true,
+      "ratioError": 0.0008134893032050172,
+      "src": "/media/autumn/easter-egg/62820a3218ea767d.webp",
+      "width": 295
+    },
+    {
+      "loaded": true,
+      "ratioError": 0.002150025406504108,
+      "src": "/media/autumn/easter-egg/7438b6e9768c4b2f.webp",
+      "width": 139
+    },
+    {
+      "loaded": true,
+      "ratioError": 0.0038696890394088745,
+      "src": "/media/autumn/easter-egg/153fc0b64be1a3d3.webp",
+      "width": 139
+    },
+    {
+      "loaded": true,
+      "ratioError": 0.002150025406504108,
+      "src": "/media/autumn/easter-egg/c3c7e8944c048b58.webp",
+      "width": 139
+    },
+    {
+      "loaded": true,
+      "ratioError": 0,
+      "src": "/media/autumn/easter-egg/64203fecf47d8375.webp",
+      "width": 139
+    }
+  ],
+  "staticSecret": true,
+  "staticSilver": [
+    {
+      "alt": "海边白裙",
+      "box": {
+        "bottom": 565.3826904296875,
+        "height": 208.95376586914065,
+        "left": 15.414328575134276,
+        "right": 372.05577754974365,
+        "top": 356.4289245605469,
+        "width": 356.6414489746094,
+        "x": 15.414328575134276,
+        "y": 356.4289245605469
+      },
+      "loaded": true,
+      "ratioError": 0.0011280315848842817,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+    },
+    {
+      "alt": "钢琴图",
+      "box": {
+        "bottom": 307.03704833984375,
+        "height": 189.8422393798828,
+        "left": 76.49976348876953,
+        "right": 407.0701370239258,
+        "top": 117.19480895996094,
+        "width": 330.57037353515625,
+        "x": 76.49976348876953,
+        "y": 117.19480895996094
+      },
+      "loaded": true,
+      "ratioError": 0.0006038647342994086,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+    },
+    {
+      "alt": "白玫瑰",
+      "box": {
+        "bottom": 502.0304565429687,
+        "height": 235.51165771484375,
+        "left": 390.77685546875,
+        "right": 801.1395263671875,
+        "top": 266.518798828125,
+        "width": 410.3626708984375,
+        "x": 390.77685546875,
+        "y": 266.518798828125
+      },
+      "loaded": true,
+      "ratioError": 0.0016885507723443105,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+    },
+    {
+      "alt": "流光之间",
+      "box": {
+        "bottom": 302.4581985473633,
+        "height": 195.47036743164065,
+        "left": 763.453369140625,
+        "right": 1097.087158203125,
+        "top": 106.98783111572266,
+        "width": 333.6337890625,
+        "x": 763.453369140625,
+        "y": 106.98783111572266
+      },
+      "loaded": true,
+      "ratioError": 0.0006038647342994086,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+    },
+    {
+      "alt": "水下图",
+      "box": {
+        "bottom": 734.7034301757812,
+        "height": 219.87738037109375,
+        "left": 759.8589477539062,
+        "right": 1094.3450927734375,
+        "top": 514.8260498046875,
+        "width": 334.48614501953125,
+        "x": 759.8589477539062,
+        "y": 514.8260498046875
+      },
+      "loaded": true,
+      "ratioError": 0.004995907638780883,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+    },
+    {
+      "alt": "水中特写",
+      "box": {
+        "bottom": 735.051513671875,
+        "height": 157.11181640625,
+        "left": 358.35552978515625,
+        "right": 631.92724609375,
+        "top": 577.939697265625,
+        "width": 273.57171630859375,
+        "x": 358.35552978515625,
+        "y": 577.939697265625
+      },
+      "loaded": true,
+      "ratioError": 0.005116959064327631,
+      "sceneAreaRetained": 100,
+      "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+    }
+  ]
+}

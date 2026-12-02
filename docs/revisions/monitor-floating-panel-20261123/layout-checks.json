@@ -1,0 +1,20 @@
+{
+  "before": {
+    "frameHeight": 720,
+    "pageHeight": 2335,
+    "panelTop": 1010.1875
+  },
+  "desktop": {
+    "opacity": "1",
+    "overflow": false,
+    "pageHeight": 1381,
+    "panelTop": 293.75
+  },
+  "mobile": {
+    "width": 390,
+    "panelTop": 253.1875,
+    "backgroundAlpha": 0.94,
+    "overflow": false
+  },
+  "iframeAutoHeight": false
+}

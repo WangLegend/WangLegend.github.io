@@ -1,0 +1,18 @@
+{
+  "desktop": {
+    "cards": 9,
+    "scrollHeight": 1246,
+    "clientHeight": 1246,
+    "cardAlpha": 0.25
+  },
+  "mobile": {
+    "cardBackground": "rgba(255, 255, 255, 0.25)",
+    "cards": 9,
+    "clientHeight": 3018,
+    "scrollHeight": 3018,
+    "headerHeight": 76,
+    "horizontalOverflow": false,
+    "panelTop": 84,
+    "scrolling": "no"
+  }
+}

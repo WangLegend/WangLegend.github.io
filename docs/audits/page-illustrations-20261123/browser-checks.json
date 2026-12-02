@@ -1,0 +1,320 @@
+[
+  {
+    "route": "autumn/articles",
+    "background": "rgb(219, 214, 209)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/autumn/image-3.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "ARTICLES\n\n文字与片刻\n全部标签 1\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\n全部分类\n网络与桌面工具\nRSS\n01\n2026-11-21\n全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Windows 主机路由\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\nSELECTED ENTRY\n全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Wi",
+    "width": 1280
+  },
+  {
+    "route": "spring/memberships",
+    "background": "rgb(72, 89, 98)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/spring/library/74070895c33aa6bc.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "",
+    "width": 1280
+  },
+  {
+    "route": "winter/notes",
+    "background": "rgb(249, 249, 250)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/winter/image-5.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "NOTES\n\n日子，慢慢写\n全部标签 0\nRSS\n∅\n这一页还很安静\n\n已发布的内容会按照日期出现在这里。",
+    "width": 1280
+  },
+  {
+    "route": "spring/monitor",
+    "background": "rgb(36, 54, 73)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/spring/library/5354a95c73112922.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": true,
+    "text": "MONITOR\n\n服务探针\n\n服务器的私人状态入口。\n\n这是站长的私人面板\n\n监测配置与主机信息仅在登录后读取。\n\n管理员登录",
+    "width": 1280
+  },
+  {
+    "route": "autumn/knowledge",
+    "background": "rgb(16, 26, 35)",
+    "image": null,
+    "knowledge": {
+      "pieces": 2,
+      "position": "absolute",
+      "width": 652.859375
+    },
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "BETWEEN THE CROWD AND THE QUIET\n\nPERSONAL KNOWLEDGE / INDEX\n\n把理解，\n慢慢留在这里。\n\n目录对外开放，正文默认私密；标记为公开的笔记可以直接阅读。\n\n—\n查找知识条目\n全部条目 1\n站点说明\n站点说明\n私密\n知识库维护说明\n知识库 · 维护\n维护知识库 →\n∅\n从目录里，选一篇笔记\n\n按真实问题整理分类、标签和关联笔记；在后台新建，正文默认私密。",
+    "width": 1280
+  },
+  {
+    "route": "spring/archive",
+    "background": "rgb(36, 54, 73)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/spring/library/5354a95c73112922.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 1280
+  },
+  {
+    "route": "summer/archive",
+    "background": "rgb(16, 83, 97)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/summer/opening/873533860658922f.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 1280
+  },
+  {
+    "route": "autumn/archive",
+    "background": "rgb(97, 76, 68)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/autumn/image-1.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 1280
+  },
+  {
+    "route": "autumn/projects",
+    "background": "rgb(97, 76, 68)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/autumn/image-1.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 1280
+  },
+  {
+    "route": "winter/archive",
+    "background": "rgb(21, 35, 54)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/winter/library/83a83f6e12e3c729.webp",
+      "width": 1265
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 1265,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 1280
+  },
+  {
+    "route": "autumn/articles",
+    "background": "rgb(219, 214, 209)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/autumn/image-3.webp",
+      "width": 375
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 375,
+    "privatePanel": false,
+    "text": "ARTICLES\n\n文字与片刻\n全部标签 1\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\n全部分类\n网络与桌面工具\nRSS\n01\n2026-11-21\n全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Windows 主机路由\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\nSELECTED ENTRY\n全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Wi",
+    "width": 390
+  },
+  {
+    "route": "spring/memberships",
+    "background": "rgb(72, 89, 98)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/spring/library/74070895c33aa6bc.webp",
+      "width": 375
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 375,
+    "privatePanel": false,
+    "text": "",
+    "width": 390
+  },
+  {
+    "route": "winter/notes",
+    "background": "rgb(249, 249, 250)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/winter/image-5.webp",
+      "width": 375
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 375,
+    "privatePanel": false,
+    "text": "NOTES\n\n日子，慢慢写\n全部标签 0\nRSS\n∅\n这一页还很安静\n\n已发布的内容会按照日期出现在这里。",
+    "width": 390
+  },
+  {
+    "route": "spring/monitor",
+    "background": "rgb(36, 54, 73)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/spring/library/5354a95c73112922.webp",
+      "width": 375
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 375,
+    "privatePanel": true,
+    "text": "MONITOR\n\n服务探针\n\n服务器的私人状态入口。\n\n这是站长的私人面板\n\n监测配置与主机信息仅在登录后读取。\n\n管理员登录",
+    "width": 390
+  },
+  {
+    "route": "autumn/knowledge",
+    "background": "rgb(16, 26, 35)",
+    "image": null,
+    "knowledge": {
+      "pieces": 2,
+      "position": "relative",
+      "width": 315
+    },
+    "overflow": false,
+    "pageWidth": 375,
+    "privatePanel": false,
+    "text": "BETWEEN THE CROWD AND THE QUIET\n\nPERSONAL KNOWLEDGE / INDEX\n\n把理解，\n慢慢留在这里。\n\n目录对外开放，正文默认私密；标记为公开的笔记可以直接阅读。\n\n—\n查找知识条目\n全部条目 1\n站点说明\n站点说明\n私密\n知识库维护说明\n知识库 · 维护\n维护知识库 →\n∅\n从目录里，选一篇笔记\n\n按真实问题整理分类、标签和关联笔记；在后台新建，正文默认私密。",
+    "width": 390
+  },
+  {
+    "route": "spring/archive",
+    "background": "rgb(36, 54, 73)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/spring/library/5354a95c73112922.webp",
+      "width": 390
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 390,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 390
+  },
+  {
+    "route": "summer/archive",
+    "background": "rgb(16, 83, 97)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/summer/opening/873533860658922f.webp",
+      "width": 390
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 390,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 390
+  },
+  {
+    "route": "autumn/archive",
+    "background": "rgb(97, 76, 68)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/autumn/image-1.webp",
+      "width": 390
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 390,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 390
+  },
+  {
+    "route": "autumn/projects",
+    "background": "rgb(97, 76, 68)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/autumn/image-1.webp",
+      "width": 390
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 390,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 390
+  },
+  {
+    "route": "winter/archive",
+    "background": "rgb(21, 35, 54)",
+    "image": {
+      "border": "0px",
+      "loaded": true,
+      "src": "/media/winter/library/83a83f6e12e3c729.webp",
+      "width": 390
+    },
+    "knowledge": null,
+    "overflow": false,
+    "pageWidth": 390,
+    "privatePanel": false,
+    "text": "返回首页",
+    "width": 390
+  }
+]

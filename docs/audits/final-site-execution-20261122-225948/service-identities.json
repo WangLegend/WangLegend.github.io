@@ -1,0 +1,12 @@
+{
+  "4321": {
+    "identity": "luxun-public-preview-v1",
+    "root": "c2474aaa90ec8bd69893"
+  },
+  "4322": {
+    "identity": "luxun-maintenance-v1",
+    "root": "c2474aaa90ec8bd69893"
+  },
+  "expected": "c2474aaa90ec8bd69893",
+  "tokenPatternFound": false
+}

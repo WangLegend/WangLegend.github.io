@@ -1,0 +1,93 @@
+{
+  "origin": "http://127.0.0.1:4323",
+  "checks": [
+    {
+      "route": "/posts/one-manuscript/",
+      "buttons": [],
+      "headings": [
+        "一篇手稿，如何成为网站里的文章",
+        "为什么多留一层 JSON",
+        "变量在构建时落定",
+        "展开看看手稿的结构",
+        "公式也保留自己的含义",
+        "这篇帖子实际检查什么"
+      ],
+      "ids": [
+        "为什么多留一层-json",
+        "变量在构建时落定",
+        "展开看看手稿的结构",
+        "公式也保留自己的含义",
+        "这篇帖子实际检查什么"
+      ],
+      "title": "一篇手稿，如何成为网站里的文章 · 陆循"
+    },
+    {
+      "route": "/404.html",
+      "buttons": [],
+      "headings": [
+        "这一页，走散了"
+      ],
+      "ids": [
+        "codex-agent-overlay-root"
+      ],
+      "title": "这一页，走散了 — 陆循"
+    },
+    {
+      "route": "/summer/photos/",
+      "buttons": [
+        "装饰画廊",
+        "芙琳娜空间"
+      ],
+      "headings": [
+        "画廊"
+      ],
+      "ids": [
+        "main",
+        "codex-agent-overlay-root"
+      ],
+      "title": "夏日重现 — 陆循"
+    },
+    {
+      "route": "/spring/memberships/",
+      "buttons": [],
+      "headings": [
+        "订阅备忘录",
+        "账本还很轻"
+      ],
+      "ids": [
+        "main",
+        "codex-agent-overlay-root"
+      ],
+      "title": "未闻花名 — 陆循"
+    },
+    {
+      "route": "/autumn/knowledge/",
+      "buttons": [
+        "全部条目 1",
+        "站点说明",
+        "站点说明 私密知识库维护说明知识库 · 维护"
+      ],
+      "headings": [
+        "把理解，慢慢留在这里。",
+        "从目录里，选一篇笔记"
+      ],
+      "ids": [
+        "main",
+        "codex-agent-overlay-root"
+      ],
+      "title": "只有我不存在的城市 — 陆循"
+    },
+    {
+      "route": "/autumn/admin/",
+      "buttons": [],
+      "headings": [
+        "公开只读站点"
+      ],
+      "ids": [
+        "main",
+        "codex-agent-overlay-root"
+      ],
+      "title": "只有我不存在的城市 — 陆循"
+    }
+  ]
+}

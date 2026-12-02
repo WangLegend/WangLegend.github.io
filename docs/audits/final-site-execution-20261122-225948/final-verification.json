@@ -1,0 +1,522 @@
+{
+  "createdAt": "2026-11-22T15:12:13.826Z",
+  "sourceFilesChecked": 174,
+  "guides": 8,
+  "sourceChanges": [],
+  "revisionChanges": [],
+  "libraryChanges": [],
+  "mediaChanges": [],
+  "distChanges": [],
+  "screenshotCount": 48,
+  "styleRecords": 48,
+  "missingStyles": [],
+  "loadingRecords": [],
+  "localImagesNotReady": [
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://gx404.com/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://sakuraovo.site/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://nyachen.cn/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.sufine.top/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://traveritas.is-a.dev/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.ivean.com/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://stacktao.cn/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://my-website-kallka.vercel.app/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://blog.eigentime.org/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://gx404.com/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://sakuraovo.site/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://nyachen.cn/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.sufine.top/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://traveritas.is-a.dev/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.ivean.com/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://stacktao.cn/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://my-website-kallka.vercel.app/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-1280x800",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://blog.eigentime.org/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://gx404.com/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://sakuraovo.site/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://nyachen.cn/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.sufine.top/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://traveritas.is-a.dev/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.ivean.com/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://stacktao.cn/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://my-website-kallka.vercel.app/favicon.ico"
+    },
+    {
+      "name": "4313-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://blog.eigentime.org/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://gx404.com/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://sakuraovo.site/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://nyachen.cn/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.sufine.top/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://traveritas.is-a.dev/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.ivean.com/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://stacktao.cn/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://my-website-kallka.vercel.app/favicon.ico"
+    },
+    {
+      "name": "4321-autumn-friends-390x844",
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://blog.eigentime.org/favicon.ico"
+    }
+  ],
+  "http": [
+    {
+      "url": "http://127.0.0.1:4313/autumn/friends",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/autumn/friends",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/winter",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/winter",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/spring/memberships",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/spring/memberships",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/summer/photos",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/summer/photos",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/spring/archive",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/spring/archive",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/summer/archive",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/summer/archive",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/autumn/archive",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/autumn/archive",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/winter/archive",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/winter/archive",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/autumn/articles",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4313/autumn/articles",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/autumn/friends/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/autumn/friends/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/winter/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/winter/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/spring/memberships/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/spring/memberships/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/summer/photos/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/summer/photos/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/spring/archive/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/spring/archive/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/summer/archive/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/summer/archive/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/autumn/archive/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/autumn/archive/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/winter/archive/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/winter/archive/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/autumn/articles/",
+      "method": "GET",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://127.0.0.1:4321/autumn/articles/",
+      "method": "HEAD",
+      "status": 200,
+      "location": null
+    }
+  ]
+}

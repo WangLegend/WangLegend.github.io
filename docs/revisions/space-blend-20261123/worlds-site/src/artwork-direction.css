@@ -1,0 +1,52 @@
+/* Shared image treatments and the four approved seasonal directions. */
+.site-shell.world-spring{--paper:#fbf4f6;--panel:#f6e9ee;--ink:#493740;--muted:#886d79;--line:#ddc5cf;--accent:#a45c7d;--accent-soft:#f0dbe5;--radius:14px}
+.site-shell.world-summer{--paper:#eef6f1;--panel:#e0eee7;--ink:#24453d;--muted:#617e73;--line:#c0d8cc;--accent:#39836d;--accent-soft:#d2e8dc;--radius:6px}
+.site-shell.world-autumn{--paper:#0b171c;--panel:#12252b;--ink:#d9e9e7;--muted:#8da9aa;--line:#29454a;--accent:#6dc6ba;--accent-soft:#183a3c;--title:var(--sans);--radius:2px;--shadow:0 16px 45px #030a0d55}
+.site-shell.world-winter{--paper:#eef3f7;--panel:#e2eaf2;--ink:#304555;--muted:#6d8394;--line:#c2d0df;--accent:#668da8;--accent-soft:#dce8f3;--radius:9px}
+.site-shell{background:var(--paper);color:var(--ink);min-height:100svh}
+.site-shell.world-autumn .site-header,.site-shell.world-autumn .site-footer{color:var(--ink);border-color:var(--line)}
+.site-shell.world-autumn:not(.page-home) .site-header{background:var(--paper)}
+.site-shell.world-autumn .page-shell{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 160px;background-position:0 100px}
+.site-shell.world-autumn :is(.panel,.entry-preview,.autumn-reading-page,.knowledge-locked,.knowledge-entries>button,.knowledge-search input,.form-grid input,.form-grid textarea){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:2px}
+.site-shell.world-autumn :is(.knowledge-header p,.knowledge-locked p,.knowledge-directory button,.knowledge-related button){color:var(--muted)}
+.site-shell.world-autumn .page-head h1{font-family:var(--sans);letter-spacing:.025em;font-weight:500}
+.site-shell.world-autumn .entry.active{background:var(--accent-soft)}
+.site-shell.world-autumn .knowledge-directory nav button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.site-shell.world-autumn .site-footer{background:var(--paper)}
+
+.artwork{--art-back:var(--panel);--art-edge:var(--line);--art-line:var(--line);--art-shadow:#10282b;--art-ink:var(--ink);margin:0;min-width:0;color:var(--art-ink)}
+.artwork .artwork-surface{position:relative;isolation:isolate;padding:clamp(5px,.65vw,9px);overflow:hidden;border:1px solid var(--art-line);border-radius:6px;background:var(--art-back);box-shadow:0 14px 35px -22px color-mix(in srgb,var(--art-shadow) 65%,transparent)}
+.artwork .artwork-surface:before{content:"";position:absolute;inset:-25px;z-index:-1;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(24px);opacity:.24;transform:scale(1.08)}
+.artwork .artwork-surface img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;opacity:1;border:0;border-radius:2px}
+.artwork figcaption{margin-top:9px;font:11px/1.6 var(--sans);color:var(--muted)}
+.artwork-fade .artwork-surface{padding:0;border:0;box-shadow:none;border-radius:0;mask-image:linear-gradient(#000 75%,transparent);background:none}
+.about-text-only{max-width:720px;padding:20px 0 70px}
+.about-text-only .about-copy{padding:0;background:none;border:0;max-width:650px}
+.about-text-only .about-copy h2{margin:0 0 35px}
+.about-text-only .about-copy p{line-height:2.2}
+.world-spring .spring-home.pigment{background:radial-gradient(ellipse at 70% 30%,#f1dbe8a0,transparent 52%),#fbf2f6;color:#634858}
+.world-spring .spring-home.pigment .spring-function-list a{color:#634858;background:#f7e6ee80;border-color:#b984a34d}
+.world-spring .spring-home.pigment .welcome-script,.world-spring .spring-home.pigment .spring-motto{color:#865d75}
+
+.friend-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 18px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:23px;overflow:hidden}
+.friend-avatar>img{position:absolute;inset:8px;width:28px;height:28px;object-fit:contain;border-radius:3px}
+.friend-avatar>span{line-height:1}
+.friend-avatar:has(img.is-loaded)>span{opacity:0}
+.world-autumn .friend-card .friend-avatar{display:grid;border-radius:2px}
+.article-body img{height:auto;max-width:100%;background:var(--art-back,var(--panel));padding:8px;border:1px solid var(--art-line,var(--line));box-shadow:0 15px 30px -23px var(--art-shadow,var(--ink));border-radius:4px}
+.friend-avatar>img{opacity:0}.friend-avatar>img.is-loaded{opacity:1}
+.site-shell .winter-entry-ledger>header{display:none}
+.site-shell.world-autumn .page-label,.site-shell.world-autumn .filter-row button,.site-shell.world-autumn .friend-number{color:var(--muted)}
+
+.space-header{justify-content:flex-end}
+.quiet-space{position:relative;min-height:calc(100svh - 140px);display:grid;place-items:center;padding:40px 0 80px}
+.quiet-space>.artwork{width:min(100%,1000px)}
+.space-return{display:flex;align-items:center;gap:12px;position:absolute;bottom:20px;left:0}
+.membership-portrait{width:min(900px,90%);margin:25px auto 35px}
+.membership-title{display:flex;gap:12px;align-items:center;font-size:28px}
+.autumn-article-opening{max-width:1000px;margin:35px auto 20px;mask-image:linear-gradient(#000 85%,transparent)}
+.autumn-article-opening .artwork-surface{background:var(--panel);border-radius:2px}
+.world-winter .winter-scene{position:relative;height:auto;overflow:hidden;border-radius:12px;background:#1f2746}
+.world-winter .winter-scene>img{display:block;width:100%;height:auto;object-fit:contain;opacity:1}
+.world-winter .winter-scene>div{position:absolute;left:5%;bottom:5%;color:#fff;text-shadow:0 2px 8px #000,0 0 28px #000}
+@media(max-width:760px){.membership-portrait{width:88%;max-width:430px;margin:18px auto}.world-winter .winter-scene h2{font-size:25px}.world-winter .winter-scene p{font-size:10px}.world-winter .winter-scene>div{bottom:3%}.quiet-space{min-height:70svh}}

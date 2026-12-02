@@ -1,0 +1,6 @@
+{
+  "ProcessId": 31112,
+  "CommandLine": "\"C:\\Users\\Wang\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe\" server/app.mjs",
+  "WorkingDirectory": "E:\\个站\\worlds-site\\",
+  "ReadOnlyProbe": true
+}

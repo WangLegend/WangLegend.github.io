@@ -1,0 +1,8 @@
+{
+  "pid": 11744,
+  "executable": "C:\\Users\\Wang\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "workingDirectory": "E:\\个站\\worlds-site",
+  "arguments": "server/app.mjs",
+  "buildRun": false,
+  "startedAt": "2026-11-22T23:08:54.2839872+08:00"
+}

@@ -1,0 +1,59 @@
+13:09:06 [types] Generated 56ms
+13:09:06 [build] output: "static"
+13:09:06 [build] mode: "static"
+13:09:06 [build] directory: E:\个站\.generated\build-stage\
+13:09:06 [build] Collecting build info...
+13:09:06 [build] ✓ Completed in 101ms.
+13:09:06 [build] Building static entrypoints...
+13:09:07 [vite] ✓ built in 307ms
+13:09:07 [vite] ✓ built in 452ms
+13:09:07 [build] Rearranging server assets...
+
+ generating static routes 
+13:09:07   ├─ /404.html (+19ms) 
+13:09:07   ├─ /content.json (+12ms) 
+13:09:07   ├─ /posts/one-manuscript/index.html (+21ms) 
+13:09:07   ├─ /robots.txt (+3ms) 
+13:09:07   ├─ /rss/spring.xml (+4ms) 
+13:09:07   ├─ /rss/summer.xml (+2ms) 
+13:09:07   ├─ /rss/autumn.xml (+2ms) 
+13:09:07   ├─ /rss/winter.xml (+1ms) 
+13:09:08   ├─ /rss.xml (+2ms) 
+13:09:08   ├─ /sitemap.xml (+3ms) 
+13:09:08   ├─ /index.html (+5ms) 
+13:09:08   ├─ /spring/index.html (+3ms) 
+13:09:08   ├─ /spring/memberships/index.html (+2ms) 
+13:09:08   ├─ /spring/monitor/index.html (+2ms) 
+13:09:08   ├─ /spring/tools/index.html (+2ms) 
+13:09:08   ├─ /spring/guestbook/index.html (+4ms) 
+13:09:08   ├─ /spring/search/index.html (+2ms) 
+13:09:08   ├─ /spring/archive/index.html (+3ms) 
+13:09:08   ├─ /summer/index.html (+2ms) 
+13:09:08   ├─ /summer/photos/index.html (+2ms) 
+13:09:08   ├─ /summer/guestbook/index.html (+2ms) 
+13:09:08   ├─ /summer/search/index.html (+2ms) 
+13:09:08   ├─ /summer/archive/index.html (+2ms) 
+13:09:08   ├─ /autumn/index.html (+3ms) 
+13:09:08   ├─ /autumn/articles/index.html (+2ms) 
+13:09:08   ├─ /autumn/knowledge/index.html (+2ms) 
+13:09:08   ├─ /autumn/friends/index.html (+2ms) 
+13:09:08   ├─ /autumn/guestbook/index.html (+2ms) 
+13:09:08   ├─ /autumn/search/index.html (+1ms) 
+13:09:08   ├─ /autumn/about/index.html (+1ms) 
+13:09:08   ├─ /autumn/guide/index.html (+1ms) 
+13:09:08   ├─ /autumn/credits/index.html (+1ms) 
+13:09:08   ├─ /autumn/admin/index.html (+3ms) 
+13:09:08   ├─ /autumn/archive/index.html (+1ms) 
+13:09:08   ├─ /autumn/projects/index.html (+1ms) 
+13:09:08   ├─ /winter/index.html (+1ms) 
+13:09:08   ├─ /winter/notes/index.html (+1ms) 
+13:09:08   ├─ /winter/guestbook/index.html (+1ms) 
+13:09:08   ├─ /winter/search/index.html (+1ms) 
+13:09:08   ├─ /winter/archive/index.html (+1ms) 
+13:09:08   ├─ /autumn/read/tailscale-deskflow-global-proxy/index.html (+27ms) 
+13:09:08 ✓ Completed in 238ms.
+
+13:09:08 [build] ✓ Completed in 1.43s.
+13:09:08 [build] 33 page(s) built in 1.53s
+13:09:08 [build] Complete!
+Verified public build promoted to dist. Previous build retained privately in .generated/dist-previous.

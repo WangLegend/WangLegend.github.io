@@ -1,0 +1,20 @@
+---
+import World from '../layouts/World.astro';
+import documents from '../generated/content.json';
+import data from '../generated/site-data.json';
+import {worlds,pathFor} from '../site.mjs';
+import {worldPages,isRetiredPage,isSpace} from '../route-policy.mjs';
+export function getStaticPaths(){
+ const pages=worlds.flatMap(world=>worldPages[world].map(page=>({params:{path:[world,page==='home'?'':page].filter(Boolean).join('/')},props:{world,page}})));
+ for(const doc of documents.filter(d=>d.frontmatter.world&&!isRetiredPage('/'+d.documentId))){
+  const slug=doc.documentId.split('/').at(-1).replace(/-en$/,'');
+  const siblings=documents.filter(d=>d.frontmatter.world===doc.frontmatter.world&&d.documentId.split('/').at(-1).replace(/-en$/,'')===slug);
+  pages.push({params:{path:doc.documentId},props:{world:doc.frontmatter.world,page:'read',doc,siblings}});
+ }
+ return pages;
+}
+const {world,page,doc,siblings}=Astro.props;
+---
+<World world={world} page={page} doc={doc} siblings={siblings}>
+ {isSpace(world,page)?<a href={pathFor(world+'/')}>返回首页</a>:page==='knowledge'?<ul>{data.knowledge.directory.map(entry=><li>{entry.title} · {entry.visibility==='public'?'公开':'私密正文'}</li>)}</ul>:<ul>{documents.filter(d=>d.frontmatter.world===world).map(d=><li><a href={pathFor(d.documentId+'/')}>{d.frontmatter.title}</a></li>)}</ul>}
+</World>

@@ -1,0 +1,20 @@
+---
+import WorldApp from '../WorldApp.jsx';
+import {ArticleBody} from '../components/ArticleBody.mjs';
+import {base,pathFor,urlFor,worldNames} from '../site.mjs';
+const {world='autumn',page='home',doc}=Astro.props;
+const title=doc?.frontmatter.title||worldNames[world];
+const description=doc?.frontmatter.description||'文字、影像与四个世界。';
+const canonical=urlFor(Astro.url.pathname.slice(base.length));
+const siblings=Astro.props.siblings||[];
+function publicNodes(value){if(Array.isArray(value))return value.map(publicNodes);if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,key==='url'&&typeof item==='string'&&item.startsWith('/')&&!item.startsWith('//')?pathFor(item):publicNodes(item)]));return value;}
+---
+<!doctype html><html lang={doc?.frontmatter.lang==='en'?'en':'zh-CN'} data-world={world}>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{title} — 陆循</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content={doc?'article':'website'}/><meta property="og:image" content={urlFor(`media/${world}/${world==='autumn'?'hero-original.jpg':'image-1.webp'}`)}/><link rel="icon" href={pathFor('favicon.svg')}/><link rel="alternate" type="application/rss+xml" title={worldNames[world]} href={pathFor(`rss/${world}.xml`)}/>{siblings.map(s=><link rel="alternate" hreflang={s.frontmatter.lang==='en'?'en':'zh-CN'} href={urlFor(s.documentId+'/')}/>)}
+<script is:inline define:vars={{config:{base,dataUrl:pathFor('site-data.json')}}}>globalThis.__LUXUN_STATIC__=config;</script>
+</head><body>
+<WorldApp client:only="react"><div slot="fallback" style="max-width:760px;margin:5vh auto;padding:24px;line-height:1.9">
+<nav aria-label="四个世界">{Object.keys(worldNames).map(w=><a style="margin-right:20px" href={pathFor(w+'/')}>{worldNames[w]}</a>)}</nav>
+<h1>{title}</h1>{doc?<article><ArticleBody blocks={publicNodes(doc.blocks)}/></article>:<><p>{page==='knowledge'?'知识库目录公开，私密正文仅在本地管理端读取。':'正在打开这个世界。启用 JavaScript 后可体验完整交互。'}</p><slot/></>}
+</div></WorldApp>
+</body></html>

@@ -1,0 +1,339 @@
+{
+  "runTime": "2026-11-20T23:54:41.073Z",
+  "observations": [
+    {
+      "name": "published-empty-title",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "body",
+              "id": "audit/published-empty-title:b0.children0"
+            }
+          ],
+          "id": "audit/published-empty-title:b0"
+        }
+      ]
+    },
+    {
+      "name": "unknown-frontmatter-field",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars",
+        "privateNote"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "body",
+              "id": "audit/unknown-frontmatter-field:b0.children0"
+            }
+          ],
+          "id": "audit/unknown-frontmatter-field:b0"
+        }
+      ]
+    },
+    {
+      "name": "nonfinite-yaml-value",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "body",
+              "id": "audit/nonfinite-yaml-value:b0.children0"
+            }
+          ],
+          "id": "audit/nonfinite-yaml-value:b0"
+        }
+      ],
+      "finiteBeforeSerialization": false,
+      "serializedScore": null
+    },
+    {
+      "name": "orphan-directive-close",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": ":::",
+              "id": "audit/orphan-directive-close:b0.children0"
+            }
+          ],
+          "id": "audit/orphan-directive-close:b0"
+        }
+      ]
+    },
+    {
+      "name": "duplicate-directive-attribute",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars"
+      ],
+      "blocks": [
+        {
+          "type": "details",
+          "summary": [
+            {
+              "type": "text",
+              "value": "Test",
+              "id": "audit/duplicate-directive-attribute:b0.summary0"
+            }
+          ],
+          "open": false,
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Body",
+                  "id": "audit/duplicate-directive-attribute:b0.children0.children0"
+                }
+              ],
+              "id": "audit/duplicate-directive-attribute:b0.children0"
+            }
+          ],
+          "id": "audit/duplicate-directive-attribute:b0"
+        }
+      ]
+    },
+    {
+      "name": "unclosed-frontmatter",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars"
+      ],
+      "blocks": [
+        {
+          "type": "thematicBreak",
+          "id": "audit/unclosed-frontmatter:b0"
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "title: Unclosed\nbody",
+              "id": "audit/unclosed-frontmatter:b1.children0"
+            }
+          ],
+          "id": "audit/unclosed-frontmatter:b1"
+        }
+      ]
+    },
+    {
+      "name": "bound-link-url",
+      "valid": true,
+      "diagnostics": [],
+      "frontmatterKeys": [
+        "title",
+        "description",
+        "layout",
+        "tags",
+        "lang",
+        "status",
+        "vars"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "link",
+              "url": "{{vars.path}}",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "go",
+                  "id": "audit/bound-link-url:b0.children0.children0"
+                }
+              ],
+              "id": "audit/bound-link-url:b0.children0"
+            }
+          ],
+          "id": "audit/bound-link-url:b0"
+        }
+      ]
+    },
+    {
+      "name": "table-node-identifiers",
+      "missingIds": [
+        {
+          "path": "blocks.0.header.0.0",
+          "type": "text"
+        },
+        {
+          "path": "blocks.0.header.1.0",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "draft-in-generated-bundle",
+      "count": 1,
+      "statuses": [
+        "draft"
+      ],
+      "publicEndpointSource": "import documents from '../generated/content.json';\nexport function GET() { return new Response(JSON.stringify(documents, null, 2), {headers: {'Content-Type': 'application/json; charset=utf-8'}}); }\n"
+    }
+  ],
+  "prototypeCompatibility": [
+    {
+      "documentId": "spring/site-guide-en",
+      "valid": true,
+      "diagnosticCodes": [],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "spring/site-guide",
+      "valid": false,
+      "diagnosticCodes": [
+        "E_NODE_UNSUPPORTED",
+        "E_NODE_UNSUPPORTED"
+      ],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "summer/site-guide-en",
+      "valid": true,
+      "diagnosticCodes": [],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "summer/site-guide",
+      "valid": false,
+      "diagnosticCodes": [
+        "E_NODE_UNSUPPORTED",
+        "E_NODE_UNSUPPORTED"
+      ],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "autumn/site-guide-en",
+      "valid": true,
+      "diagnosticCodes": [],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "autumn/site-guide",
+      "valid": false,
+      "diagnosticCodes": [
+        "E_NODE_UNSUPPORTED",
+        "E_NODE_UNSUPPORTED"
+      ],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "winter/site-guide-en",
+      "valid": true,
+      "diagnosticCodes": [],
+      "routeGeneratedByCurrentPostsPage": false
+    },
+    {
+      "documentId": "winter/site-guide",
+      "valid": false,
+      "diagnosticCodes": [
+        "E_NODE_UNSUPPORTED",
+        "E_NODE_UNSUPPORTED"
+      ],
+      "routeGeneratedByCurrentPostsPage": false
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "compiler/index.mjs",
+      "sha256": "ef087d02cdfc9f861471a474998d91b012e54cd99ee1233e68645e5da3cbd195"
+    },
+    {
+      "path": "scripts/build-content.mjs",
+      "sha256": "24d5d881410bf843e9205372868ff4a7121add6a35965aa6dd23f01694156d67"
+    },
+    {
+      "path": "src/components/ArticleBody.mjs",
+      "sha256": "ea76c48dc313c0ea4cc210b12c84ab784c137183a601bbb162f33a1de30154a8"
+    },
+    {
+      "path": "src/pages/content.json.ts",
+      "sha256": "1fd6ee3dcee91514f8ece00e03ffa74f8e6cb66011a529765ceddd28f1e972fd"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "sha256": "a0ee2786cc7122b945cc8a73a64bbaaf0661a2594fabb4c174f86717ecf6dedf"
+    },
+    {
+      "path": "src/pages/posts/[...slug].astro",
+      "sha256": "05fb5b1bd24247de6b3f7dffcde381bd0727461161b8e1fecbb49354de5ee517"
+    },
+    {
+      "path": "package.json",
+      "sha256": "69aaacfe2f76bb38e8dc4a23f9ac41743b2cd0ae916cb35c241f8f449c7c0c47"
+    },
+    {
+      "path": "astro.config.mjs",
+      "sha256": "a06c7b2e71f225f29ad6a593f9203c4b644e477bbc6f396793f41824a1de5908"
+    }
+  ]
+}

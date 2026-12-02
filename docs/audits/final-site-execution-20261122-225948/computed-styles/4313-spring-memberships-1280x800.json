@@ -1,0 +1,172 @@
+{
+  "name": "4313-spring-memberships-1280x800",
+  "capturedAfterBackendRestart": true,
+  "bodyClass": "",
+  "headings": [],
+  "htmlClass": "",
+  "iframes": [
+    {
+      "src": "http://127.0.0.1:4313/spring/vip-manager/",
+      "title": "VIP Manager 订阅看板"
+    }
+  ],
+  "images": [],
+  "language": "zh-CN",
+  "loading": false,
+  "rootVariables": {
+    "ink": "#292620",
+    "paper": "#f6f2eb"
+  },
+  "scrollWidth": 1265,
+  "sheets": [
+    "http://127.0.0.1:4313/assets/index-BVM53vjs.css",
+    "http://127.0.0.1:4313/assets/Knowledge-Cg_Aygm3.css",
+    "http://127.0.0.1:4313/assets/Pages-DyBaKbJE.css"
+  ],
+  "styles": [
+    {
+      "bounds": {
+        "height": 981.390625,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "font": "\"Noto Sans SC\"",
+        "fontSize": "16px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip visible",
+        "transform": "none"
+      },
+      "tag": "HTML"
+    },
+    {
+      "bounds": {
+        "height": 981.390625,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "",
+      "style": {
+        "background": "rgb(246, 242, 235)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip visible",
+        "transform": "none"
+      },
+      "tag": "BODY"
+    },
+    {
+      "bounds": {
+        "height": 92,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "site-header",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "",
+        "boxShadow": "none",
+        "color": "rgb(73, 55, 64)",
+        "display": "flex",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "HEADER"
+    },
+    {
+      "bounds": {
+        "height": 710,
+        "width": 1265,
+        "x": 0,
+        "y": 92
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(73, 55, 64)",
+        "boxShadow": "none",
+        "color": "rgb(73, 55, 64)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "MAIN"
+    },
+    {
+      "bounds": {
+        "height": 710,
+        "width": 1265,
+        "x": 0,
+        "y": 92
+      },
+      "class": "vip-manager-frame",
+      "style": {
+        "background": "rgb(251, 244, 246)",
+        "border": "0px none rgb(73, 55, 64)",
+        "boxShadow": "none",
+        "color": "rgb(73, 55, 64)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IFRAME"
+    },
+    {
+      "bounds": {
+        "height": 99.390625,
+        "width": 1153,
+        "x": 56,
+        "y": 882
+      },
+      "class": "site-footer",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "",
+        "boxShadow": "none",
+        "color": "rgb(136, 109, 121)",
+        "display": "flex",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "12px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "FOOTER"
+    }
+  ],
+  "title": "未闻花名 — 陆循",
+  "url": "http://127.0.0.1:4313/spring/memberships",
+  "viewport": {
+    "height": 800,
+    "width": 1280
+  }
+}

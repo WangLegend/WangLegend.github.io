@@ -1,0 +1,625 @@
+{
+  "createdAt": "2026-11-22T15:13:29.845Z",
+  "files": [
+    {
+      "path": "assets-baseline.json",
+      "bytes": 24762,
+      "sha256": "3c27298c6473ffc2bda82df297541ea4b32e0f70ef7ea884eb5b0a7f097e2947"
+    },
+    {
+      "path": "backend-process-identity.json",
+      "bytes": 244,
+      "sha256": "37ac06e0d6d67b50320083b6b12c07f400714dd5b0e0ef46221d7c3b5f94426c"
+    },
+    {
+      "path": "backend-restored.json",
+      "bytes": 299,
+      "sha256": "129705cd90978c80d537ae3c6e1f04b871631bdff558da60f0ff16c6d481a924"
+    },
+    {
+      "path": "backend-restored.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend-restored.stdout.log",
+      "bytes": 34,
+      "sha256": "3bdf6c0a03a77eb53c7838f695cee9314396483811a77023e05ec686c6787784"
+    },
+    {
+      "path": "backend-stop.json",
+      "bytes": 148,
+      "sha256": "b9807dc4e7f2fc46c31c06c24a2447f3b17a47981e17da053e1c6cf3fccca3be"
+    },
+    {
+      "path": "browser-baseline-complete.json",
+      "bytes": 432334,
+      "sha256": "836f5c99d19953c61e0e2af7c7d66896341dfbbbf925bd8646bcdfc889252a6c"
+    },
+    {
+      "path": "browser-baseline.json",
+      "bytes": 66899,
+      "sha256": "13c570e4e4cce57ba0c9cb3d36e03cf777db58ccb3f7015f1fc1003a6447fef2"
+    },
+    {
+      "path": "computed-styles/4313-autumn-archive-1280x800.json",
+      "bytes": 10894,
+      "sha256": "d2fac2e7bec414be3a436dacc021b08fef7dcb6e38658603ad33749f1269dc79"
+    },
+    {
+      "path": "computed-styles/4313-autumn-archive-390x844.json",
+      "bytes": 10834,
+      "sha256": "16908113ddaf0aa36316c4adebbf2e77874ef3cd704e8f54faad3cedaef661bb"
+    },
+    {
+      "path": "computed-styles/4313-autumn-articles-1280x800.json",
+      "bytes": 10930,
+      "sha256": "fc3bfbb9210c12cbc57cbdd36eb34249df5d4e3ed6471c416af4fff9c2f4d526"
+    },
+    {
+      "path": "computed-styles/4313-autumn-articles-390x844.json",
+      "bytes": 10866,
+      "sha256": "8bbbfcc4e8917be98f71f041d7170fa9a42b73058cfe387d93fc6419390a5efb"
+    },
+    {
+      "path": "computed-styles/4313-autumn-friends-1280x800.json",
+      "bytes": 20079,
+      "sha256": "928b6aa7d994f5c06285cdff169f70a20835f5ea7301e85e5d38777428104598"
+    },
+    {
+      "path": "computed-styles/4313-autumn-friends-390x844.json",
+      "bytes": 20023,
+      "sha256": "5dc8ae2b2467d5e39f4955e9d842ea812b5755e672449c37491b2eb026b7ed94"
+    },
+    {
+      "path": "computed-styles/4313-spring-archive-1280x800.json",
+      "bytes": 6456,
+      "sha256": "094f9bbfb555cc4a17ad45c122d037926d8fce337998d13fad73ebdc02712d7d"
+    },
+    {
+      "path": "computed-styles/4313-spring-archive-390x844.json",
+      "bytes": 6453,
+      "sha256": "29514ea94dd229d1090816666feabbcdc95b2b13130ec9e7a98210e128c9cf64"
+    },
+    {
+      "path": "computed-styles/4313-spring-memberships-1280x800.json",
+      "bytes": 4336,
+      "sha256": "42a8f1dba4188f69e39b2597952c0feaa3d78d7060d480c1670a7a077c720c70"
+    },
+    {
+      "path": "computed-styles/4313-spring-memberships-390x844.json",
+      "bytes": 4327,
+      "sha256": "6ed915648ec52f006fe21bdfe42c51c09aa67b1c9a211da8da621ad0c64ed97c"
+    },
+    {
+      "path": "computed-styles/4313-summer-archive-1280x800.json",
+      "bytes": 8786,
+      "sha256": "8a26f0bdfa2e0cc27c0c9fb7f03ff1cb30c7b953956eefb452e4fe06e6e51b64"
+    },
+    {
+      "path": "computed-styles/4313-summer-archive-390x844.json",
+      "bytes": 8641,
+      "sha256": "69e1198a70bc4e4f861be5a966bed569bdaa6b7d8280d32833a5d33702a33008"
+    },
+    {
+      "path": "computed-styles/4313-summer-photos-1280x800.json",
+      "bytes": 13287,
+      "sha256": "f66b3ac36a3029995586ac6cb3f341d2166b9dcf59abd52ce886262e04fe9671"
+    },
+    {
+      "path": "computed-styles/4313-summer-photos-1440x900.json",
+      "bytes": 13273,
+      "sha256": "33921082116bf291619e829d6c2350d2f646b4caf3ecb56df9920d78ca2aa753"
+    },
+    {
+      "path": "computed-styles/4313-summer-photos-390x844.json",
+      "bytes": 13296,
+      "sha256": "718f29d94881fea52491c6d1331c8306c3642032f7c8f0c2cd706de08d16fe14"
+    },
+    {
+      "path": "computed-styles/4313-winter-1280x800.json",
+      "bytes": 6509,
+      "sha256": "712261a2b0200cca9a1751731f7aecd6a7b101952a6c53ab75341959b7c3179a"
+    },
+    {
+      "path": "computed-styles/4313-winter-390x844.json",
+      "bytes": 6507,
+      "sha256": "4f18d71e6ee8faa446ea8b5bf6743e3ca003c95dec06cb4af1ce3061b452ae1e"
+    },
+    {
+      "path": "computed-styles/4313-winter-844x390.json",
+      "bytes": 6499,
+      "sha256": "46eec6cf33c5cc6a3fa438901300ca66816e54870451a84d17c0eade0b304475"
+    },
+    {
+      "path": "computed-styles/4313-winter-archive-1280x800.json",
+      "bytes": 7018,
+      "sha256": "8a9624f95838ace0304166f68d707ccfd9a413b8e41624d517fb491f7a4ae22d"
+    },
+    {
+      "path": "computed-styles/4313-winter-archive-390x844.json",
+      "bytes": 6981,
+      "sha256": "881fb5c6952bafccc4b1db3700be15394a12719fe8720a1016bb88b20fa1402d"
+    },
+    {
+      "path": "computed-styles/4321-autumn-archive-1280x800.json",
+      "bytes": 10822,
+      "sha256": "47904a756831e8efc406d02a7d160bab81b96caf8030ebc712baaa41d721b714"
+    },
+    {
+      "path": "computed-styles/4321-autumn-archive-390x844.json",
+      "bytes": 10749,
+      "sha256": "3a906720dfc416f15e435ecf423474e884cedc52749df3d675cb993500ab5db0"
+    },
+    {
+      "path": "computed-styles/4321-autumn-articles-1280x800.json",
+      "bytes": 10843,
+      "sha256": "16132da99785f6721120acc73a79961ccdd62e9124cd5f3a0fb01c9586f4118d"
+    },
+    {
+      "path": "computed-styles/4321-autumn-articles-390x844.json",
+      "bytes": 10749,
+      "sha256": "ed8ac45c3b3c287224666169699ba54faca300741948f93f4cf3b67432dd5129"
+    },
+    {
+      "path": "computed-styles/4321-autumn-friends-1280x800.json",
+      "bytes": 20084,
+      "sha256": "4c030ef439ed33f7756b01a46dc46259b1edd711871e1065b804ee383ed642e3"
+    },
+    {
+      "path": "computed-styles/4321-autumn-friends-390x844.json",
+      "bytes": 20016,
+      "sha256": "55f36ff6075ade9e65e7ed63d135200251b19aee7668cc148bf9a0e97bfb6bd6"
+    },
+    {
+      "path": "computed-styles/4321-spring-archive-1280x800.json",
+      "bytes": 6449,
+      "sha256": "4b533abdeb9a22ce4c3b3a8816b18a39714ead622ed0ae200c48b420c2b5f182"
+    },
+    {
+      "path": "computed-styles/4321-spring-archive-390x844.json",
+      "bytes": 5390,
+      "sha256": "7a345dabece994b5857cfe99f6e584f14fa11f379e2b4ad23fab267b4b3c4405"
+    },
+    {
+      "path": "computed-styles/4321-spring-memberships-1280x800.json",
+      "bytes": 4326,
+      "sha256": "29621cc6f23306196f48f74c37d3d962958a8721da84c4e728b29ee19ed360fa"
+    },
+    {
+      "path": "computed-styles/4321-spring-memberships-390x844.json",
+      "bytes": 4325,
+      "sha256": "b8edd66f1f3628f72dbe2f8b05275ddff774f3cef766f401930b8a0c0a2b72e8"
+    },
+    {
+      "path": "computed-styles/4321-summer-archive-1280x800.json",
+      "bytes": 8698,
+      "sha256": "e2b10fe0ef31a6a17afedab21a0fb7e31a224a9d4aa335ec1d69d22aa5f655e5"
+    },
+    {
+      "path": "computed-styles/4321-summer-archive-390x844.json",
+      "bytes": 8542,
+      "sha256": "8d9b85e94cde46a8850de1076963f8c45cfe57eb59a3fd4bc568b9cfbe565e2e"
+    },
+    {
+      "path": "computed-styles/4321-summer-photos-1280x800.json",
+      "bytes": 13262,
+      "sha256": "a3e12d7a3d1da18716a689db77f53d46e4572604b7c738a445caab1ccf52dd75"
+    },
+    {
+      "path": "computed-styles/4321-summer-photos-1440x900.json",
+      "bytes": 13268,
+      "sha256": "af55c934d9ec5dff6acd9828970146e0ca6238e06d9ad5f96d6a9254205d3dff"
+    },
+    {
+      "path": "computed-styles/4321-summer-photos-390x844.json",
+      "bytes": 13205,
+      "sha256": "af00147a1e219abc7fb9eeed14f45b8d4d1a78784848477cc51d9c019057a71f"
+    },
+    {
+      "path": "computed-styles/4321-winter-1280x800.json",
+      "bytes": 6566,
+      "sha256": "30fc1f5b7398e7fba307b2d677ea9dbd8d5cf81f5b5a989ed41de9e659896896"
+    },
+    {
+      "path": "computed-styles/4321-winter-390x844.json",
+      "bytes": 6603,
+      "sha256": "7874ee7605159507b966761846b20727ab4ad8b37e1c7b7e26e740d2deb3bbf5"
+    },
+    {
+      "path": "computed-styles/4321-winter-844x390.json",
+      "bytes": 6554,
+      "sha256": "7e2396a66facd420de305fe8fc92ef02d5f1c4070d243ce6f8140fff26ae54c7"
+    },
+    {
+      "path": "computed-styles/4321-winter-archive-1280x800.json",
+      "bytes": 7032,
+      "sha256": "68e454120d5f08118470d02ee520ef4c70bb4f65b5a78f62791037a3b3779137"
+    },
+    {
+      "path": "computed-styles/4321-winter-archive-390x844.json",
+      "bytes": 7014,
+      "sha256": "9886b16d969c776b13024c9691987177d040687ce42d69103deedeb64a829586"
+    },
+    {
+      "path": "database-snapshots.json",
+      "bytes": 1074,
+      "sha256": "a6bde1557d86be39618a4d18a27acec28513474106f9a5acd008b623e80fd38f"
+    },
+    {
+      "path": "final-verification.json",
+      "bytes": 12735,
+      "sha256": "f5feb5fe6da517ad7b5c353b7cd048cab190bda5c0d51547281fa4fb0ffcc6a6"
+    },
+    {
+      "path": "finalize-baseline.mjs",
+      "bytes": 10142,
+      "sha256": "7448e29643cd8e5d34e34c48127c10625ec691c017ffbcd66df6ec2c41dd7972"
+    },
+    {
+      "path": "friend-shell-4313-1280.json",
+      "bytes": 1134,
+      "sha256": "1bc700096a7ade42b550e84c912f70f36b0deaeaced6e355dbe13cf790fa8d11"
+    },
+    {
+      "path": "friend-shell-4313-390.json",
+      "bytes": 1133,
+      "sha256": "16d6f68dd90a3457a7fca8ce1f82ca14b9007c0fdb1ea3b688ee32f361620a32"
+    },
+    {
+      "path": "friend-shell-4321-1280.json",
+      "bytes": 1100,
+      "sha256": "c0f8047151b693f7132c1ef4cf859fc19029a4722134c3af9f7ef5876b39c77c"
+    },
+    {
+      "path": "friend-shell-4321-390.json",
+      "bytes": 1099,
+      "sha256": "adeaa3ab4593d3cbea53c44999d67f204aacfb66ec731524c5c7dadec07fb465"
+    },
+    {
+      "path": "friend-style-comparison.json",
+      "bytes": 1722,
+      "sha256": "cd455c2521b846eb25e84092251652b45960e90e7f434532f064b66a9f1cb115"
+    },
+    {
+      "path": "maintenance-status-before.json",
+      "bytes": 209,
+      "sha256": "6dc0f0acc01179ad10e8e8f1cb8711a2f5adc6182a9841be5f5f0dcf63696672"
+    },
+    {
+      "path": "memberships-current-dom.txt",
+      "bytes": 2544,
+      "sha256": "fc18eaae16bb2964df9172ec6e87456bbdc34113dfe3901f6e66751d61189446"
+    },
+    {
+      "path": "package-contents.json",
+      "bytes": 322406,
+      "sha256": "6f4d27b95ba264ac28fa0ac02f752692dbdb4a9b8660959d29612d030a3d360d"
+    },
+    {
+      "path": "package-databases-verification.json",
+      "bytes": 391,
+      "sha256": "77f7e2c90c570751e1ac5f7b59cb2bc6ea21e8a085e64c91c9e91a7ed73cf66a"
+    },
+    {
+      "path": "package-private.exit.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "package-private.log",
+      "bytes": 192,
+      "sha256": "b807d2d42f9d1eb059be5d6a4e1a54555b071163cfd48a7191a5ad7aeb72b703"
+    },
+    {
+      "path": "package-verification.json",
+      "bytes": 448,
+      "sha256": "ebbf86d516bb81cdd53fc6eae804ae465907d9d6be685f19b5a5706d64dfe121"
+    },
+    {
+      "path": "revision-verification.json",
+      "bytes": 109,
+      "sha256": "f246f85182bc2dc763df99a2f09aeb7f9ee0a8eb211c653e07ea8e46ebc8f4bf"
+    },
+    {
+      "path": "screenshots/4313-autumn-archive-1280x800.png",
+      "bytes": 104953,
+      "sha256": "5d6c84edf7e98e44e07730c56bef82578370a516cfbe152e3c7b28a5511cfdf5"
+    },
+    {
+      "path": "screenshots/4313-autumn-archive-390x844.png",
+      "bytes": 76076,
+      "sha256": "0436efb3a6262b30497617db3e2856a02f72b1945ee196ed9bf92da8d2994491"
+    },
+    {
+      "path": "screenshots/4313-autumn-articles-1280x800.png",
+      "bytes": 99810,
+      "sha256": "6de0cd69e6b28931a15c9cdc3ca54a77652cdfe4870507777118d92e971ff60f"
+    },
+    {
+      "path": "screenshots/4313-autumn-articles-390x844.png",
+      "bytes": 71458,
+      "sha256": "fd7a9b744a2f436979fe58f4fd264f96e8b4dae9d5994274a4de86c18d0a15d8"
+    },
+    {
+      "path": "screenshots/4313-autumn-friends-1280x800.png",
+      "bytes": 93639,
+      "sha256": "2f3242f60a5d44b99cff641e73c862ff804b46e2709a2d93de401a4f666b16ff"
+    },
+    {
+      "path": "screenshots/4313-autumn-friends-390x844.png",
+      "bytes": 61268,
+      "sha256": "fac018d43a8686e1e5f8a2a8fe792d5ec8aaf3ee782f0937d26ca2aaabdea538"
+    },
+    {
+      "path": "screenshots/4313-spring-archive-1280x800.png",
+      "bytes": 55715,
+      "sha256": "d44ff2d3c8cd1507e2f914b0a91dddabb910ef0eb88998b56e55281485ce89db"
+    },
+    {
+      "path": "screenshots/4313-spring-archive-390x844.png",
+      "bytes": 34922,
+      "sha256": "9c7642183585fae3e3e255184ffc47c58dca1338fa113805c9ce893d2a79bee7"
+    },
+    {
+      "path": "screenshots/4313-spring-memberships-1280x800.png",
+      "bytes": 50363,
+      "sha256": "7b9e88185b84b62665e57136c1a29eb1b5c5fc73921c5e553486b543182dc7ff"
+    },
+    {
+      "path": "screenshots/4313-spring-memberships-390x844.png",
+      "bytes": 32497,
+      "sha256": "08dbd6bd628f797fd1b1e28d303da74c989dc220b0abd107830225923f33ba2d"
+    },
+    {
+      "path": "screenshots/4313-summer-archive-1280x800.png",
+      "bytes": 81552,
+      "sha256": "7fdc82ba900bc94a60965e61168c3551b3fe37fdf38ce49fa058ed3d98c7b32f"
+    },
+    {
+      "path": "screenshots/4313-summer-archive-390x844.png",
+      "bytes": 50708,
+      "sha256": "ffce53fa9f8124986b616f007c1d8e5b53961a4ed1f730cb1ea7027902a139ef"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-1280x800.png",
+      "bytes": 88827,
+      "sha256": "61f9a1f092fa18de1e5769abb15a8ffaca2dd6eca8e0586342800858f12c2f2e"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-1440x900.png",
+      "bytes": 90509,
+      "sha256": "b02b33592d28c223fc5738888425b5d43b85cb6bc6003fc95b528608a54b471e"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-390x844.png",
+      "bytes": 48459,
+      "sha256": "7cb47cb29b2fa179efe507c3b0e1d2ff0b7760eb96edf43a29ef0a5bf2350bac"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-shade-1280x800.png",
+      "bytes": 87033,
+      "sha256": "2d9e986744902e4554fb7c7ccdc1b3d1b7ab839670cccc1d4dfa430985dfec4e"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-shade-390x844.png",
+      "bytes": 27974,
+      "sha256": "e7372cc2d0d76a065bd0d0c7e7fd0495a5318b719cb9b4712f1db52ceeb8e26c"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-silver-1280x800.png",
+      "bytes": 118043,
+      "sha256": "f39f878ddd99572e0b4e0b3ceca13eca07552d9d163ee75e3471aaaf9aa62281"
+    },
+    {
+      "path": "screenshots/4313-summer-photos-silver-390x844.png",
+      "bytes": 68304,
+      "sha256": "2c50ee2224ce73e4bd663f381cee987919242e202076e1a0eccddcac80a026b7"
+    },
+    {
+      "path": "screenshots/4313-winter-1280x800.png",
+      "bytes": 206559,
+      "sha256": "2711fa7ce11f103caa5eaf94df70eb1f96c76744a7924ab7e88b7a76721b55b3"
+    },
+    {
+      "path": "screenshots/4313-winter-390x844.png",
+      "bytes": 80871,
+      "sha256": "fe7ac7cbe3a16d03281912fd05cc2ef2e3447544ad2bf48a11d4273ec79a1aeb"
+    },
+    {
+      "path": "screenshots/4313-winter-844x390.png",
+      "bytes": 135765,
+      "sha256": "131524cee0ff220c2feafa424929c82c833c44391b673bf3438618612b92660a"
+    },
+    {
+      "path": "screenshots/4313-winter-archive-1280x800.png",
+      "bytes": 41592,
+      "sha256": "c436f4c182ef0d53d2b88337e499ce73bba5dd3bfc74fa40afae3cdc6e75ffd1"
+    },
+    {
+      "path": "screenshots/4313-winter-archive-390x844.png",
+      "bytes": 24482,
+      "sha256": "173e73b208343b6451f9e031add16461b39e3a05f468bd8adb452f8bb55f8f9d"
+    },
+    {
+      "path": "screenshots/4321-autumn-archive-1280x800.png",
+      "bytes": 177946,
+      "sha256": "c4a03f666ee7582c644e1707649c7a2873a667fffd20eab9b3b1fc717b72f483"
+    },
+    {
+      "path": "screenshots/4321-autumn-archive-390x844.png",
+      "bytes": 86546,
+      "sha256": "c06441e7fa7460d34cbe9e2e73ad6bca3c1373baac97c1e27d96a774f633b5b4"
+    },
+    {
+      "path": "screenshots/4321-autumn-articles-1280x800.png",
+      "bytes": 172920,
+      "sha256": "70c5b80d48555648073e5891eac05325146fbe6bf31600ee59bd18854254fd17"
+    },
+    {
+      "path": "screenshots/4321-autumn-articles-390x844.png",
+      "bytes": 83364,
+      "sha256": "b731ada1db922d93ebffb0d6dd05b797df5f7eab1bf0f3d8b2955cbcb2966896"
+    },
+    {
+      "path": "screenshots/4321-autumn-friends-1280x800.png",
+      "bytes": 80204,
+      "sha256": "50f1a5752c97475744c89741e48d910c5fa879307554c321db05beeb52c58f64"
+    },
+    {
+      "path": "screenshots/4321-autumn-friends-390x844.png",
+      "bytes": 54769,
+      "sha256": "764df50a7fa9a81dfe93331de1731a290375625badc174cd1524e1545da5dc98"
+    },
+    {
+      "path": "screenshots/4321-spring-archive-1280x800.png",
+      "bytes": 112614,
+      "sha256": "95ca819f65343d753c63e682d38a36db87c05b195eade306dc37a317f4e2ce40"
+    },
+    {
+      "path": "screenshots/4321-spring-archive-390x844.png",
+      "bytes": 65402,
+      "sha256": "1e7df16c7257f523ae84005a6d6a59ba8b5b44aabfb2cc1c3e35b7b469ac9214"
+    },
+    {
+      "path": "screenshots/4321-spring-memberships-1280x800.png",
+      "bytes": 33339,
+      "sha256": "642f40c5910c385266bad0fb34f2a76f6b9f27f4ca6c1324928141a58bd084e5"
+    },
+    {
+      "path": "screenshots/4321-spring-memberships-390x844.png",
+      "bytes": 22034,
+      "sha256": "a91fb4fb3fda74c5964b2dabbbfa6908f4c9a05f2810c442ad75864f6437cad2"
+    },
+    {
+      "path": "screenshots/4321-summer-archive-1280x800.png",
+      "bytes": 235038,
+      "sha256": "dc17989cfa92f2f79fa1e7bd379478790d7f248b427cc358b679cd71f2f174c5"
+    },
+    {
+      "path": "screenshots/4321-summer-archive-390x844.png",
+      "bytes": 136685,
+      "sha256": "2549ff476277c1a9c1647a5a30f80ab226f4b024da470b92e4297e904c904e35"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-1280x800.png",
+      "bytes": 70151,
+      "sha256": "20b9fe105e37efa3a83a3675ef3440324ec8d47ce3d9fcb2bb41599a6395324a"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-1440x900.png",
+      "bytes": 85225,
+      "sha256": "b1264cb3becd0debaf521339c15ca3ab5a24ffc6b576de7ff50610c9ba668e6b"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-390x844.png",
+      "bytes": 34745,
+      "sha256": "281f1d4c010ed5283a37a3bd62f8c658efd06af1b9f93ef7a6de74142b22c6d8"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-shade-1280x800.png",
+      "bytes": 44356,
+      "sha256": "0059b4fa11702f70151e135072c28e3e82e004e7c885e0cf3fe3eb5d11e1d6d3"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-shade-390x844.png",
+      "bytes": 22003,
+      "sha256": "4fc0e2b147a831c3f8187e4ae26952295d913d930b3ba9fc1b85192b38be51db"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-silver-1280x800.png",
+      "bytes": 98810,
+      "sha256": "cb6e99f22ae91ae5ee76fa4f89c8fa3431da61791a940332f8a1e524a3c26eff"
+    },
+    {
+      "path": "screenshots/4321-summer-photos-silver-390x844.png",
+      "bytes": 47575,
+      "sha256": "4c9772f5e710068ff00e7f7d67b26a3a5112a92b7e006a60bc5d23f59173e6ea"
+    },
+    {
+      "path": "screenshots/4321-winter-1280x800.png",
+      "bytes": 154825,
+      "sha256": "74c93dc3bfbb3b35a29205252b52ef3426dbe48b4c95e447e90b9417b6cc1297"
+    },
+    {
+      "path": "screenshots/4321-winter-390x844.png",
+      "bytes": 68087,
+      "sha256": "97154723a76b30bb574e0b54a9b81c21a82f8885fe26fc994765fd883c131cf9"
+    },
+    {
+      "path": "screenshots/4321-winter-844x390.png",
+      "bytes": 90264,
+      "sha256": "1680a5fed714fc96bfdf1794775a6e523aa4896b23cca17128dc7dd6fcfebbdd"
+    },
+    {
+      "path": "screenshots/4321-winter-archive-1280x800.png",
+      "bytes": 70222,
+      "sha256": "dd21645c9e554f7c6d15306885fea5a07a26f806b44ae6c4f5cd8b7b5f3d6b4c"
+    },
+    {
+      "path": "screenshots/4321-winter-archive-390x844.png",
+      "bytes": 68977,
+      "sha256": "7640763b51d7caab1dc759cdf4ac694f14abb821f9b4531016f83dac97f07fa3"
+    },
+    {
+      "path": "screenshots-manifest.json",
+      "bytes": 10366,
+      "sha256": "aaf7b91fa4b44c9689cafa4e1e057ec0265f29b62ac36f498ae74fd18b2ebcf3"
+    },
+    {
+      "path": "service-identities.json",
+      "bytes": 257,
+      "sha256": "6ab9e4df4b8fbd5ed07258eb45f1455fdcd0eaefbe8ae57a5945f5d221f06fde"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 399,
+      "sha256": "ccb889aa7e7a783b595e788a4c580b12f423a3a22b877022dd2cb25adf46cdd0"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 38410,
+      "sha256": "05dcc24ad67336832a60325861688a2e9e3089f1b8793c6d9fcc84a0e92f7080"
+    },
+    {
+      "path": "stage0-files.mjs",
+      "bytes": 5415,
+      "sha256": "1bc376c27e383985abcb094e0e179418e8d986f9f0fa02a96a58cb6f6d897ef8"
+    },
+    {
+      "path": "tests-root.exit.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "tests-root.log",
+      "bytes": 4304,
+      "sha256": "7645950a0de966d2fac15fd1939976440146f7e335834f25045ed9b57a7efd73"
+    },
+    {
+      "path": "tests-worlds.exit.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "tests-worlds.log",
+      "bytes": 3967,
+      "sha256": "0a65779717c0dfb54a726693b162934aff3fdfdefbbb22a1e46d55824eef7498"
+    },
+    {
+      "path": "verify-package.ps1",
+      "bytes": 2884,
+      "sha256": "67ae05a82fb936a5523d03372b2bce42c6d8e1b1abe281f542c4ff4860357e8b"
+    },
+    {
+      "path": "阶段0执行记录.md",
+      "bytes": 5858,
+      "sha256": "5c806ce642055d82902f153a6339cf20ba15551eb37e5f8236b195c82777bff3"
+    },
+    {
+      "path": "services-final.json",
+      "bytes": 137,
+      "sha256": "096561a2cf811ec56d333de9dcea741623591078982bd3c0b52405da2e070756"
+    }
+  ]
+}

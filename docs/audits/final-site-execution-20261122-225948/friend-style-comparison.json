@@ -1,0 +1,60 @@
+[
+  {
+    "port": 4313,
+    "body": {
+      "background": "rgb(246, 242, 235)",
+      "border": "0px none rgb(41, 38, 32)",
+      "boxShadow": "none",
+      "color": "rgb(41, 38, 32)",
+      "display": "block",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "fontSize": "15px",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "overflow": "clip visible",
+      "transform": "none"
+    },
+    "avatar": {
+      "background": "rgb(24, 58, 60)",
+      "border": "1px solid rgb(41, 69, 74)",
+      "boxShadow": "none",
+      "color": "rgb(109, 198, 186)",
+      "display": "grid",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "fontSize": "23px",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "overflow": "hidden",
+      "transform": "none"
+    }
+  },
+  {
+    "port": 4321,
+    "body": {
+      "background": "rgb(246, 242, 235)",
+      "border": "0px none rgb(41, 38, 32)",
+      "boxShadow": "none",
+      "color": "rgb(41, 38, 32)",
+      "display": "block",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "fontSize": "15px",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "overflow": "clip visible",
+      "transform": "none"
+    },
+    "avatar": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px none rgb(41, 38, 32)",
+      "boxShadow": "none",
+      "color": "rgb(41, 38, 32)",
+      "display": "inline",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "fontSize": "15px",
+      "objectFit": "fill",
+      "objectPosition": "50% 50%",
+      "overflow": "visible",
+      "transform": "none"
+    }
+  }
+]

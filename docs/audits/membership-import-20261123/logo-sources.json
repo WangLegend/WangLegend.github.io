@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Google AI Pro",
+    "file": "google-ai-pro.svg",
+    "page": "https://one.google.com/about/google-ai-plans/",
+    "url": "https://storage.googleapis.com/gweb-one-cdn/one/uploads/7ea9ac3ba49d3a3ebe61aa5221827eb8579852b3.svg",
+    "resolvedUrl": "https://storage.googleapis.com/gweb-one-cdn/one/uploads/7ea9ac3ba49d3a3ebe61aa5221827eb8579852b3.svg",
+    "mime": "image/svg+xml",
+    "bytes": 10416,
+    "sha256": "668589c5dd97e9ad0f6a93bc9a35c344e255286085b12807c1b715cbe5cf22ff",
+    "downloadedAt": "2026-11-23T04:07:10.174Z"
+  },
+  {
+    "name": "Fish Audio",
+    "file": "fish-audio.png",
+    "page": "https://fish.audio/",
+    "url": "https://fish.audio/apple-touch-icon.png",
+    "resolvedUrl": "https://fish.audio/apple-touch-icon.png",
+    "mime": "image/png",
+    "bytes": 8295,
+    "sha256": "41d8bc8468c9f376713591831600e30462d345211835e67d37f2fc158faa9039",
+    "downloadedAt": "2026-11-23T04:07:11.590Z"
+  },
+  {
+    "name": "Structured Pro",
+    "file": "structured.png",
+    "page": "https://structured.app/",
+    "url": "https://structured.app/apple-touch-icon.png",
+    "resolvedUrl": "https://structured.app/apple-touch-icon.png",
+    "mime": "image/png",
+    "bytes": 30698,
+    "sha256": "837a48568da856ad6e0c37085234add2e373926cbb07b046a7c5013fb9e6120e",
+    "downloadedAt": "2026-11-23T04:07:13.193Z"
+  },
+  {
+    "name": "RackNerd",
+    "file": "racknerd.png",
+    "page": "https://www.racknerd.com/",
+    "url": "https://www.racknerd.com/favicon.png",
+    "resolvedUrl": "https://www.racknerd.com/favicon.png",
+    "mime": "image/png",
+    "bytes": 5649,
+    "sha256": "1cb037a54748bfb5bf4b7948ab67c0b9e58ea139a60390da2ee46acd82472d41",
+    "downloadedAt": "2026-11-23T04:07:14.613Z"
+  },
+  {
+    "name": "Spaceship",
+    "file": "spaceship.svg",
+    "page": "https://www.spaceship.com/",
+    "url": "https://spaceship-cdn.com/spaceship-api-doc-assets/logo.svg",
+    "bytes": 13345,
+    "sha256": "c8b63cfbad5c53ba0768ee4faa832d726773441489bdabf4873086546e3b9ac6",
+    "downloadedAt": "2026-11-23T04:20:27.968Z"
+  }
+]

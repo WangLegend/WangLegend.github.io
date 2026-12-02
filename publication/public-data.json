@@ -1,0 +1,92 @@
+{
+  "friends": [
+    {
+      "id": "7f0f8173-e2f6-46bc-ad0f-e640c4adf3c7",
+      "name": "GX404",
+      "url": "https://gx404.com/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "66f02260-00bf-4e16-80db-322dac464e2c",
+      "name": "Divergence",
+      "url": "https://www.drleaves.icu/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "af53456b-405c-4a2e-b350-722a5a8a1f27",
+      "name": "鸢尾花 Iris",
+      "url": "https://sakuraovo.site/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "4ddfe95a-4879-4775-bd10-d05f541271f9",
+      "name": "Miao’s Blog",
+      "url": "https://nyachen.cn/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "f72028ad-1514-4a56-820d-37ab279b8289",
+      "name": "Suffine Hub",
+      "url": "https://www.sufine.top/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "0bdcaa50-07a4-443b-9c8f-4c65129271a1",
+      "name": "江木源",
+      "url": "https://johnmuyuan.com/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "71f55464-f714-4bb0-b055-3cb1dc6a7667",
+      "name": "Traveritas",
+      "url": "https://traveritas.is-a.dev/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "a9287435-d328-41c8-8016-fa54069f9cb9",
+      "name": "ivean",
+      "url": "https://www.ivean.com/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "20d82ae2-016d-48c3-9c09-971824dae56d",
+      "name": "StackTao",
+      "url": "https://stacktao.cn/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "5d976688-c538-400e-a468-d80c50728e70",
+      "name": "Kallka",
+      "url": "https://my-website-kallka.vercel.app/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    },
+    {
+      "id": "2e4b424d-71e7-4f25-a1c5-585b5e2678d6",
+      "name": "life journal",
+      "url": "https://blog.eigentime.org/",
+      "description": "单向参考链接，未声明互链关系。",
+      "avatar": "",
+      "relation": "reference"
+    }
+  ]
+}

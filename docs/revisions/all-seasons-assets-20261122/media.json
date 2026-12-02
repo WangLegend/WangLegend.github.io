@@ -1,0 +1,177 @@
+{
+  "spring": {
+    "images": [
+      {
+        "src": "/media/spring/image-1.webp",
+        "width": 2400,
+        "height": 1350,
+        "original": "【哲风壁纸】jk制服-wink.jpg"
+      }
+    ],
+    "music": [
+      {
+        "src": "/media/spring/track-1.mp3",
+        "title": "田馥甄 - 你就不要想起我"
+      }
+    ],
+    "caption": ""
+  },
+  "summer": {
+    "images": [
+      {
+        "src": "/media/summer/image-1.webp",
+        "width": 2400,
+        "height": 1350,
+        "original": "【哲风壁纸】jk制服-夏日.jpg"
+      }
+    ],
+    "music": [
+      {
+        "src": "/media/summer/track-1.mp3",
+        "title": "小霞 _ 海洋Bo - 向云端 (V0)"
+      }
+    ],
+    "caption": "",
+    "galleries": [
+      {
+        "id": "silver",
+        "title": "银色片刻",
+        "images": [
+          {
+            "src": "/media/summer/collections/silver/d4c03733694182b3.webp",
+            "width": 2560,
+            "height": 1440,
+            "title": "流光之间"
+          },
+          {
+            "src": "/media/summer/collections/silver/9c0150a691eb092f.webp",
+            "width": 2560,
+            "height": 1631,
+            "title": "水下图"
+          },
+          {
+            "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp",
+            "width": 2560,
+            "height": 1440,
+            "title": "水中特写"
+          },
+          {
+            "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp",
+            "width": 2560,
+            "height": 1440,
+            "title": "海边白裙"
+          },
+          {
+            "src": "/media/summer/collections/silver/f529234ab38e1333.webp",
+            "width": 2560,
+            "height": 1440,
+            "title": "钢琴图"
+          }
+        ]
+      },
+      {
+        "id": "travel",
+        "title": "沿途风景",
+        "images": [
+          {
+            "src": "/media/summer/collections/travel/bdea6ad3f4e0de27.webp",
+            "width": 2560,
+            "height": 1440,
+            "title": "樱花树下"
+          },
+          {
+            "src": "/media/summer/collections/travel/ae86250218ad1b75.webp",
+            "width": 2560,
+            "height": 1439,
+            "title": "湖边亭子"
+          },
+          {
+            "src": "/media/summer/collections/travel/ac05e4c0760e41dc.webp",
+            "width": 2560,
+            "height": 1440,
+            "title": "车站走廊"
+          },
+          {
+            "src": "/media/summer/collections/travel/adc183049e70f7c6.webp",
+            "width": 2560,
+            "height": 1351,
+            "title": "雪地"
+          },
+          {
+            "src": "/media/summer/collections/travel/5adc3d8c1002ff6b.webp",
+            "width": 2560,
+            "height": 1439,
+            "title": "香港街头"
+          }
+        ]
+      }
+    ]
+  },
+  "autumn": {
+    "images": [
+      {
+        "src": "/media/autumn/image-1.webp",
+        "width": 2400,
+        "height": 1500,
+        "original": "wallhaven-1py859_2560x1600.png"
+      },
+      {
+        "src": "/media/autumn/image-2.webp",
+        "width": 2400,
+        "height": 1500,
+        "original": "【哲风壁纸】HH-伦敦-伦敦地标.jpg"
+      },
+      {
+        "src": "/media/autumn/image-3.webp",
+        "width": 2400,
+        "height": 1350,
+        "original": "【哲风壁纸】中式古建-传统建筑.jpg"
+      }
+    ],
+    "music": [],
+    "caption": "",
+    "blogOpeningImages": [
+      "/media/autumn/image-3.webp"
+    ],
+    "hero": {
+      "original": "/media/autumn/hero-original.jpg",
+      "negative": "/media/autumn/hero-negative.jpg"
+    }
+  },
+  "winter": {
+    "images": [
+      {
+        "src": "/media/winter/image-1.webp",
+        "width": 2358,
+        "height": 1440,
+        "original": "【哲风壁纸】二次元-冬日.jpg"
+      },
+      {
+        "src": "/media/winter/image-2.webp",
+        "width": 2400,
+        "height": 1778,
+        "original": "【哲风壁纸】人像-冬季-冬日.jpg"
+      },
+      {
+        "src": "/media/winter/image-3.webp",
+        "width": 2400,
+        "height": 1600,
+        "original": "【哲风壁纸】傍晚路灯-山脉-水面.png"
+      },
+      {
+        "src": "/media/winter/image-4.webp",
+        "width": 2400,
+        "height": 1676,
+        "original": "【哲风壁纸】冬季-居民区-木屋.jpg"
+      },
+      {
+        "src": "/media/winter/image-5.webp",
+        "width": 2400,
+        "height": 1799,
+        "original": "【哲风壁纸】卡通-小木屋-手绘.png"
+      }
+    ],
+    "music": [],
+    "caption": "如果遇见你，我的人生现在会是什么样子？"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "crossDatabaseAtomicSnapshot": false,
+  "results": [
+    {
+      "source": "worlds-site/data/site.sqlite",
+      "destination": "docs/revisions/final-site-execution-20261122-225948/databases/site.sqlite",
+      "startedAt": "2026-11-22T15:04:56.918Z",
+      "completedAt": "2026-11-22T15:04:56.960Z",
+      "method": "node:sqlite backup, source readOnly",
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "bytes": 12288,
+      "sha256": "46adc07d379ba7064ba7a7459f90f3af79d4022fc5c85b479bbcc52c6e9a6a82"
+    },
+    {
+      "source": "worlds-site/data/vip-manager.sqlite",
+      "destination": "docs/revisions/final-site-execution-20261122-225948/databases/vip-manager.sqlite",
+      "startedAt": "2026-11-22T15:04:56.960Z",
+      "completedAt": "2026-11-22T15:04:56.991Z",
+      "method": "node:sqlite backup, source readOnly",
+      "integrity": [
+        {
+          "integrity_check": "ok"
+        }
+      ],
+      "bytes": 114688,
+      "sha256": "5eb93b36b0b70ad8423e91eda196f2729efc96b91afd98369f417b7a8653aa65"
+    }
+  ]
+}

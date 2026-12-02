@@ -1,0 +1,28 @@
+.monitor-dashboard{min-width:0}
+.monitor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;font-size:.85rem}
+.monitor-public-label{margin-left:.6rem;opacity:.6}
+.monitor-footnote a{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.monitor-frame{display:block;width:100%;height:85dvh;min-height:720px;max-height:1100px;border:1px solid rgba(125,105,120,.16);border-radius:18px;background:#f4f5f7;box-shadow:0 10px 35px rgba(90,70,80,.04)}
+.monitor-footnote{font-size:.8rem;line-height:1.8;opacity:.65;margin-top:1rem}
+@media(max-width:600px){.monitor-toolbar{align-items:flex-start;font-size:.76rem}.monitor-public-label{display:block;margin:.25rem 0 0}.monitor-frame{min-height:760px;border-radius:12px}}
+
+/* Bring the tools into the first screen while the moon and flowers stay visible. */
+.site-shell.is-illustrated.page-monitor .page-shell{position:relative;isolation:isolate;padding-top:clamp(260px,36svh,380px)}
+.site-shell.is-illustrated.page-monitor .page-scenery{position:absolute;inset:0 0 auto;height:max(760px,100svh);z-index:-1;overflow:hidden}
+.page-monitor .page-scenery .artwork-surface{height:100%}
+.page-monitor .page-scenery .artwork-surface img{height:100%;object-fit:cover;object-position:center top;mask-image:linear-gradient(#000 68%,transparent)}
+.site-shell.is-illustrated.page-monitor .illustrated-content{position:relative;width:min(960px,72%);max-width:none;margin:0 0 0 4.5%;padding:26px 28px 22px;border:1px solid color-mix(in srgb,var(--art-ink) 17%,transparent);border-radius:18px;background:color-mix(in srgb,var(--art-back) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 55px #07152529}
+.page-monitor .illustrated-content .page-head{padding:0 0 22px}
+.page-monitor .illustrated-content .page-head h1{font-size:clamp(28px,3vw,40px)}
+.page-monitor .illustrated-content .page-label{margin-bottom:8px}
+.page-monitor .illustrated-content .page-intro{margin-top:10px}
+.page-monitor .monitor-frame{height:72svh;min-height:560px;max-height:820px;border-radius:12px}
+@media(max-width:1000px){.site-shell.is-illustrated.page-monitor .illustrated-content{width:calc(100% - 48px);margin-inline:24px}}
+@media(max-width:600px){
+ .site-shell.is-illustrated.page-monitor .page-shell{padding-top:clamp(200px,30svh,280px)}
+ .site-shell.is-illustrated.page-monitor .page-scenery{height:600px;min-height:70svh}
+ .page-monitor .page-scenery .artwork-surface img{object-position:66% top}
+ .site-shell.is-illustrated.page-monitor .illustrated-content{width:calc(100% - 28px);margin-inline:14px;padding:20px 16px 16px;border-radius:14px;background:color-mix(in srgb,var(--art-back) 94%,transparent)}
+ .page-monitor .illustrated-content .page-head{padding-bottom:18px}
+ .page-monitor .monitor-frame{height:72svh;min-height:560px;max-height:none}
+}

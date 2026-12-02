@@ -1,0 +1,35 @@
+.spectrum-film{--scan-x:-400px;--scan-y:-400px;--scan-active:0;--scan-radius:145px;--depth-x:0px;--depth-y:0px;--tilt-x:0deg;--tilt-y:0deg;isolation:isolate;background:#0e202d}
+.spectrum-film .spectrum-surface{touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:crosshair;overflow:hidden}
+.spectrum-film .spectrum-surface:focus-visible{z-index:0}
+.spectrum-film .autumn-film-content,.spectrum-film .spectrum-topline,.spectrum-film .autumn-film-switch{z-index:2}
+.spectrum-film .exposure-image-stack{position:absolute;inset:0;display:block;transform:perspective(1400px) scale(1.065) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translate3d(var(--depth-x),var(--depth-y),0);transform-origin:50% 50%;transition:transform .65s cubic-bezier(.16,1,.3,1);pointer-events:none;will-change:transform}
+.spectrum-film .exposure-image-stack img{transition:opacity .34s ease;user-select:none;-webkit-user-drag:none}
+.spectrum-scan-window{position:absolute;inset:0;background-image:var(--opposite-image);background-size:cover;background-position:63% center;clip-path:circle(var(--scan-radius) at var(--scan-x) var(--scan-y));opacity:var(--scan-active);transition:opacity .24s ease;pointer-events:none}
+.spectrum-reticle{position:absolute;left:var(--scan-x);top:var(--scan-y);width:calc(var(--scan-radius)*2);height:calc(var(--scan-radius)*2);border:1px solid #b3edf28a;border-radius:50%;transform:translate(-50%,-50%);opacity:var(--scan-active);transition:opacity .2s ease;box-shadow:2px 0 0 #fd9bca55,-2px 0 0 #72ecff66,inset 0 0 28px #80d6f414;pointer-events:none}
+.spectrum-reticle:before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px dashed #c4f0f32e}
+.spectrum-reticle:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 5px,#b9f5ff17 6px 7px);opacity:.5}
+.spectrum-reticle i,.spectrum-reticle b{position:absolute;background:#c8f5ff90;left:50%;top:50%;font-weight:400}.spectrum-reticle i{width:22px;height:1px;transform:translate(-50%,-50%)}.spectrum-reticle b{width:1px;height:22px;transform:translate(-50%,-50%)}
+.spectrum-reticle-label{position:absolute;left:50%;top:-24px;white-space:nowrap;transform:translateX(-50%);color:#d3f7fc;font:9px/1.4 monospace;letter-spacing:.2em;text-shadow:0 1px 5px #000}
+.spectrum-grain{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:repeating-radial-gradient(circle at 20% 30%,#d5efff 0 1px,transparent 1px 4px);background-size:7px 9px;mix-blend-mode:soft-light}
+.spectrum-topline{position:absolute;left:7vw;right:240px;top:132px;display:flex;align-items:center;gap:18px;color:#cce1e6b0;font:9px/1.5 monospace;letter-spacing:.2em;pointer-events:none;text-shadow:0 1px 8px #071b25}
+.spectrum-line{height:1px;max-width:120px;flex:1;background:linear-gradient(90deg,#acdfe1a0,transparent)}
+.spectrum-film .autumn-film-content{transform:translate3d(calc(var(--depth-x)*-.3),calc(var(--depth-y)*-.3),0);transition:transform .55s ease,opacity .4s ease}
+.spectrum-film .autumn-film-content nav a{position:relative;transition:color .22s,border-color .22s}
+.spectrum-film .autumn-film-content nav a:after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#a4e6ee;box-shadow:0 0 12px #a4e6ee;transition:width .3s ease}
+.spectrum-film .autumn-film-content nav a:hover:after,.spectrum-film .autumn-film-content nav a:focus-visible:after{width:100%}
+.spectrum-instructions{display:block;margin-top:24px;font:9px/1.8 monospace;letter-spacing:.14em;color:#b4d2dcad}
+.spectrum-signal{position:absolute;inset:0;display:block;opacity:0;pointer-events:none;overflow:hidden}
+.spectrum-signal-slice{position:absolute;inset:0;background-image:var(--signal-image);background-size:cover;background-position:63% center;opacity:0}
+.spectrum-film.is-changing .spectrum-signal{opacity:1}
+.spectrum-film.is-changing .spectrum-signal-slice{animation:signal-reconstruct .66s both;animation-delay:calc(var(--slice-index)*9ms)}
+.spectrum-film.is-changing .spectrum-reticle{opacity:0}
+@keyframes signal-reconstruct{0%{opacity:0;transform:translateX(0);filter:none}15%{opacity:.72;transform:translateX(calc((var(--slice-index) - 3)*9px));filter:hue-rotate(18deg)}32%{opacity:.88;transform:translateX(calc((3 - var(--slice-index))*5px));filter:saturate(1.15)}60%{opacity:.44;transform:translateX(calc((var(--slice-index) - 3)*2px));filter:none}100%{opacity:0;transform:translateX(0);filter:none}}
+.spectrum-quiet-gate{position:absolute;inset:0;z-index:4;pointer-events:none;display:flex;visibility:hidden;overflow:hidden}
+.spectrum-quiet-gate>span{display:block;width:50%;height:100%;background:#101a23;transform:scaleX(0);transition:transform .54s cubic-bezier(.22,.7,.2,1)}
+.spectrum-quiet-gate>span:first-child{transform-origin:right}.spectrum-quiet-gate>span:nth-child(2){transform-origin:left}
+.spectrum-quiet-gate p{position:absolute;left:0;right:0;top:48%;margin:0;text-align:center;opacity:0;color:#b4c6d1;font:11px/1.8 monospace;letter-spacing:.3em;transition:opacity .28s .18s}
+.spectrum-film.is-entering-knowledge .spectrum-quiet-gate{visibility:visible}.spectrum-film.is-entering-knowledge .spectrum-quiet-gate>span{transform:scaleX(1)}.spectrum-film.is-entering-knowledge .spectrum-quiet-gate p{opacity:1}
+.spectrum-film.is-entering-knowledge .autumn-film-content{opacity:0}.spectrum-film.is-entering-knowledge .spectrum-surface{transition:filter .5s;filter:saturate(.15) brightness(.7)}
+.spectrum-film.is-reduced-motion .exposure-image-stack{transform:none;will-change:auto}.spectrum-film.is-reduced-motion .spectrum-topline{opacity:.65}
+@media(max-width:700px){.spectrum-film{--scan-radius:90px}.spectrum-topline{top:150px;left:24px;right:22px;font-size:8px;gap:12px}.spectrum-film .exposure-image-stack{transform:scale(1.015)}.spectrum-scan-window,.spectrum-signal-slice{background-position:59% center}.spectrum-instructions{font-size:8px;letter-spacing:.06em;margin-top:18px}.spectrum-film .autumn-film-content{padding-bottom:85px}.spectrum-topline .spectrum-line{max-width:45px}}
+@media(prefers-reduced-motion:reduce){.spectrum-film *{animation:none!important;transition:none!important}.spectrum-reticle,.spectrum-scan-window,.spectrum-grain{display:none}.spectrum-film .exposure-image-stack,.spectrum-film .autumn-film-content{transform:none;will-change:auto}}

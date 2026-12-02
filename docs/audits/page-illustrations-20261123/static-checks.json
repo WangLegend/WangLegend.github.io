@@ -1,0 +1,112 @@
+[
+  {
+    "route": "autumn/articles",
+    "background": "rgb(219, 214, 209)",
+    "imageWidth": 1265,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 1265,
+    "width": 1280
+  },
+  {
+    "route": "spring/memberships",
+    "background": "rgb(72, 89, 98)",
+    "imageWidth": 1265,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 1265,
+    "width": 1280
+  },
+  {
+    "route": "winter/notes",
+    "background": "rgb(249, 249, 250)",
+    "imageWidth": 1265,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 1265,
+    "width": 1280
+  },
+  {
+    "route": "spring/monitor",
+    "background": "rgb(36, 54, 73)",
+    "imageWidth": 1265,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 1265,
+    "width": 1280
+  },
+  {
+    "route": "autumn/knowledge",
+    "background": "rgb(16, 26, 35)",
+    "knowledgePieces": 2,
+    "knowledgeWidth": 652.859375,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 1265,
+    "width": 1280
+  },
+  {
+    "route": "spring/archive",
+    "background": "rgb(36, 54, 73)",
+    "imageWidth": 1265,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 1265,
+    "width": 1280
+  },
+  {
+    "route": "autumn/articles",
+    "background": "rgb(219, 214, 209)",
+    "imageWidth": 375,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 375,
+    "width": 390
+  },
+  {
+    "route": "spring/memberships",
+    "background": "rgb(72, 89, 98)",
+    "imageWidth": 375,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 375,
+    "width": 390
+  },
+  {
+    "route": "winter/notes",
+    "background": "rgb(249, 249, 250)",
+    "imageWidth": 375,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 375,
+    "width": 390
+  },
+  {
+    "route": "spring/monitor",
+    "background": "rgb(36, 54, 73)",
+    "imageWidth": 375,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 375,
+    "width": 390
+  },
+  {
+    "route": "autumn/knowledge",
+    "background": "rgb(16, 26, 35)",
+    "knowledgePieces": 2,
+    "knowledgeWidth": 315,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 375,
+    "width": 390
+  },
+  {
+    "route": "spring/archive",
+    "background": "rgb(36, 54, 73)",
+    "imageWidth": 390,
+    "loaded": true,
+    "overflow": false,
+    "pageWidth": 390,
+    "width": 390
+  }
+]

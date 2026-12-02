@@ -1,0 +1,17 @@
+{
+  "desktopPanelTop": 100,
+  "desktopHeaderHeight": 92,
+  "mobile": {
+    "headerHeight": 76,
+    "overflow": false,
+    "panelTop": 84
+  },
+  "removed": [
+    "Lu Xun VPS brand",
+    "monitor overview badge",
+    "hero subtitle"
+  ],
+  "greetingRetained": true,
+  "quickActionsRetained": true,
+  "internalScroll": false
+}

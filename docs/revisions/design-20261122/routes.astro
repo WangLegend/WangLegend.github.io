@@ -1,0 +1,22 @@
+---
+import World from '../layouts/World.astro';
+import documents from '../generated/content.json';
+import data from '../generated/site-data.json';
+import {worlds,pathFor} from '../site.mjs';
+export function getStaticPaths(){
+ const common=['about','guestbook','search','archive','credits','guide','updates','admin'];
+ const extra={spring:['friends','tools','memberships','monitor'],summer:['photos'],autumn:['articles','projects','knowledge'],winter:['notes']};
+ const pages=worlds.flatMap(world=>['',...common,...extra[world]].map(page=>({params:{path:[world,page].filter(Boolean).join('/')},props:{world,page:page||'home'}})));
+ for(const doc of documents.filter(d=>d.frontmatter.world)){
+  const slug=doc.documentId.split('/').at(-1).replace(/-en$/,'');
+  const siblings=documents.filter(d=>d.frontmatter.world===doc.frontmatter.world&&d.documentId.split('/').at(-1).replace(/-en$/,'')===slug);
+  pages.push({params:{path:doc.documentId},props:{world:doc.frontmatter.world,page:'read',doc,siblings}});
+ }
+ for(const [path,target] of Object.entries({'winter/tools':'spring/tools','winter/memberships':'spring/memberships','winter/monitor':'spring/monitor','summer/notes':'winter/notes'}))pages.push({params:{path},props:{world:target.split('/')[0],page:target.split('/')[1]}});
+ return pages;
+}
+const {world,page,doc,siblings}=Astro.props;
+---
+<World world={world} page={page} doc={doc} siblings={siblings}>
+ {page==='knowledge'?<ul>{data.knowledge.directory.map(entry=><li>{entry.title} · {entry.visibility==='public'?'公开':'私密正文'}</li>)}</ul>:<ul>{documents.filter(d=>d.frontmatter.world===world).map(d=><li><a href={pathFor(d.documentId+'/')}>{d.frontmatter.title}</a></li>)}</ul>}
+</World>

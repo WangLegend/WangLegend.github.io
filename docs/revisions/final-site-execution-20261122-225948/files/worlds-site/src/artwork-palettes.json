@@ -1,0 +1,282 @@
+{
+  "/media/autumn/easter-egg/153fc0b64be1a3d3.webp": {
+    "edge": "#1e1a11",
+    "back": "#17150f",
+    "line": "#53504a",
+    "shadow": "#090805",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/easter-egg/62820a3218ea767d.webp": {
+    "edge": "#b7846d",
+    "back": "#e2d0c7",
+    "line": "#8e6958",
+    "shadow": "#372821",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/autumn/easter-egg/64203fecf47d8375.webp": {
+    "edge": "#584e5d",
+    "back": "#3b353e",
+    "line": "#7d7681",
+    "shadow": "#1a171c",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/easter-egg/7438b6e9768c4b2f.webp": {
+    "edge": "#aab2ba",
+    "back": "#dde0e3",
+    "line": "#848a90",
+    "shadow": "#333538",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/autumn/easter-egg/c3c7e8944c048b58.webp": {
+    "edge": "#5a4534",
+    "back": "#3c2f25",
+    "line": "#7e6f63",
+    "shadow": "#1b1510",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/hero-negative.jpg": {
+    "edge": "#3d6c90",
+    "back": "#2a485e",
+    "line": "#6a8ba5",
+    "shadow": "#12202b",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/hero-original.jpg": {
+    "edge": "#95a9a8",
+    "back": "#d6dddc",
+    "line": "#758383",
+    "shadow": "#2d3332",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/autumn/image-1.webp": {
+    "edge": "#957367",
+    "back": "#614c44",
+    "line": "#a99088",
+    "shadow": "#2d231f",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/image-2.webp": {
+    "edge": "#767573",
+    "back": "#4e4d4c",
+    "line": "#939290",
+    "shadow": "#232323",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/image-3.webp": {
+    "edge": "#a39787",
+    "back": "#dbd6d1",
+    "line": "#7f776b",
+    "shadow": "#312d29",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/autumn/knowledge-left.jpg": {
+    "edge": "#464b53",
+    "back": "#303338",
+    "line": "#707479",
+    "shadow": "#151719",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/autumn/knowledge-right.jpg": {
+    "edge": "#5f6269",
+    "back": "#3f4146",
+    "line": "#828489",
+    "shadow": "#1d1d20",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/spring/image-1.webp": {
+    "edge": "#917d90",
+    "back": "#5e525e",
+    "line": "#a698a5",
+    "shadow": "#2c262b",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/spring/library/5354a95c73112922.webp": {
+    "edge": "#334f6f",
+    "back": "#243649",
+    "line": "#62768e",
+    "shadow": "#0f1821",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/spring/library/74070895c33aa6bc.webp": {
+    "edge": "#6d8897",
+    "back": "#485962",
+    "line": "#8ca0aa",
+    "shadow": "#21292d",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/collections/silver/59eed3b1efcfc592.webp": {
+    "edge": "#cedff2",
+    "back": "#eaf0f7",
+    "line": "#9eaab8",
+    "shadow": "#3e4349",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/summer/collections/silver/9c0150a691eb092f.webp": {
+    "edge": "#638aba",
+    "back": "#425a78",
+    "line": "#85a1c4",
+    "shadow": "#1e2938",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/collections/silver/b166484e1b69f3dd.webp": {
+    "edge": "#d0d1d7",
+    "back": "#ebebed",
+    "line": "#a0a0a5",
+    "shadow": "#3e3f41",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/summer/collections/silver/d4c03733694182b3.webp": {
+    "edge": "#373737",
+    "back": "#272727",
+    "line": "#656565",
+    "shadow": "#111111",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/collections/silver/dc39007ef15e7d39.webp": {
+    "edge": "#9ea7b0",
+    "back": "#d9dcdf",
+    "line": "#7c8289",
+    "shadow": "#2f3235",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/summer/collections/silver/f529234ab38e1333.webp": {
+    "edge": "#3a3a37",
+    "back": "#292927",
+    "line": "#676765",
+    "shadow": "#111111",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/collections/travel/5adc3d8c1002ff6b.webp": {
+    "edge": "#615a51",
+    "back": "#413c37",
+    "line": "#837e78",
+    "shadow": "#1d1b18",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/collections/travel/ac05e4c0760e41dc.webp": {
+    "edge": "#b3b6bf",
+    "back": "#e0e2e5",
+    "line": "#8b8d93",
+    "shadow": "#363739",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/summer/collections/travel/adc183049e70f7c6.webp": {
+    "edge": "#8196b5",
+    "back": "#ced6e1",
+    "line": "#67768c",
+    "shadow": "#272d36",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/summer/collections/travel/ae86250218ad1b75.webp": {
+    "edge": "#546472",
+    "back": "#39434b",
+    "line": "#7a8690",
+    "shadow": "#191e22",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/collections/travel/bdea6ad3f4e0de27.webp": {
+    "edge": "#917d90",
+    "back": "#5e525e",
+    "line": "#a698a5",
+    "shadow": "#2c262b",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/image-1.webp": {
+    "edge": "#6d8897",
+    "back": "#485962",
+    "line": "#8ca0aa",
+    "shadow": "#21292d",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/opening/0d18f7a3628b06fb.webp": {
+    "edge": "#65868c",
+    "back": "#43585b",
+    "line": "#869ea2",
+    "shadow": "#1e282a",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/summer/opening/873533860658922f.webp": {
+    "edge": "#137e95",
+    "back": "#105361",
+    "line": "#4b98a9",
+    "shadow": "#06262d",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/winter/image-1.webp": {
+    "edge": "#f7f6f3",
+    "back": "#f9f9f7",
+    "line": "#bcbbb9",
+    "shadow": "#4a4a49",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/winter/image-2.webp": {
+    "edge": "#898d91",
+    "back": "#d1d3d4",
+    "line": "#6c6f72",
+    "shadow": "#292a2c",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/winter/image-3.webp": {
+    "edge": "#2a386a",
+    "back": "#1f2746",
+    "line": "#5c668a",
+    "shadow": "#0d1120",
+    "ink": "#e9f3f0",
+    "dark": true
+  },
+  "/media/winter/image-4.webp": {
+    "edge": "#98a2ac",
+    "back": "#d7dade",
+    "line": "#777e86",
+    "shadow": "#2e3134",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/winter/image-5.webp": {
+    "edge": "#f6f8f9",
+    "back": "#f9f9fa",
+    "line": "#bbbcbd",
+    "shadow": "#4a4a4b",
+    "ink": "#263b3b",
+    "dark": false
+  },
+  "/media/winter/library/83a83f6e12e3c729.webp": {
+    "edge": "#1b314f",
+    "back": "#152336",
+    "line": "#516176",
+    "shadow": "#080f18",
+    "ink": "#e9f3f0",
+    "dark": true
+  }
+}

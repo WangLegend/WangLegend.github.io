@@ -1,0 +1,12 @@
+[
+ "/spring/about", "/summer/about", "/winter/about",
+ "/spring/guide", "/summer/guide", "/winter/guide",
+ "/spring/credits", "/summer/credits", "/winter/credits",
+ "/spring/updates", "/summer/updates", "/autumn/updates", "/winter/updates",
+ "/spring/read/site-guide", "/spring/read/site-guide-en",
+ "/summer/read/site-guide", "/summer/read/site-guide-en",
+ "/autumn/read/site-guide", "/autumn/read/site-guide-en",
+ "/winter/read/site-guide", "/winter/read/site-guide-en",
+ "/spring/admin", "/summer/admin", "/winter/admin", "/spring/friends",
+ "/winter/tools", "/winter/memberships", "/winter/monitor", "/summer/notes"
+]

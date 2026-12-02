@@ -1,0 +1,155 @@
+{
+  "time": "2026-11-22T18:44:31.123Z",
+  "files": [
+    {
+      "path": "docs/audits/assets-20261122/usage-current.json",
+      "bytes": 10607,
+      "sha256": "f0b72b10282bade1c0d0eed0651645fdd75859d5d69ca14ed4aa2b1be0c7c4a7"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-22-final-site-execution.md",
+      "bytes": 36564,
+      "sha256": "6975e0a7e4495e0ef65b26f27fbf634727f281f46c2ce742bed70659714df026"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/app/dashboard.tsx",
+      "bytes": 42696,
+      "sha256": "00e71b7fa2bb16b4e1860a1fc7ed9aaea2c2ad73e7d7bccbc8c5fda5f61d6ba8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2978,
+      "sha256": "56c393460e268e2d1c32478cb97ced886b35162c414530bd5d7488cd7eb78d9a"
+    },
+    {
+      "path": "scripts/build-vip-manager.mjs",
+      "bytes": 1524,
+      "sha256": "d56525594d74e1c7350069de30e2e1088feec685a53ea7f22786c99cbdd95858"
+    },
+    {
+      "path": "src/layouts/World.astro",
+      "bytes": 2388,
+      "sha256": "af8df46b2d3328a017c20dc19ebe6fd25c50ae22a74305ecfe577c17d0fad973"
+    },
+    {
+      "path": "src/pages/sitemap.xml.ts",
+      "bytes": 559,
+      "sha256": "adeca8aee7b8d6e1f11e7de29bc6decb2e6c961af404a45540e8376ee6d64cc3"
+    },
+    {
+      "path": "src/pages/[...path].astro",
+      "bytes": 1306,
+      "sha256": "87918fb598b4a48884a3969403b4c6027e38c2239d433c1920bd99027a32675f"
+    },
+    {
+      "path": "src/WorldApp.jsx",
+      "bytes": 163,
+      "sha256": "874c062fde08229ac7bb1a25135409bb243956da8dd45e3915778f0a2d71a441"
+    },
+    {
+      "path": "tests/artwork-direction.test.mjs",
+      "bytes": 1557,
+      "sha256": "84050b8a3d2d3224f96c39534bc586488bab8b3edbb6216306fefd863f19371f"
+    },
+    {
+      "path": "tests/assets-use.test.mjs",
+      "bytes": 1477,
+      "sha256": "69f92754b7bb028a8dd127054defa3e7589f610d983feb960d706db9fc4a7e27"
+    },
+    {
+      "path": "tests/compiler-readiness.test.mjs",
+      "bytes": 5464,
+      "sha256": "c9c911b4dc347156af8210fadecf19ae3f57311d11e2dbf38495ac7dfc0d8764"
+    },
+    {
+      "path": "worlds-site/public/media.json",
+      "bytes": 9588,
+      "sha256": "594005cc3e6a4817a6ae847b497ff04d9852aac063a6258d0fec17d4af5d92bf"
+    },
+    {
+      "path": "worlds-site/src/App.jsx",
+      "bytes": 5660,
+      "sha256": "a2f79ee5dd81173fb98c553e0e274e350e62cc2785cd5e88d3bdfefe97a41bb2"
+    },
+    {
+      "path": "worlds-site/src/artwork-direction.css",
+      "bytes": 10011,
+      "sha256": "003077b30beefd70fb5d571fbc5fc402a5e99b31f79ed96655b49f4668888e8d"
+    },
+    {
+      "path": "worlds-site/src/AutumnFilm.jsx",
+      "bytes": 7119,
+      "sha256": "31807a571f5cf80f1b596d81f6ca9445d5a9776166db9a1d071d39e1fc589917"
+    },
+    {
+      "path": "worlds-site/src/AutumnMoments.jsx",
+      "bytes": 898,
+      "sha256": "7272027fc766cd8485e56270c9cb6cc55119ed9d5354b9ce7322b37244c253aa"
+    },
+    {
+      "path": "worlds-site/src/AutumnSecret.jsx",
+      "bytes": 3472,
+      "sha256": "bba4ad2754a8762862bf8e90544c0ae4733db1a6418b688ea42e70c5a3a42fe4"
+    },
+    {
+      "path": "worlds-site/src/design-refinements.css",
+      "bytes": 7325,
+      "sha256": "29f7497a1e63a4baeeb9b80b09eac8437ce3736ef959317b5dfdc5b055cae5d0"
+    },
+    {
+      "path": "worlds-site/src/Homes.jsx",
+      "bytes": 12896,
+      "sha256": "6a343cfb7ffd9c00611358802882ada67db78c97a3977319b67f18baf45544d3"
+    },
+    {
+      "path": "worlds-site/src/Knowledge.jsx",
+      "bytes": 10448,
+      "sha256": "5cdbde31efb0b7a4eb929a44078c1ac4174b0e015b5bba509b140b699eb38e66"
+    },
+    {
+      "path": "worlds-site/src/main.jsx",
+      "bytes": 217,
+      "sha256": "e788539cabf42d3b952e7fd85a3fba6222ecdc6b127bd46ac449dedce1840f87"
+    },
+    {
+      "path": "worlds-site/src/Memberships.jsx",
+      "bytes": 714,
+      "sha256": "5a38c26442a4b83de3a0b30d364b7158161ed1d03a6d742838d7f55ce19686db"
+    },
+    {
+      "path": "worlds-site/src/pages.css",
+      "bytes": 44063,
+      "sha256": "5c47b87b46048eb91d5ca82fd47a512902be7ce9d93417c1dd658f5608fbf9fd"
+    },
+    {
+      "path": "worlds-site/src/Pages.jsx",
+      "bytes": 48659,
+      "sha256": "c6cd84dcc2802e0ff3cce96c5b3840373a0d53a6748c065ec8823bcc6b9e0633"
+    },
+    {
+      "path": "worlds-site/src/style.css",
+      "bytes": 39873,
+      "sha256": "3f48bab1ffb9748fc0606ac8747c2d39aeeb042986bfa38449984d51e020864a"
+    },
+    {
+      "path": "worlds-site/src/summer-atmosphere.css",
+      "bytes": 6875,
+      "sha256": "4cfa4e7d710e77b3afcf06146af99f3c5308b41a0222ae927e65b686986dc808"
+    },
+    {
+      "path": "worlds-site/src/SummerAtmosphere.jsx",
+      "bytes": 2678,
+      "sha256": "e7b233eb514936318c5f4244dad098704ddf23decc997c3bad179d621d45c17d"
+    },
+    {
+      "path": "worlds-site/src/ui.jsx",
+      "bytes": 11460,
+      "sha256": "36349e029c3f5280165f4809260cb003c2a600c61ed1f448efe4519a1da0d9fa"
+    },
+    {
+      "path": "从这里开始.md",
+      "bytes": 10960,
+      "sha256": "261947e3cef99b5fc4a0c15f9706a722293c342be7438ada9384f4036dc8f5d5"
+    }
+  ]
+}

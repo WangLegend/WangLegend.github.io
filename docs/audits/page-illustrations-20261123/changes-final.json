@@ -1,0 +1,2597 @@
+[
+  {
+    "path": "worlds-site/src/space-scenes.mjs",
+    "beforeSha256": "d55fbb4c0e54263f89fe2bd84641056733ab0f66deafde947b3b7ef220966a84",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import {publicPath} from './static.mjs';"
+      },
+      {
+        "line": 2,
+        "text": "export function spaceArtwork(world,media){"
+      },
+      {
+        "line": 3,
+        "text": " if(world==='summer')return media.summer?.openingBack;"
+      },
+      {
+        "line": 4,
+        "text": " if(world==='winter')return {src:publicPath('/media/winter/library/83a83f6e12e3c729.webp')};"
+      },
+      {
+        "line": 5,
+        "text": " if(world==='spring')return media.spring?.editorialCover;"
+      },
+      {
+        "line": 6,
+        "text": " return media.autumn?.images?.[0];"
+      },
+      {
+        "line": 7,
+        "text": "}"
+      },
+      {
+        "line": 8,
+        "text": ""
+      }
+    ],
+    "replacement": "import {publicPath} from './static.mjs';\nexport function spaceArtwork(world,media){\n if(world==='summer')return media.summer?.openingBack;\n if(world==='winter')return {src:publicPath('/media/winter/library/83a83f6e12e3c729.webp')};\n if(world==='spring')return media.spring?.editorialCover;\n return media.autumn?.images?.[0];\n}\n\nexport function pageArtwork(route,media){\n if(route.world==='autumn'&&route.page==='articles')return media.autumn?.images?.find(i=>i.src.endsWith('/image-3.webp'));\n if(route.world==='spring'&&route.page==='memberships')return media.spring?.membershipPortrait;\n if(route.world==='spring'&&route.page==='monitor')return media.spring?.editorialCover;\n if(route.world==='winter'&&route.page==='notes')return media.winter?.images?.find(i=>i.src.endsWith('/image-5.webp'));\n return null;\n}\n",
+    "afterSha256": "45828359566c617ca5cd7d8e2982ef0aacb6ea881ca6c97ba3c7f0f6ee44591e"
+  },
+  {
+    "path": "worlds-site/src/App.jsx",
+    "beforeSha256": "2eba70a6abcbcb3484c7e9737b668e776499550c1280f10ed41d9a82c51f08b7",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import {spaceArtwork} from './space-scenes.mjs';"
+      },
+      {
+        "line": 2,
+        "text": "import {artworkStyle} from './Artwork.jsx';"
+      },
+      {
+        "line": 3,
+        "text": "import {isSpace} from '../../src/route-policy.mjs';"
+      },
+      {
+        "line": 4,
+        "text": "import AutumnSecret from './AutumnSecret.jsx';"
+      },
+      {
+        "line": 5,
+        "text": "import {publicPath,routePath,publicMedia} from './static.mjs';"
+      },
+      {
+        "line": 6,
+        "text": "import {storage as localStorage} from './storage.mjs';"
+      },
+      {
+        "line": 7,
+        "text": "import React,{useCallback,useEffect,useRef,useState,lazy,Suspense} from 'react';"
+      },
+      {
+        "line": 8,
+        "text": "import {chooseWorld,parseRoute} from './domain.mjs';"
+      },
+      {
+        "line": 9,
+        "text": "import {SiteContext,Header,Footer,Music,names} from './ui.jsx';"
+      },
+      {
+        "line": 10,
+        "text": "import Home from './Homes.jsx';"
+      },
+      {
+        "line": 11,
+        "text": "const PublicPage=lazy(()=>import('./Pages.jsx'));"
+      },
+      {
+        "line": 12,
+        "text": "const Admin=lazy(()=>import('./Admin.jsx'));"
+      },
+      {
+        "line": 13,
+        "text": "function initialRoute(){if(routePath(location.pathname)==='/'){let p;try{p=localStorage.getItem('lx-world');}catch{}const w=chooseWorld(p);try{localStorage.setItem('lx-world',w);}catch{}return parseRoute('/'+w+location.search);}return parseRoute(routePath(location.pathname+location.search));}"
+      },
+      {
+        "line": 14,
+        "text": "export default function App(){const [route,setRoute]=useState(initialRoute),[media,setMedia]=useState({}),[lang,setLanguage]=useState(()=>(new URLSearchParams(location.search).get('lang')||localStorage.getItem('lx-language'))==='en'?'en':'zh'),[transition,setTransition]=useState(null),[loading,setLoading]=useState(true);const timer=useRef(),routeRef=useRef(route);routeRef.current=route;const dirty=useRef(false),discardDraft=useRef(null);const [leaveDialog,setLeaveDialog]=useState(null);"
+      },
+      {
+        "line": 15,
+        "text": "  const confirmLeave=useCallback(()=>!dirty.current?Promise.resolve(true):new Promise(resolve=>setLeaveDialog({resolve})),[]);"
+      },
+      {
+        "line": 16,
+        "text": "  function leaveChoice(choice){if(choice==='discard')discardDraft.current?.();if(choice!=='cancel')dirty.current=false;leaveDialog.resolve(choice!=='cancel');setLeaveDialog(null);}"
+      },
+      {
+        "line": 17,
+        "text": "  useEffect(()=>{fetch(publicPath('/media.json'),{cache:'no-cache'}).then(r=>r.json()).then(value=>setMedia(publicMedia(value))).catch(()=>{}).finally(()=>setLoading(false));return()=>clearTimeout(timer.current);},[]);"
+      },
+      {
+        "line": 18,
+        "text": "  useEffect(()=>{document.documentElement.dataset.world=route.world;document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=`${names[route.world]} — 陆循`;},[route,lang]);"
+      },
+      {
+        "line": 19,
+        "text": "  const go=useCallback(async(path,{pop=false}={})=>{if(!await confirmLeave()){if(pop)history.pushState({},'',publicPath(`/${routeRef.current.world}/${routeRef.current.page==='home'?'':routeRef.current.page}${routeRef.current.slug?'/'+routeRef.current.slug:''}`));return;}const u=new URL(routePath(path),location.origin);if(!u.searchParams.has('lang')&&lang==='en')u.searchParams.set('lang','en');const next=parseRoute(u.pathname+u.search);const prev=routeRef.current;if(next.world!==prev.world){setTransition(next.world);try{localStorage.setItem('lx-world',next.world);}catch{}clearTimeout(timer.current);timer.current=setTimeout(()=>setTransition(null),1050);}if(!pop){history.replaceState({...history.state,scrollY:scrollY},'',location.href);history.pushState({},'',publicPath(u.pathname+u.search));}setRoute(next);dirty.current=false;window.scrollTo({top:pop?(history.state?.scrollY||0):0,behavior:'instant'});},[lang,confirmLeave]);"
+      },
+      {
+        "line": 20,
+        "text": "  useEffect(()=>{const pop=()=>go(location.pathname+location.search,{pop:true});addEventListener('popstate',pop);return()=>removeEventListener('popstate',pop);},[go]);"
+      },
+      {
+        "line": 21,
+        "text": "  const setLang=l=>{setLanguage(l);localStorage.setItem('lx-language',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u);setRoute(r=>({...r,lang:l}));};"
+      },
+      {
+        "line": 22,
+        "text": "  useEffect(()=>{const warn=e=>{if(dirty.current){e.preventDefault();e.returnValue='';}};addEventListener('beforeunload',warn);return()=>removeEventListener('beforeunload',warn);},[]);"
+      },
+      {
+        "line": 23,
+        "text": "  const space=isSpace(route.world,route.page),spaceImage=spaceArtwork(route.world,media);"
+      },
+      {
+        "line": 24,
+        "text": "  const context={route,media,lang,setLang,go,confirmLeave,setDirty:(v,onDiscard)=>{dirty.current=v;discardDraft.current=onDiscard||null;}};"
+      },
+      {
+        "line": 25,
+        "text": "  return <SiteContext.Provider value={context}><a className=\"skip-link\" href=\"#main\">{lang==='en'?'Skip to content':'跳至正文'}</a><div className={`site-shell world-${route.world} page-${route.page} ${space?'is-space':''}`} style={space?artworkStyle(spaceImage?.src):undefined}><Header minimal={isSpace(route.world,route.page)}/><main id=\"main\" key={`${route.world}/${route.page}/${route.slug||''}`} tabIndex=\"-1\"><Suspense fallback={<div className=\"content-width\" role=\"status\" style={{padding:'80px 0'}}>{lang==='en'?'Opening this page…':'正在打开这一页…'}</div>}>{route.page==='home'?<Home/>:route.page==='admin'?<Admin/>:<PublicPage/>}</Suspense></main>{route.page!=='home'&&!isSpace(route.world,route.page)&&<Footer/>}{!isSpace(route.world,route.page)&&<Music/>}<AutumnSecret/>{leaveDialog&&<div className=\"draft-modal-backdrop\"><section className=\"draft-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"draft-title\"><h2 id=\"draft-title\">{lang==='en'?'Keep your draft before leaving.':'离开前，安放一下草稿。'}</h2><p>{lang==='en'?'Keep leaves this draft in the current browser. Discard removes only the local draft; saved server content stays.':'保留会将未提交的内容留在当前浏览器。放弃将移除本机草稿；服务器已保存的内容不受影响。'}</p><div className=\"form-actions\"><button autoFocus className=\"button primary\" onClick={()=>leaveChoice('keep')}>{lang==='en'?'Keep and leave':'保留并离开'}</button><button className=\"button\" onClick={()=>leaveChoice('discard')}>{lang==='en'?'Discard draft':'放弃草稿'}</button><button className=\"text-button\" onClick={()=>leaveChoice('cancel')}>{lang==='en'?'Keep editing':'继续编辑'}</button></div></section></div>}{(loading||transition)&&<div className={`world-curtain curtain-${transition||route.world} ${loading?'is-loading':''}`} role=\"status\" aria-live=\"polite\"><div className=\"curtain-symbol\"><span/><span/><span/><span/></div><span>{names[transition||route.world]}</span><small>{loading?(lang==='en'?'Opening this world':'正在打开这个世界'):(lang==='en'?'A different world awaits':'世界正在轻轻转换')}</small></div>}</div></SiteContext.Provider>;"
+      },
+      {
+        "line": 26,
+        "text": "}"
+      },
+      {
+        "line": 27,
+        "text": ""
+      }
+    ],
+    "replacement": "import {spaceArtwork,pageArtwork} from './space-scenes.mjs';\nimport {artworkStyle} from './Artwork.jsx';\nimport {isSpace} from '../../src/route-policy.mjs';\nimport AutumnSecret from './AutumnSecret.jsx';\nimport {publicPath,routePath,publicMedia} from './static.mjs';\nimport {storage as localStorage} from './storage.mjs';\r\nimport React,{useCallback,useEffect,useRef,useState,lazy,Suspense} from 'react';\r\nimport {chooseWorld,parseRoute} from './domain.mjs';\r\nimport {SiteContext,Header,Footer,Music,names} from './ui.jsx';\r\nimport Home from './Homes.jsx';\r\nconst PublicPage=lazy(()=>import('./Pages.jsx'));\r\nconst Admin=lazy(()=>import('./Admin.jsx'));\r\nfunction initialRoute(){if(routePath(location.pathname)==='/'){let p;try{p=localStorage.getItem('lx-world');}catch{}const w=chooseWorld(p);try{localStorage.setItem('lx-world',w);}catch{}return parseRoute('/'+w+location.search);}return parseRoute(routePath(location.pathname+location.search));}\r\nexport default function App(){const [route,setRoute]=useState(initialRoute),[media,setMedia]=useState({}),[lang,setLanguage]=useState(()=>(new URLSearchParams(location.search).get('lang')||localStorage.getItem('lx-language'))==='en'?'en':'zh'),[transition,setTransition]=useState(null),[loading,setLoading]=useState(true);const timer=useRef(),routeRef=useRef(route);routeRef.current=route;const dirty=useRef(false),discardDraft=useRef(null);const [leaveDialog,setLeaveDialog]=useState(null);\r\n  const confirmLeave=useCallback(()=>!dirty.current?Promise.resolve(true):new Promise(resolve=>setLeaveDialog({resolve})),[]);\r\n  function leaveChoice(choice){if(choice==='discard')discardDraft.current?.();if(choice!=='cancel')dirty.current=false;leaveDialog.resolve(choice!=='cancel');setLeaveDialog(null);}\r\n  useEffect(()=>{fetch(publicPath('/media.json'),{cache:'no-cache'}).then(r=>r.json()).then(value=>setMedia(publicMedia(value))).catch(()=>{}).finally(()=>setLoading(false));return()=>clearTimeout(timer.current);},[]);\r\n  useEffect(()=>{document.documentElement.dataset.world=route.world;document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=`${names[route.world]} — 陆循`;},[route,lang]);\r\n  const go=useCallback(async(path,{pop=false}={})=>{if(!await confirmLeave()){if(pop)history.pushState({},'',publicPath(`/${routeRef.current.world}/${routeRef.current.page==='home'?'':routeRef.current.page}${routeRef.current.slug?'/'+routeRef.current.slug:''}`));return;}const u=new URL(routePath(path),location.origin);if(!u.searchParams.has('lang')&&lang==='en')u.searchParams.set('lang','en');const next=parseRoute(u.pathname+u.search);const prev=routeRef.current;if(next.world!==prev.world){setTransition(next.world);try{localStorage.setItem('lx-world',next.world);}catch{}clearTimeout(timer.current);timer.current=setTimeout(()=>setTransition(null),1050);}if(!pop){history.replaceState({...history.state,scrollY:scrollY},'',location.href);history.pushState({},'',publicPath(u.pathname+u.search));}setRoute(next);dirty.current=false;window.scrollTo({top:pop?(history.state?.scrollY||0):0,behavior:'instant'});},[lang,confirmLeave]);\r\n  useEffect(()=>{const pop=()=>go(location.pathname+location.search,{pop:true});addEventListener('popstate',pop);return()=>removeEventListener('popstate',pop);},[go]);\r\n  const setLang=l=>{setLanguage(l);localStorage.setItem('lx-language',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u);setRoute(r=>({...r,lang:l}));};\r\n  useEffect(()=>{const warn=e=>{if(dirty.current){e.preventDefault();e.returnValue='';}};addEventListener('beforeunload',warn);return()=>removeEventListener('beforeunload',warn);},[]);\r\n  const space=isSpace(route.world,route.page),pageImage=pageArtwork(route,media),spaceImage=space?spaceArtwork(route.world,media):pageImage;\n  const context={route,media,lang,setLang,go,confirmLeave,setDirty:(v,onDiscard)=>{dirty.current=v;discardDraft.current=onDiscard||null;}};\r\n  return <SiteContext.Provider value={context}><a className=\"skip-link\" href=\"#main\">{lang==='en'?'Skip to content':'跳至正文'}</a><div className={`site-shell world-${route.world} page-${route.page} ${space?'is-space':pageImage?'is-illustrated':''}`} style={space||pageImage?artworkStyle(spaceImage?.src):undefined}><Header minimal={isSpace(route.world,route.page)}/><main id=\"main\" key={`${route.world}/${route.page}/${route.slug||''}`} tabIndex=\"-1\"><Suspense fallback={<div className=\"content-width\" role=\"status\" style={{padding:'80px 0'}}>{lang==='en'?'Opening this page…':'正在打开这一页…'}</div>}>{route.page==='home'?<Home/>:route.page==='admin'?<Admin/>:<PublicPage/>}</Suspense></main>{route.page!=='home'&&!isSpace(route.world,route.page)&&<Footer/>}{!isSpace(route.world,route.page)&&<Music/>}<AutumnSecret/>{leaveDialog&&<div className=\"draft-modal-backdrop\"><section className=\"draft-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"draft-title\"><h2 id=\"draft-title\">{lang==='en'?'Keep your draft before leaving.':'离开前，安放一下草稿。'}</h2><p>{lang==='en'?'Keep leaves this draft in the current browser. Discard removes only the local draft; saved server content stays.':'保留会将未提交的内容留在当前浏览器。放弃将移除本机草稿；服务器已保存的内容不受影响。'}</p><div className=\"form-actions\"><button autoFocus className=\"button primary\" onClick={()=>leaveChoice('keep')}>{lang==='en'?'Keep and leave':'保留并离开'}</button><button className=\"button\" onClick={()=>leaveChoice('discard')}>{lang==='en'?'Discard draft':'放弃草稿'}</button><button className=\"text-button\" onClick={()=>leaveChoice('cancel')}>{lang==='en'?'Keep editing':'继续编辑'}</button></div></section></div>}{(loading||transition)&&<div className={`world-curtain curtain-${transition||route.world} ${loading?'is-loading':''}`} role=\"status\" aria-live=\"polite\"><div className=\"curtain-symbol\"><span/><span/><span/><span/></div><span>{names[transition||route.world]}</span><small>{loading?(lang==='en'?'Opening this world':'正在打开这个世界'):(lang==='en'?'A different world awaits':'世界正在轻轻转换')}</small></div>}</div></SiteContext.Provider>;\r\n}\r\n",
+    "afterSha256": "34bff9cd4dba6668be0155c8a0d43a1b3040c84ed56fa6aad0fd0fc881412304"
+  },
+  {
+    "path": "worlds-site/src/Pages.jsx",
+    "beforeSha256": "ead31f2af7ca473187ee909f43a65c282cfb8f72cdc7fc9f4061aa8aca7efaf8",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import {spaceArtwork} from './space-scenes.mjs';"
+      },
+      {
+        "line": 2,
+        "text": "import {readingIndex,isSpace} from '../../src/route-policy.mjs';"
+      },
+      {
+        "line": 3,
+        "text": "import Artwork,{artworkStyle} from './Artwork.jsx';"
+      },
+      {
+        "line": 4,
+        "text": "import SummerAtmosphere from './SummerAtmosphere.jsx';"
+      },
+      {
+        "line": 5,
+        "text": "import {randomCover} from './designPolicy.mjs';"
+      },
+      {
+        "line": 6,
+        "text": "import Memberships from './Memberships.jsx';"
+      },
+      {
+        "line": 7,
+        "text": "import {ArticleBody} from '../../src/components/ArticleBody.mjs';"
+      },
+      {
+        "line": 8,
+        "text": "import {publicPath,publicIR,staticMode,staticMessage} from './static.mjs';"
+      },
+      {
+        "line": 9,
+        "text": "import React,{useEffect,useMemo,useRef,useState} from 'react';"
+      },
+      {
+        "line": 10,
+        "text": "import {marked} from 'marked';"
+      },
+      {
+        "line": 11,
+        "text": "import DOMPurify from 'dompurify';"
+      },
+      {
+        "line": 12,
+        "text": "import hljs from 'highlight.js/lib/common';"
+      },
+      {
+        "line": 13,
+        "text": "import katex from 'katex';"
+      },
+      {
+        "line": 14,
+        "text": "import 'katex/dist/katex.min.css';"
+      },
+      {
+        "line": 15,
+        "text": "import {useSite,Link,Icon,PageHead,Empty,Notice,useData,api,names} from './ui.jsx';"
+      },
+      {
+        "line": 16,
+        "text": "import {orderFriends,searchEntries} from './domain.mjs';"
+      },
+      {
+        "line": 17,
+        "text": "import Knowledge from './Knowledge.jsx';"
+      },
+      {
+        "line": 18,
+        "text": "import {storage as localStorage} from './storage.mjs';"
+      },
+      {
+        "line": 19,
+        "text": "const useText=()=>{const {lang}=useSite();return (zh,en)=>lang==='en'?en:zh;};"
+      },
+      {
+        "line": 20,
+        "text": ""
+      },
+      {
+        "line": 21,
+        "text": "const words={about:['关于陆循','About Lu Xun'],friends:['友链','Links'],guestbook:['留下一点回声','Leave an echo'],notes:['日子，慢慢写','A journal, slowly'],photos:['收藏一些光','A collection of light'],articles:['文字与片刻','Writing & moments'],projects:['做过的东西','Projects'],archive:['时间的索引','Archive'],search:['寻找一段文字','Search this world'],memberships:['订阅备忘录','Membership ledger'],tools:['日常工具箱','Everyday tools'],monitor:['服务探针','Service monitor'],guide:['站点使用说明','Site guide'],updates:['更新记录','Site updates'],credits:['由衷致谢','Credits']};"
+      },
+      {
+        "line": 22,
+        "text": "const date=value=>{if(!value)return '—';const raw=String(value);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw;const parsed=new Date(raw);return Number.isNaN(parsed.getTime())?raw.slice(0,10):[parsed.getFullYear(),String(parsed.getMonth()+1).padStart(2,'0'),String(parsed.getDate()).padStart(2,'0')].join('-');};"
+      },
+      {
+        "line": 23,
+        "text": "const readPath=(w,s)=>`/${w}/read/${s}`;"
+      },
+      {
+        "line": 24,
+        "text": "function Head({page,children}){const {lang}=useSite();return <PageHead label={page.toUpperCase()} title={words[page]?.[lang==='en'?1:0]||page}>{children}</PageHead>;}"
+      },
+      {
+        "line": 25,
+        "text": "function Status({resource}){const t=useText();return <>{resource.loading&&<p className=\"loading-line\" role=\"status\">{t(\"正在读取…\",\"Loading…\")}</p>}<Notice error>{resource.error}</Notice>{resource.error&&<button className=\"button secondary\" onClick={resource.refresh}>{t(\"重试\",\"Try again\")}</button>}</>;}"
+      },
+      {
+        "line": 26,
+        "text": "function Tags({tags=[]}){return <span className=\"tags\">{tags.map(t=><span key={t}>{t}</span>)}</span>;}"
+      },
+      {
+        "line": 27,
+        "text": "function Lightbox({image,onClose}){const t=useText();const close=useRef(null);useEffect(()=>{const previous=document.activeElement;close.current?.focus();const onKey=e=>{if(e.key==='Escape')onClose();if(e.key==='Tab'){e.preventDefault();close.current?.focus();}};document.addEventListener('keydown',onKey);const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=old;previous?.focus?.();};},[]);return <div className=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label={t(\"图片预览\",\"Image preview\")} onClick={onClose}><button ref={close} className=\"lightbox-close icon-button\" aria-label={t(\"关闭图片\",\"Close image\")} onClick={onClose}><Icon name=\"close\"/></button><figure onClick={e=>e.stopPropagation()}><img src={image.src} alt={image.alt||t(\"素材图片预览\",\"Artwork preview\")}/>{image.alt&&<figcaption>{image.alt}</figcaption>}</figure></div>;}"
+      },
+      {
+        "line": 28,
+        "text": ""
+      },
+      {
+        "line": 29,
+        "text": "function About(){"
+      },
+      {
+        "line": 30,
+        "text": "  const {route,media,lang}=useSite(),t=useText(),w=route.world;"
+      },
+      {
+        "line": 31,
+        "text": "  const copy=<div className=\"about-copy\"><span className=\"page-label\">HELLO, I'M</span><h2>{lang==='en'?'Lu Xun':'陆循'}<span>{lang==='en'?'陆循':'Lu Xun'}</span></h2><p>{t('欢迎来到我的一小片网络空间。','Welcome to my little corner of the web.')}</p><p>{t('这里有四个彼此独立的世界，留给文字、影像、相遇，以及日常使用的东西。你可以从右上角的符号，去另一个世界走走。','Four independent worlds hold writing, images, encounters and everyday tools. Follow the symbols in the header into another world.')}</p></div>;"
+      },
+      {
+        "line": 32,
+        "text": "  return <><Head page=\"about\"/><section className=\"about-text-only\">{copy}</section></>;"
+      },
+      {
+        "line": 33,
+        "text": "}"
+      },
+      {
+        "line": 34,
+        "text": "function FriendAvatar({friend}){const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);return <span className=\"friend-avatar\"><span>{friend.name.slice(0,1)}</span>{!failed&&<img src={friend.avatar||new URL('/favicon.ico',friend.url).href} alt=\"\" loading=\"lazy\" referrerPolicy=\"no-referrer\" className={loaded?'is-loaded':''} onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>}</span>;}"
+      },
+      {
+        "line": 35,
+        "text": "function Friends(){const t=useText();const r=useData('/api/friends'),items=useMemo(()=>[...r.data],[r.data]),[open,setOpen]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);async function submit(e){e.preventDefault();setBusy(true);setError('');setMessage('');try{const form=e.currentTarget;await api('/api/friend-requests',{method:'POST',body:Object.fromEntries(new FormData(form))});form.reset();setMessage(t(\"申请已保存，等待站长审核。\",\"Your request was saved for the owner to review.\"));}catch(e){setError(e.message);}finally{setBusy(false);}}return <><Head page=\"friends\">{t(\"怀明亦未寝\",\"Still awake, Huai Ming.\")}</Head><div className=\"section-heading\"><p>{items.length} {t(\"个站点\",\"sites\")} · {t(\"按收录顺序\",\"In order of collection\")}</p><button className=\"button secondary\" onClick={()=>setOpen(!open)}>{open?t(\"收起申请\",\"Close application\"):t(\"申请友链\",\"Apply for a link\")} <Icon name=\"plus\" size={15}/></button></div><Status resource={r}/><div className=\"friend-strip\">{items.map((f,i)=><a className=\"friend-card\" href={f.url} target=\"_blank\" rel=\"noopener noreferrer\" key={f.id}><span className=\"friend-number\">{String(i+1).padStart(2,'0')} ↗</span><FriendAvatar friend={f}/><h2>{f.name}</h2><p>{f.description&&!f.description.startsWith('单向参考')?f.description:new URL(f.url).hostname}</p></a>)}</div><p className=\"muted small\">{t(\"继续向下，发现别处的文字。参考收录不代表双方已互链。\",\"Keep exploring below. Reference links do not imply reciprocal links.\")}</p>{open&&<section className=\"panel application\"><h2>{t(\"交换一个入口\",\"Exchange an entrance\")}</h2><p>{t(\"欢迎有原创内容、可以正常访问、尊重彼此的个人站点。请填写真实站名与简介；审核结果以站点收录为准，暂未配置邮件通知。\",\"Personal sites with original content, working links and mutual respect are welcome. Please enter accurate details. Accepted requests appear in the directory; email notifications are not configured.\")}</p><form onSubmit={submit} className=\"form-grid\"><label>{t(\"站点名称\",\"Site name\")}<input name=\"name\" required maxLength=\"100\"/></label><label>{t(\"站点网址\",\"Site URL\")}<input name=\"url\" type=\"url\" required placeholder=\"https://\"/></label><label className=\"full\">{t(\"站点简介\",\"Description\")}<textarea name=\"description\" maxLength=\"1000\" required/></label><label className=\"full\">{t(\"头像地址（可选）\",\"Avatar URL (optional)\")}<input name=\"avatar\" type=\"url\" placeholder=\"https://\"/></label><div className=\"full\"><button className=\"button\" disabled={busy}>{busy?t(\"正在提交…\",\"Submitting…\"):t(\"提交申请\",\"Submit request\")}</button><Notice>{message}</Notice><Notice error>{error}</Notice></div></form></section>}</>;}"
+      },
+      {
+        "line": 36,
+        "text": ""
+      },
+      {
+        "line": 37,
+        "text": ""
+      },
+      {
+        "line": 38,
+        "text": "export function restoreGuestbookDraft(raw,world,tokenFor=id=>localStorage.getItem('lx-author-'+id)){"
+      },
+      {
+        "line": 39,
+        "text": "  let value;try{value=JSON.parse(raw||'null');}catch{value=raw;}"
+      },
+      {
+        "line": 40,
+        "text": "  if(typeof value==='string')value={body:value};"
+      },
+      {
+        "line": 41,
+        "text": "  if(!value||typeof value!=='object'||Array.isArray(value))value={};"
+      },
+      {
+        "line": 42,
+        "text": "  const text=(v,max)=>typeof v==='string'?v.slice(0,max):'';"
+      },
+      {
+        "line": 43,
+        "text": "  const name=text(value.name,100),original=text(value.body,5000),editBody=text(value.editBody,5000);"
+      },
+      {
+        "line": 44,
+        "text": "  const requestedEdit=typeof value.editing==='string'?value.editing:null;"
+      },
+      {
+        "line": 45,
+        "text": "  const editing=requestedEdit&&tokenFor(requestedEdit)?requestedEdit:null;"
+      },
+      {
+        "line": 46,
+        "text": "  const recoverEdit=Boolean(requestedEdit&&!editing&&editBody);"
+      },
+      {
+        "line": 47,
+        "text": "  const body=recoverEdit?[original,editBody].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\\n\\n'):original;"
+      },
+      {
+        "line": 48,
+        "text": "  const reply=value.reply&&typeof value.reply==='object'&&typeof value.reply.id==='string'&&(!value.reply.world||value.reply.world===world)?{id:value.reply.id,name:text(value.reply.name,100),world}:null;"
+      },
+      {
+        "line": 49,
+        "text": "  return {name,body,reply,editing,editBody:editing?editBody:'',recovered:recoverEdit};"
+      },
+      {
+        "line": 50,
+        "text": "}"
+      },
+      {
+        "line": 51,
+        "text": ""
+      },
+      {
+        "line": 52,
+        "text": "function Guestbook(){const t=useText();const {route,setDirty,confirmLeave}=useSite(),w=route.world,r=useData('/api/comments?world='+w),draftKey='lx-draft-'+w,[restored]=useState(()=>restoreGuestbookDraft(localStorage.getItem(draftKey),w)),[draft,setDraft]=useState(()=>({name:restored.name,body:restored.body})),[reply,setReply]=useState(restored.reply),[editing,setEditing]=useState(restored.editing),[editBody,setEditBody]=useState(()=>restored.editing?(localStorage.getItem('lx-comment-edit-'+w+'-'+restored.editing)??restored.editBody):''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(()=>restored.recovered?t('原留言的编辑凭证已丢失，编辑内容已保留为新留言草稿。','The original author token is unavailable. Your edits were kept as a new message draft.'):''),discarded=useRef(false);"
+      },
+      {
+        "line": 53,
+        "text": "const commentEditKey=id=>'lx-comment-edit-'+w+'-'+id;"
+      },
+      {
+        "line": 54,
+        "text": "useEffect(()=>{"
+      },
+      {
+        "line": 55,
+        "text": "  if(discarded.current){localStorage.removeItem(draftKey);setDirty(false);return;}"
+      },
+      {
+        "line": 56,
+        "text": "  if(editing)localStorage.setItem(commentEditKey(editing),editBody);"
+      },
+      {
+        "line": 57,
+        "text": "  const composite={...draft,reply:reply?{id:reply.id,name:reply.name,world:w}:null,editing,editBody};"
+      },
+      {
+        "line": 58,
+        "text": "  const dirty=Boolean(draft.body.trim()||editing||reply);"
+      },
+      {
+        "line": 59,
+        "text": "  if(dirty||draft.name.trim())localStorage.setItem(draftKey,JSON.stringify(composite));else localStorage.removeItem(draftKey);"
+      },
+      {
+        "line": 60,
+        "text": "  setDirty(dirty,()=>{discarded.current=true;if(editing)localStorage.removeItem(commentEditKey(editing));localStorage.removeItem(draftKey);setDraft({name:'',body:''});setReply(null);setEditing(null);setEditBody('');setDirty(false);});"
+      },
+      {
+        "line": 61,
+        "text": "  return()=>setDirty(false);"
+      },
+      {
+        "line": 62,
+        "text": "},[draft,reply,editing,editBody,w]);"
+      },
+      {
+        "line": 63,
+        "text": "useEffect(()=>{"
+      },
+      {
+        "line": 64,
+        "text": "  if(r.loading||r.error)return;"
+      },
+      {
+        "line": 65,
+        "text": "  if(reply&&!r.data.some(c=>c.id===reply.id&&c.world===w)){setReply(null);setMessage(t('原回复目标已移除，文字仍保存在草稿中。','The reply target was removed. Your message text is still in the draft.'));}"
+      },
+      {
+        "line": 66,
+        "text": "  if(editing&&!r.data.some(c=>c.id===editing&&c.world===w)){setDraft(previous=>({...previous,body:[previous.body,editBody].filter(Boolean).join('\\n\\n')}));setEditing(null);setEditBody('');setMessage(t('原留言已移除，编辑内容已保留为新留言草稿。','The original message was removed. Your edits were kept as a new message draft.'));}"
+      },
+      {
+        "line": 67,
+        "text": "},[r.loading,r.error,r.data]);"
+      },
+      {
+        "line": 68,
+        "text": "async function startEdit(comment){"
+      },
+      {
+        "line": 69,
+        "text": "  if(busy||editing===comment.id)return;"
+      },
+      {
+        "line": 70,
+        "text": "  if(editing){localStorage.setItem(commentEditKey(editing),editBody);if(confirmLeave&&!await confirmLeave())return;}"
+      },
+      {
+        "line": 71,
+        "text": "  discarded.current=false;"
+      },
+      {
+        "line": 72,
+        "text": "  setEditing(comment.id);setEditBody(localStorage.getItem(commentEditKey(comment.id))??comment.body);"
+      },
+      {
+        "line": 73,
+        "text": "}"
+      },
+      {
+        "line": 74,
+        "text": "async function closeEdit(){"
+      },
+      {
+        "line": 75,
+        "text": "  if(busy||!editing)return;localStorage.setItem(commentEditKey(editing),editBody);"
+      },
+      {
+        "line": 76,
+        "text": "  if(confirmLeave&&!await confirmLeave())return;"
+      },
+      {
+        "line": 77,
+        "text": "  discarded.current=false;setEditing(null);setEditBody('');"
+      },
+      {
+        "line": 78,
+        "text": "}"
+      },
+      {
+        "line": 79,
+        "text": "async function submit(e){e.preventDefault();if(busy)return;setError('');setBusy(true);try{const v=await api('/api/comments',{method:'POST',body:{...draft,name:draft.name.trim()||t(\"过客\",\"Visitor\"),world:w,parentId:reply?.id||null}});localStorage.setItem(`lx-author-${v.comment.id}`,v.authorToken);setDraft({name:draft.name,body:''});setReply(null);setMessage(t(\"已经留下你的回声。\",\"Your message has been posted.\"));await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}async function mutate(c,method){if(busy)return;if(method==='DELETE'&&!window.confirm(t(\"删除这条留言及其回复？此操作无法撤销。\",\"Delete this message and all replies? This cannot be undone.\")))return;setBusy(true);setError('');try{await api(`/api/comments/${c.id}`,{method,headers:{'X-Author-Token':localStorage.getItem(`lx-author-${c.id}`)||''},...(method==='PATCH'?{body:{body:editBody}}:{})});localStorage.removeItem(commentEditKey(c.id));if(editing===c.id){setEditing(null);setEditBody('');}await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}function comment(c,depth=0){const owned=Boolean(localStorage.getItem(`lx-author-${c.id}`));return <article className={`comment-card ${depth?'is-reply':''}`} key={c.id}><header><span className=\"comment-avatar\">{c.name.slice(0,1)}</span><strong>{c.name}</strong><time>{date(c.createdAt)}</time></header>{editing===c.id?<div className=\"comment-edit\"><textarea disabled={busy} aria-label={t(\"编辑留言\",\"Edit message\")} value={editBody} onChange={e=>setEditBody(e.target.value)} maxLength=\"5000\"/><button disabled={busy||!editBody.trim()} className=\"button\" onClick={()=>mutate(c,'PATCH')}>{t(\"保存\",\"Save\")}</button><button disabled={busy} className=\"text-button\" onClick={closeEdit}>{t(\"取消\",\"Cancel\")}</button></div>:<p className=\"comment-body\">{c.body}</p>}<div className=\"comment-actions\"><button disabled={busy} onClick={()=>{setReply(c);document.getElementById('guestbook-body')?.focus();}}>{t(\"回复\",\"Reply\")}</button>{owned&&<><button disabled={busy} onClick={()=>startEdit(c)}>{localStorage.getItem(commentEditKey(c.id))!==null?t(\"继续编辑\",\"Continue editing\"):t(\"编辑\",\"Edit\")}</button><button disabled={busy} onClick={()=>mutate(c,'DELETE')}>{t(\"删除\",\"Delete\")}</button></>}</div><div className=\"replies\">{r.data.filter(x=>x.parentId===c.id).map(x=>comment(x,depth+1))}</div></article>;}const writing=<section className=\"guestbook-writing panel\"><span className=\"page-label\">WRITE A LITTLE NOTE</span><h2>{w==='spring'?t(\"风会替你送到\",\"Let the breeze deliver it\"):w==='summer'?t(\"寄一封来信\",\"Send a postcard\"):w==='autumn'?t(\"写在这一页边上\",\"A note in the margin\"):t(\"在雪地留下一行字\",\"A line in the snow\")}</h2><form onSubmit={submit}><label>{t(\"称呼\",\"Your name\")}<input disabled={busy} maxLength=\"100\" value={draft.name} placeholder={t(\"过客\",\"Visitor\")} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>{reply&&<div className=\"reply-banner\">{t(\"回复\",\"Reply\")} {reply.name}<button disabled={busy} type=\"button\" onClick={()=>setReply(null)}>{t(\"取消\",\"Cancel\")}</button></div>}<label>{t(\"想说的话\",\"Your message\")}<textarea disabled={busy} id=\"guestbook-body\" required maxLength=\"5000\" rows=\"6\" value={draft.body} placeholder={t(\"在这里，慢慢写…\",\"Take your time. Write a little…\")} onChange={e=>setDraft({...draft,body:e.target.value})}/></label><div className=\"form-bottom\"><small>{draft.body.length} / 5000</small><button className=\"button\" disabled={busy||!draft.body.trim()}>{busy?t(\"正在投递…\",\"Sending…\"):t(\"投递留言\",\"Post message\")} <Icon name=\"arrow\" size={16}/></button></div></form><Notice>{message}</Notice><p className=\"muted small\">{t(\"草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。\",\"Drafts and author tokens stay in this browser. Clearing browser data removes your ability to edit or delete your messages.\")}</p></section>;const stream=<section className=\"comment-stream\"><div className=\"section-heading\"><h2>{t(\"回声\",\"Echoes\")} <span>{r.data.length}</span></h2><span className=\"page-label\">{names[w]}</span></div><Status resource={r}/><Notice error>{error}</Notice>{!r.loading&&!r.error&&!r.data.length&&<Empty title={t(\"第一句话，留给你\",\"The first word is yours\")}>{t(\"这个世界的信箱还是空的。\",\"This world’s mailbox is still empty.\")}</Empty>}{r.data.filter(c=>!c.parentId||!r.data.some(p=>p.id===c.parentId)).slice().reverse().map(c=>comment(c))}</section>;return <div className={'guestbook-'+w}><Head page=\"guestbook\">{t('这里只保存这个世界的留言。路过也好，久坐也好。','Messages stay in this world. Pass by, or make yourself at home.')}</Head>{w==='spring'?<div className=\"spring-message-garden\"><header className=\"guestbook-world-note\"><Icon name=\"circle\" size={23}/><p>{t('写给风的信，在花间停一停。','Letters to the breeze, resting among flowers.')}</p></header>{writing}{stream}</div>:w==='summer'?<div className=\"summer-post-office\"><div className=\"summer-letter-stack\"><span className=\"page-label\">RECEIVED / LETTER POST</span>{stream}</div><aside className=\"summer-postcard\"><span className=\"postcard-stamp\">POST<br/>LETTERS</span>{writing}<div className=\"postcard-edge\"/></aside></div>:w==='autumn'?<div className=\"autumn-guest-notebook\"><aside className=\"notebook-spine\"><span className=\"page-label\">MARGINALIA</span><h2>{t('这一册的回声','Notes in this volume')}</h2><strong>{r.data.length}</strong><p>{t('条留言，保存在这一册。','messages, kept in this volume.')}</p><a href=\"#autumn-write\">{t('翻到空白页','Turn to a blank page')} ↓</a><a href={publicPath('/rss/'+w+'.xml')}>RSS ↗</a></aside><div className=\"notebook-pages\">{stream}<div id=\"autumn-write\">{writing}</div></div></div>:<div className=\"winter-snow-mail\">{writing}<div className=\"snow-mail-divider\"><Icon name=\"diamond\" size={17}/></div>{stream}</div>}</div>;}"
+      },
+      {
+        "line": 80,
+        "text": ""
+      },
+      {
+        "line": 81,
+        "text": "function readBookmarks(world){try{const saved=JSON.parse(localStorage.getItem('lx-bookmarks-'+world)||'[]');return Array.isArray(saved)?saved.filter(item=>item&&item.world===world&&typeof item.slug==='string'&&typeof item.title==='string'):[];}catch{return [];}}"
+      },
+      {
+        "line": 82,
+        "text": "function ContentIndex({mode}){"
+      },
+      {
+        "line": 83,
+        "text": "  const t=useText(),{route,lang,media}=useSite(),w=route.world,r=useData(`/api/content?world=${w}`),[tag,setTag]=useState(''),[category,setCategory]=useState(()=>new URLSearchParams(location.search).get('category')||''),[series,setSeries]=useState(()=>new URLSearchParams(location.search).get('series')||''),[selected,setSelected]=useState(''),[bookmarks]=useState(()=>readBookmarks(w)),[onlySaved,setOnlySaved]=useState(()=>new URLSearchParams(location.search).get('saved')==='1');"
+      },
+      {
+        "line": 84,
+        "text": "  const published=r.data.filter(x=>x.status==='published').filter(x=>mode==='projects'?x.kind==='project':mode==='articles'?x.kind!=='project':mode==='notes'?x.kind==='note':true),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published;"
+      },
+      {
+        "line": 85,
+        "text": "  const bookmarkSlugs=new Set(bookmarks.map(item=>item.slug)),bookmarkCount=published.filter(item=>bookmarkSlugs.has(item.slug)).length,base=onlySaved?published.filter(item=>bookmarkSlugs.has(item.slug)):source,tags=[...new Set(base.flatMap(x=>x.tags||[]))],categories=[...new Set(base.map(x=>x.category).filter(Boolean))],seriesNames=[...new Set(base.map(x=>x.series).filter(Boolean))],items=base.filter(x=>(!tag||x.tags?.includes(tag))&&(!category||x.category===category)&&(!series||x.series===series)),active=items.find(x=>x.slug===selected)||items[0];"
+      },
+      {
+        "line": 86,
+        "text": "  const thumb=x=>x.cover?<Artwork image={{src:x.cover}} className=\"content-cover\"/>:null;"
+      },
+      {
+        "line": 87,
+        "text": "  const entry=(x,i)=><button key={x.slug} className={active?.slug===x.slug?'entry active':'entry'} onClick={()=>setSelected(x.slug)}>{thumb(x)}<span className=\"entry-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><Tags tags={x.tags}/><Icon name=\"arrow\" size={18}/></button>;"
+      },
+      {
+        "line": 88,
+        "text": "  const preview=active&&<section className=\"entry-preview\" >{thumb(active)}<span className=\"page-label\">{active.kind==='project'?'PROJECT':'SELECTED ENTRY'}</span><h2>{active.title}</h2><p>{active.summary||t('打开全文，继续阅读。','Open the full entry to keep reading.')}</p><Tags tags={active.tags}/>{active.category&&<p className=\"entry-classification\">{t('分类','Category')} / {active.category}</p>}{active.series&&<p className=\"entry-classification\">{t('系列','Series')} / {active.series}</p>}<Link className=\"button\" to={readPath(w,active.slug)}>{t('阅读全文','Read entry')} <Icon name=\"arrow\" size={16}/></Link><div className=\"preview-foot\"><time>{date(active.date)}</time><span>{active.lang.toUpperCase()}</span></div></section>;"
+      },
+      {
+        "line": 89,
+        "text": "  return <>{mode==='articles'&&w==='autumn'&&<Artwork className=\"autumn-article-opening\" image={media.autumn?.images?.find(x=>x.src.endsWith('/image-3.webp'))} alt={t('中式古建与庭院','Traditional architecture and courtyard')} loading=\"eager\"/>}<Head page={mode}/> {mode==='archive'&&<section className=\"local-bookmarks-bar\"><button className={onlySaved?'bookmark-filter active':'bookmark-filter'} aria-pressed={onlySaved} onClick={()=>{setOnlySaved(!onlySaved);setTag('');setCategory('');setSeries('');setSelected('');}}><span aria-hidden=\"true\">{onlySaved?'★':'☆'}</span>{t('本机收藏','Saved on this device')} <strong>{bookmarkCount}</strong></button><p>{onlySaved?t('按原文语言显示，点击按钮返回全部归档。','Shown in the original language. Select again to return to all entries.'):t('仅当前世界 · 收藏保存在这个浏览器。','This world only · bookmarks stay in this browser.')}</p></section>}<Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}<div className=\"filter-row\"><button className={!tag?'active':''} onClick={()=>setTag('')}>{t('全部标签','All tags')} <span>{base.length}</span></button>{tags.map(value=><button className={tag===value?'active':''} key={value} onClick={()=>setTag(value)}>{value}</button>)}{categories.length>0&&<select value={category} aria-label={t('内容分类','Entry category')} onChange={e=>setCategory(e.target.value)}><option value=\"\">{t('全部分类','All categories')}</option>{categories.map(x=><option key={x}>{x}</option>)}</select>}{seriesNames.length>0&&<select value={series} aria-label={t('文章系列','Article series')} onChange={e=>setSeries(e.target.value)}><option value=\"\">{t('全部系列','All series')}</option>{seriesNames.map(x=><option key={x}>{x}</option>)}</select>}{(tag||category||series)&&<button onClick={()=>{setTag('');setCategory('');setSeries('');}}>{t('清除筛选','Clear filters')} ×</button>}<a className=\"rss-link\" href={publicPath(`/rss/${w}.xml`)}><Icon name=\"rss\" size={14}/> RSS</a></div>{!r.loading&&!items.length?<Empty title={onlySaved?t('这里还没有收藏','No saved entries yet'):mode==='projects'?t('项目尚未发布','No projects published yet'):t('这一页还很安静','A quiet page, for now')}>{onlySaved?t('打开一篇文字，点击「收藏到本机」，之后就能在这里找到。','Open an entry and select “Save on this device” to find it here later.'):t('已发布的内容会按照日期出现在这里。','Published entries appear here in date order.')}</Empty>:w==='spring'?<div className=\"spring-entry-garden\"><div className=\"spring-entry-flowers\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<span className=\"page-label\">{String(i+1).padStart(2,'0')} / {date(x.date)}</span><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\" size={19}/></Link>)}</div></div>:w==='summer'?<div className=\"summer-journal-layout\"><div className=\"summer-journal-line\"><span className=\"page-label\">JOURNAL / PAGES</span>{items.map(entry)}</div><aside className=\"summer-journal-selected\">{preview}</aside></div>:w==='winter'?<div className=\"winter-entry-ledger\"><header><span>{t('日期','DATE')}</span><span>{t('条目','ENTRY')}</span><span>{t('标签','TAGS')}</span></header>{items.map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<time>{date(x.date)}</time><div><h2>{x.title}</h2><p>{x.summary}</p></div><Tags tags={x.tags}/><Icon name=\"arrow\" size={17}/></Link>)}</div>:<div className=\"archive-split\"><div className=\"entry-list\">{items.map(entry)}</div>{preview}</div>}</>;"
+      },
+      {
+        "line": 90,
+        "text": "}"
+      },
+      {
+        "line": 91,
+        "text": "function Photos(){return <SummerAtmosphere/>;}"
+      },
+      {
+        "line": 92,
+        "text": ""
+      },
+      {
+        "line": 93,
+        "text": "function Reader(){const t=useText();const {route,lang}=useSite(),w=route.world,r=useData(`/api/content/${w}/${route.slug}`,null),all=useData(`/api/content?world=${w}`),body=useRef(null),[toc,setToc]=useState([]),[image,setImage]=useState(null),[progress,setProgress]=useState(0),[saved,setSaved]=useState(()=>Number(localStorage.getItem(`lx-read-${w}-${route.slug}`)||0)),[copyNotice,setCopyNotice]=useState(''),[bookmarks,setBookmarks]=useState(()=>readBookmarks(w));useEffect(()=>{if(r.data?.title)document.title=`${r.data.title} — 陆循`;},[r.data?.title]);const rendered=useMemo(()=>{if(r.data?.ir||!r.data?.body||!['published','draft'].includes(r.data.status))return '';let text=r.data.body;const code=[];text=text.replace(/```[\\s\\S]*?```|~~~[\\s\\S]*?~~~|`[^`\\n]+`/g,value=>{const key=`LXCODEPLACEHOLDER${code.length}END`;code.push(value);return key;});const maths=[];text=text.replace(/\\$\\$([\\s\\S]+?)\\$\\$|(?<!\\\\)\\$([^\\n$]+?)\\$/g,(_,block,inline)=>{const key=`LXMATHPLACEHOLDER${maths.length}END`;maths.push(katex.renderToString(block||inline,{throwOnError:false,displayMode:Boolean(block),trust:false}));return key;});const notes=[];text=text.replace(/^\\[\\^([^\\]]+)\\]:\\s*(.+)$/gm,(_,key,value)=>{notes.push({key,value});return '';}).replace(/\\[\\^([^\\]]+)\\]/g,(_,key)=>`<sup><a href=\"#fn-${key.replace(/[^\\w-]/g,'')}\">[${key}]</a></sup>`);if(notes.length)text+='\\n\\n---\\n\\n'+notes.map(n=>`<p id=\"fn-${n.key.replace(/[^\\w-]/g,'')}\"><strong>[${n.key}]</strong> ${n.value}</p>`).join('\\n');text=text.replace(/LXCODEPLACEHOLDER(\\d+)END/g,(_,n)=>code[Number(n)]);let html=marked.parse(text);html=html.replace(/LXMATHPLACEHOLDER(\\d+)END/g,(_,n)=>maths[Number(n)]);return DOMPurify.sanitize(html,{ADD_ATTR:['target'],ADD_TAGS:['annotation']});},[r.data?.body,r.data?.ir]);useEffect(()=>{if(!body.current||(!rendered&&!r.data?.ir))return;body.current.querySelectorAll('img').forEach(img=>Object.entries(artworkStyle(img.getAttribute('src'))).forEach(([key,value])=>img.style.setProperty(key,value)));const headings=[...body.current.querySelectorAll('h1,h2,h3')].map((e,i)=>{if(!e.id)e.id=`section-${i}`;return {id:e.id,text:e.textContent,level:e.tagName};});setToc(headings);body.current.querySelectorAll('.copy-code').forEach(button=>button.remove());body.current.querySelectorAll('pre code').forEach(el=>{hljs.highlightElement(el);const button=document.createElement('button');button.className='copy-code';button.textContent=t(\"复制\",\"Copy\");button.onclick=async()=>{try{await navigator.clipboard.writeText(el.textContent);button.textContent=t(\"已复制\",\"Copied\");setTimeout(()=>{button.textContent=t(\"复制\",\"Copy\");},1800);}catch{setCopyNotice(t(\"复制失败，请手动选择代码。\",\"Copy failed. Please select and copy the code manually.\"));}};el.parentElement.appendChild(button);});const tick=()=>{const e=body.current;if(!e)return;const rect=e.getBoundingClientRect(),v=Math.max(0,Math.min(100,(-rect.top+window.innerHeight*.25)/Math.max(1,e.offsetHeight-window.innerHeight*.5)*100));setProgress(v);if(v>0)localStorage.setItem(`lx-read-${w}-${route.slug}`,String(Math.round(v)));};window.addEventListener('scroll',tick,{passive:true});return()=>window.removeEventListener('scroll',tick);},[rendered,r.data?.ir,lang]);const item=r.data,published=item?.status==='published',readable=Boolean(item&&['published','draft'].includes(item.status)),others=all.data.filter(x=>x.status==='published'&&x.slug!==route.slug),seriesItems=published&&item.series?all.data.filter(x=>x.status==='published'&&x.series===item.series&&x.lang===item.lang).sort((a,b)=>a.date.localeCompare(b.date)):[],seriesPosition=seriesItems.findIndex(x=>x.slug===route.slug),seriesPrevious=seriesItems[seriesPosition-1],seriesNext=seriesItems[seriesPosition+1];"
+      },
+      {
+        "line": 94,
+        "text": "const bookmarked=Boolean(item&&bookmarks.some(entry=>entry.slug===item.slug));"
+      },
+      {
+        "line": 95,
+        "text": "function toggleBookmark(){if(!published)return;const next=bookmarked?bookmarks.filter(entry=>entry.slug!==item.slug):[...bookmarks,{world:w,slug:item.slug,title:item.title}];localStorage.setItem('lx-bookmarks-'+w,JSON.stringify(next));setBookmarks(next);}"
+      },
+      {
+        "line": 96,
+        "text": "const metadata=readable&&<div className=\"reader-metadata\"><span className=\"publication-status\"><Icon name=\"check\" size={12}/>{published?t('已发布','Published'):t('草稿预览 · 仅管理员可见','Draft preview · administrators only')}</span><span>{published?t('发布','Published'):t('内容日期','Entry date')} <time>{date(item.date)}</time></span>{item.updatedAt&&<span>{t('修订','Revised')} <time>{date(item.updatedAt)}</time></span>}{item.revisionStatus&&<span>{t('修订状态','Revision status')} / {item.revisionStatus}</span>}</div>;"
+      },
+      {
+        "line": 97,
+        "text": "const classification=readable&&<div className=\"reader-classification\">{item.category&&<Link to={`${readingIndex(w)}?category=${encodeURIComponent(item.category)}`}>{t('分类','Category')} / {item.category} ↗</Link>}{item.series&&<Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('系列','Series')} / {item.series} ↗</Link>}<Tags tags={item.tags}/></div>;"
+      },
+      {
+        "line": 98,
+        "text": "const heading=readable&&<header className=\"reader-head\"><Link className=\"text-link\" to={readingIndex(w)}><Icon name=\"back\" size={15}/> {t('返回文字','Back to writing')}</Link>{metadata}<h1>{item.title}</h1><p>{item.summary}</p>{classification}{item.lang!==lang&&<Notice>{t('本篇正文以原文语言显示。','This entry is shown in its original language.')}</Notice>}{item.revisionNote&&<p className=\"revision-note\">{t('修订说明','Revision note')} · {item.revisionNote}</p>}{saved>2&&saved<98&&<button className=\"text-button\" onClick={()=>{const e=body.current;window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top+e.offsetHeight*saved/100-window.innerHeight*.25,behavior:'smooth'});setSaved(0);}}>{t('继续上次阅读','Resume reading')} · {saved}%</button>}</header>;"
+      },
+      {
+        "line": 99,
+        "text": "const article=<article ref={body} className=\"article-body\" {...(r.data?.ir?{}:{dangerouslySetInnerHTML:{__html:rendered}})} onClick={e=>{if(e.target.tagName==='IMG')setImage({src:e.target.src,alt:e.target.alt});}}>{r.data?.ir&&<ArticleBody blocks={publicIR(r.data.ir.blocks)}/>}</article>;"
+      },
+      {
+        "line": 100,
+        "text": "const contents=<aside className=\"reader-toc\"><span className=\"page-label\">{t('本篇目录','ON THIS PAGE')}</span><nav aria-label={t('文章目录','Table of contents')}>{toc.map(x=><a className={x.level==='H3'?'toc-sub':''} href={`#${x.id}`} key={x.id}>{x.text}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>{t('订阅这个世界 ↗','Subscribe to this world ↗')}</a></aside>;"
+      },
+      {
+        "line": 101,
+        "text": "const afterword=readable&&<><Notice>{copyNotice}</Notice>{item.series&&<nav className=\"series-navigation\" aria-label={t('系列导航','Series navigation')}><div><span className=\"page-label\">{t('同一系列','IN THIS SERIES')}</span><h2>{item.series}</h2><Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('查看系列目录','Browse this series')} ↗</Link></div><div>{seriesPrevious&&<Link to={readPath(w,seriesPrevious.slug)}>← {t('上一篇','Previous')}<strong>{seriesPrevious.title}</strong></Link>}{seriesNext&&<Link to={readPath(w,seriesNext.slug)}>{t('下一篇','Next')} →<strong>{seriesNext.title}</strong></Link>}</div></nav>}<section className=\"related\"><h2>{t('继续走走','Keep exploring')}</h2>{others.filter(x=>x.lang===item.lang).slice(0,3).map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{x.title}<Icon name=\"arrow\" size={16}/></Link>)}<Link to={readingIndex(w)}>{t('查看全部文字','Browse all entries')} <Icon name=\"arrow\" size={16}/></Link></section></>;"
+      },
+      {
+        "line": 102,
+        "text": "return <><div className=\"reading-progress\" style={{width:`${progress}%`}}/><Status resource={r}/>{r.error||item&&!readable?<><Notice error>{!r.error&&t('这篇内容尚未公开发布。','This entry has not been published.')}</Notice><Link className=\"button\" to={readingIndex(w)}>{t('返回文字','Back to writing')}</Link></>:readable&&<div className={`reader-${w}`}>{w==='summer'?<>{heading}<div className=\"summer-reading-sheet\"><div className=\"summer-reading-dateline\"><span>JOURNAL / LONG READ</span><span>{date(item.date)}</span></div>{contents}{article}<footer className=\"summer-reading-signoff\">— {t('读到这里，谢谢你。','Thank you for reading.')}</footer></div>{afterword}</>:w==='autumn'?<div className=\"autumn-reading-notebook\"><aside className=\"autumn-reading-rail\"><span className=\"page-label\">WRITING / NOTEBOOK</span>{contents}</aside><div className=\"autumn-reading-page\">{heading}{article}{afterword}</div></div>:w==='spring'?<><div className=\"spring-reading-heading\"><Icon name=\"circle\" size={30}/>{heading}</div><div className=\"spring-reading-body\">{article}{contents}</div>{afterword}</>:<>{heading}<div className=\"winter-reading-workspace\">{contents}<div className=\"winter-reading-document\">{article}</div></div>{afterword}</>}</div>}{image&&<Lightbox image={image} onClose={()=>setImage(null)}/>}</>;}"
+      },
+      {
+        "line": 103,
+        "text": "function Search(){"
+      },
+      {
+        "line": 104,
+        "text": "  const {route,lang,media}=useSite(),t=useText(),w=route.world,r=useData(`/api/content?world=${w}`),[query,setQuery]=useState('');"
+      },
+      {
+        "line": 105,
+        "text": "  const published=r.data.filter(x=>x.status==='published'),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published,items=searchEntries(source,query,w),tags=[...new Set(source.flatMap(x=>x.tags||[]))];"
+      },
+      {
+        "line": 106,
+        "text": "  const field=<div className=\"search-field\"><Icon name=\"search\"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('输入标题、标签或摘要…','Search titles, tags or summaries…')} aria-label={t('搜索当前世界','Search this world')}/>{query&&<button className=\"icon-button\" aria-label={t('清空搜索','Clear search')} onClick={()=>setQuery('')}><Icon name=\"close\"/></button>}</div>;"
+      },
+      {
+        "line": 107,
+        "text": "  const results=<><Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}{query&&<p className=\"search-count\">{t('找到','Found')} <strong>{items.length}</strong> {t('个结果','results')} · {names[w]}</p>}<div className=\"search-results\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}><span className=\"search-result-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\"/></Link>)}</div>{query&&!r.loading&&!items.length&&<Empty title={t('还没有找到','No matches yet')}>{t('换一个词试试。','Try another word, or browse the archive.')}</Empty>}{!query&&<div className=\"search-suggestions\"><span className=\"page-label\">{t('从标签开始','START WITH A TAG')}</span>{tags.map(tag=><button key={tag} onClick={()=>setQuery(tag)}>{tag} ↗</button>)}{!tags.length&&<p className=\"muted\">{t('输入一个词，开始寻找。','Enter a word to start looking.')}</p>}</div>}</>;"
+      },
+      {
+        "line": 108,
+        "text": "  return <><Head page=\"search\">{t('只寻找这个世界里已经发布的文字。','Search published entries in this world only.')}</Head>{w==='spring'?<section className=\"search-spring\"><div className=\"spring-search-prompt\"><Icon name=\"circle\" size={33}/><span className=\"page-label\">A WORD, A LITTLE ENCOUNTER</span>{field}</div><div className=\"spring-search-garden\">{results}</div></section>:w==='summer'?<section className=\"search-summer\"><aside className=\"summer-search-cover\">{media[w]?.images?.[0]&&<img src={media[w].images[0].src} alt={t('夏日重现世界配图','World artwork')}/>}<div><span>LITTLE<br/>FINDINGS</span><p>{t('在日子的夹页里，找一束光。','Find a little light between the pages.')}</p></div></aside><div className=\"summer-search-paper\">{field}{results}</div></section>:w==='autumn'?<section className=\"search-autumn\"><aside className=\"catalog-rail\"><span>CATALOGUE / 03</span><h2>{t('文字检索','The catalogue')}</h2><p>{t('标题、摘要与标签，依相关性排列。','Titles, summaries and tags, ranked by relevance.')}</p><Link to=\"/autumn/articles\">{t('浏览技术文章','Browse the writing')} →</Link></aside><div className=\"catalog-results\">{field}{results}</div></section>:<section className=\"search-winter\"><header className=\"winter-search-command\"><span className=\"page-label\">FIRST LOVE / LOCAL INDEX</span><span>{source.length} {t('篇已发布','published entries')}</span></header>{field}<div className=\"winter-search-body\">{results}</div><footer><Icon name=\"diamond\" size={13}/>{t('仅检索当前世界，不跨世界混合结果。','This index never mixes results from other worlds.')}</footer></section>}</>;"
+      },
+      {
+        "line": 109,
+        "text": "}"
+      },
+      {
+        "line": 110,
+        "text": ""
+      },
+      {
+        "line": 111,
+        "text": "function Monitor(){const t=useText();const {route}=useSite(),session=useData('/api/session',null),[data,setData]=useState(null),[error,setError]=useState('');useEffect(()=>{if(session.data?.admin)api('/api/admin/monitoring').then(setData).catch(e=>setError(e.message));},[session.data?.admin]);return <><Head page=\"monitor\">{t(\"服务器的私人状态入口。\",\"Your private server status.\")}</Head><Status resource={session}/><Notice error>{error}</Notice>{session.data&&!session.data.admin?<section className=\"panel private-panel\"><Icon name=\"diamond\" size={38}/><h2>{t(\"这是站长的私人面板\",\"The owner’s private panel\")}</h2><p>{t(\"监测配置与主机信息仅在登录后读取。\",\"Monitoring settings and host information are fetched only after login.\")}</p><Link className=\"button\" to=\"/autumn/admin\">{t(\"管理员登录\",\"Administrator login\")} <Icon name=\"arrow\" size={16}/></Link></section>:data?<><Notice>{data.collectorConfigured?t(\"已配置采集器\",\"Collector configured\"):t(\"尚未连接实时采集器；下方仅展示手动维护的信息。\",\"No live collector is connected. Only manually maintained information appears below.\")}</Notice>{!data.configured?<Empty title={t(\"探针尚未配置\",\"Monitoring is not configured\")}>{t(\"进入管理面板添加主机。当前没有实时运行指标。\",\"Add hosts in administration. No live metrics are available.\")}</Empty>:<div className=\"subscription-grid\">{data.hosts.map(x=><article className=\"subscription-card\" key={x.id}><span className=\"pill\">{t(\"手动状态\",\"Manual status\")} · {x.status||'unknown'}</span><h2>{x.name}</h2><p>{x.note}</p>{x.url&&<a href={x.url} target=\"_blank\" rel=\"noopener noreferrer\">{t(\"访问服务 ↗\",\"Open service ↗\")}</a>}</article>)}</div>}<Link className=\"text-link\" to=\"/autumn/admin\">{t(\"管理探针配置\",\"Manage monitoring\")} <Icon name=\"arrow\" size={16}/></Link></>:session.data?.admin&&!error?<p role=\"status\">{t(\"正在读取私人配置…\",\"Loading private settings…\")}</p>:null}</>;}"
+      },
+      {
+        "line": 112,
+        "text": "function Tools(){const t=useText();const {route}=useSite();return <><Head page=\"tools\">{t(\"一些实用的入口，安静地放在这里。\",\"Useful entrances, quietly kept here.\")}</Head><div className=\"tool-grid\"><Link to={'/spring/memberships'}><span>01 / MEMBERSHIPS</span><Icon name=\"diamond\" size={34}/><h2>{t(\"订阅备忘录\",\"Membership ledger\")}</h2><p>{t(\"查找分类、预算与到期时间。\",\"Browse categories, recorded budgets and expiry dates.\")}</p><Icon name=\"arrow\"/></Link><Link to={'/spring/monitor'}><span>02 / MONITOR</span><Icon name=\"wave\" size={34}/><h2>{t(\"服务探针\",\"Service monitor\")}</h2><p>{t(\"管理员专属的服务信息入口。\",\"A private service information panel for the owner.\")}</p><Icon name=\"arrow\"/></Link></div></>;}"
+      },
+      {
+        "line": 113,
+        "text": "function Information({page}){"
+      },
+      {
+        "line": 114,
+        "text": "  const {route,media}=useSite(),t=useText(),w=route.world;"
+      },
+      {
+        "line": 115,
+        "text": "  const source=(href,label)=><a href={href} target=\"_blank\" rel=\"noopener noreferrer\">{label} ↗</a>;"
+      },
+      {
+        "line": 116,
+        "text": "  const sections=page==='guide'?["
+      },
+      {
+        "line": 117,
+        "text": "    {title:t('入口','Entrances'),body:<><p>{t('右上角的符号连接四个世界，可以随意走走。','The header symbols connect four worlds. Feel free to explore.')}</p><nav>{Object.entries(names).map(([key,name])=><Link key={key} to={'/'+key}>{name} ↗ </Link>)}</nav></>},"
+      },
+      {
+        "line": 118,
+        "text": "    {title:t('阅读','Reading'),body:<p>{t('文章支持目录、阅读进度、代码复制和正文图片预览。','Articles offer a table of contents, reading progress, code copying and image previews.')}</p>},"
+      },
+      {
+        "line": 119,
+        "text": "    {title:t('留言','Guestbooks'),body:<p>{t('每个世界有独立留言。回复和编辑凭证留在当前浏览器，清理浏览器数据后可能无法再修改原留言。','Each world has its own guestbook. Reply and editing credentials stay in this browser; clearing browser data may remove your ability to edit a message.')}</p>},"
+      },
+      {
+        "line": 120,
+        "text": "    {title:t('声音','Sound'),body:<p>{t('有配乐时可以播放、暂停、静音和调整音量。浏览器可能需要先点击页面才能播放。','When a soundtrack is available, use play, pause, mute and volume controls. Your browser may require a click before playback.')}</p>}"
+      },
+      {
+        "line": 121,
+        "text": "  ]:["
+      },
+      {
+        "line": 122,
+        "text": "    {title:t('建造这个小站的工具','Tools behind this site'),body:<p className=\"credit-links\">{source('https://react.dev/','React')}{source('https://vite.dev/','Vite')}{source('https://marked.js.org/','Marked')}{source('https://github.com/cure53/DOMPurify','DOMPurify')}{source('https://highlightjs.org/','highlight.js')}{source('https://katex.org/','KaTeX')}</p>},"
+      },
+      {
+        "line": 123,
+        "text": "    {title:t('视觉实验与许可','Visual experiments and licensing'),body:<><p>{t('流体交互参考 PavelDoGreat 的 WebGL Fluid Simulation（MIT）。原始来源与许可随项目保留。','The fluid interaction references PavelDoGreat’s WebGL Fluid Simulation (MIT). Its source attribution and license are preserved with the project.')}</p><p>{source('https://github.com/PavelDoGreat/WebGL-Fluid-Simulation','WebGL Fluid Simulation')} · <a href={publicPath(\"/vendor/fluid-LICENSE.txt\")}>{t('查看保留的 MIT 许可','Read the preserved MIT license')}</a></p></>},"
+      },
+      {
+        "line": 124,
+        "text": "    {title:t('字体','Typography'),body:<p>{source('https://github.com/googlefonts/googlesans-code','Google Sans Code')} {t('用于等宽标签，正文采用系统字体回退；字体加载以实际运行环境为准。','is used for monospaced labels. Body text uses system font fallbacks. Availability depends on the browser environment.')}</p>},"
+      },
+      {
+        "line": 125,
+        "text": "    {title:t('配图与音乐','Artwork and audio'),body:<><p>{t('配图和音乐来自站长本次提供的素材。文件名称保留在清单中；原作者与授权信息尚未完整提供，不将这些素材声明为本站原创。','Artwork and audio were supplied for this site. Original filenames remain in the manifest. Complete creator and permission details have not been supplied; these assets are not claimed as original work by this site.')}</p><a href={publicPath(\"/media.json\")}>{t('查看素材清单','View the asset manifest')} ↗</a></>}"
+      },
+      {
+        "line": 126,
+        "text": "  ];"
+      },
+      {
+        "line": 127,
+        "text": "  const heading=<Head page={page}/>;"
+      },
+      {
+        "line": 128,
+        "text": "  const section=(item,i)=><section className=\"information-section\" id={`info-${i}`} key={item.title}><span className=\"info-number\">{String(i+1).padStart(2,'0')}</span><h2>{item.title}</h2>{item.body}</section>;"
+      },
+      {
+        "line": 129,
+        "text": "  return <div className={`information-${w} information-${page}`}>{w==='spring'?<>{heading}<div className=\"spring-information-intro\"><Icon name=\"circle\" size={35}/><span>{t('把小站的来处与使用方式，轻轻放在这里。','A little space for how this site works and where it came from.')}</span></div><div className=\"spring-information-cards\">{sections.map(section)}</div></>:w==='summer'?<><div className=\"summer-information-cover\"><span className=\"page-label\">JOURNAL / FIELD NOTES</span>{heading}<nav>{sections.map((x,i)=><a key={x.title} href={`#info-${i}`}>{String(i+1).padStart(2,'0')} — {x.title}</a>)}</nav></div><article className=\"summer-information-letter\"><span className=\"letter-stamp\">READ ME<br/>夏日重现</span>{sections.map(section)}<span className=\"information-end\">— {t('陆循的小站','Lu Xun’s little site')}</span></article></>:w==='autumn'?<><aside className=\"autumn-information-index\">{heading}<span className=\"page-label\">CONTENTS</span><nav>{sections.map((x,i)=><a href={`#info-${i}`} key={x.title}>{String(i+1).padStart(2,'0')} / {x.title}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>RSS ↗</a></aside><article className=\"autumn-information-pages\">{sections.map(section)}</article></>:<>{heading}<div className=\"winter-information-summary\"><Icon name=\"diamond\" size={28}/><p>{t('站点档案','SITE DOCUMENTATION')}</p><span>{sections.length} {t('个章节 · 点击展开','sections · select to expand')}</span></div><div className=\"winter-information-panels\">{sections.map((x,i)=><details open={i===0} key={x.title}><summary><span>{String(i+1).padStart(2,'0')}</span><h2>{x.title}</h2><Icon name=\"plus\" size={17}/></summary><div>{x.body}</div></details>)}</div></>}</div>;"
+      },
+      {
+        "line": 130,
+        "text": "}"
+      },
+      {
+        "line": 131,
+        "text": "function Space(){const {route,media,lang}=useSite(),w=route.world;const image=spaceArtwork(w,media);return <section className={'quiet-space quiet-space-'+w}><Artwork image={image} alt={lang==='en'?'Seasonal landscape':'季节风景'} loading=\"eager\"/><Link className=\"space-return\" to={'/'+w}><Icon name=\"back\"/>{lang==='en'?'Return home':'返回首页'}</Link></section>;}"
+      },
+      {
+        "line": 132,
+        "text": "export default function PublicPage(){const t=useText();const {route,media}=useSite();const page=route.page;let content;if(page==='knowledge')content=<Knowledge/>;else if(page==='about')content=<About/>;else if(page==='friends')content=<Friends/>;else if(page==='guestbook')content=<Guestbook key={route.world}/>;else if(isSpace(route.world,page))content=<Space/>;else if(['notes','articles'].includes(page))content=<ContentIndex key={`${route.world}-${page}`} mode={page}/>;else if(page==='photos')content=<Photos/>;else if(page==='read')content=<Reader key={`${route.world}-${route.slug}`}/>;else if(page==='search')content=<Search key={route.world}/>;else if(page==='memberships')content=<Memberships/>;else if(page==='monitor')content=<Monitor/>;else if(page==='tools')content=<Tools/>;else if(['guide','updates','credits'].includes(page))content=<Information page={page}/>;else content=<div className=\"not-found\"><span>404</span><h1>{t(\"这一页，走散了\",\"This page wandered away\")}</h1><p>{t(\"沿着原路，回到这个世界。\",\"Follow the path back to this world.\")}</p><Link className=\"button\" to={`/${route.world}`}>{t(\"返回首页\",\"Return home\")} <Icon name=\"arrow\" size={16}/></Link></div>;return <div className={`page-shell page-${page}`}>{staticMode()&&['guestbook','friends','memberships','monitor'].includes(page)&&<Notice>{staticMessage}</Notice>}{content}</div>;}"
+      },
+      {
+        "line": 133,
+        "text": ""
+      },
+      {
+        "line": 134,
+        "text": ""
+      },
+      {
+        "line": 135,
+        "text": ""
+      },
+      {
+        "line": 136,
+        "text": ""
+      },
+      {
+        "line": 137,
+        "text": ""
+      },
+      {
+        "line": 138,
+        "text": ""
+      },
+      {
+        "line": 139,
+        "text": ""
+      },
+      {
+        "line": 140,
+        "text": ""
+      }
+    ],
+    "replacement": "import {spaceArtwork,pageArtwork} from './space-scenes.mjs';\nimport {readingIndex,isSpace} from '../../src/route-policy.mjs';\nimport Artwork,{artworkStyle} from './Artwork.jsx';\nimport SummerAtmosphere from './SummerAtmosphere.jsx';\nimport {randomCover} from './designPolicy.mjs';\r\nimport Memberships from './Memberships.jsx';\r\nimport {ArticleBody} from '../../src/components/ArticleBody.mjs';\r\nimport {publicPath,publicIR,staticMode,staticMessage} from './static.mjs';\r\nimport React,{useEffect,useMemo,useRef,useState} from 'react';\r\nimport {marked} from 'marked';\r\nimport DOMPurify from 'dompurify';\r\nimport hljs from 'highlight.js/lib/common';\r\nimport katex from 'katex';\r\nimport 'katex/dist/katex.min.css';\r\nimport {useSite,Link,Icon,PageHead,Empty,Notice,useData,api,names} from './ui.jsx';\r\nimport {orderFriends,searchEntries} from './domain.mjs';\r\nimport Knowledge from './Knowledge.jsx';\r\nimport {storage as localStorage} from './storage.mjs';\r\nconst useText=()=>{const {lang}=useSite();return (zh,en)=>lang==='en'?en:zh;};\r\n\r\nconst words={about:['关于陆循','About Lu Xun'],friends:['友链','Links'],guestbook:['留下一点回声','Leave an echo'],notes:['日子，慢慢写','A journal, slowly'],photos:['收藏一些光','A collection of light'],articles:['文字与片刻','Writing & moments'],projects:['做过的东西','Projects'],archive:['时间的索引','Archive'],search:['寻找一段文字','Search this world'],memberships:['订阅备忘录','Membership ledger'],tools:['日常工具箱','Everyday tools'],monitor:['服务探针','Service monitor'],guide:['站点使用说明','Site guide'],updates:['更新记录','Site updates'],credits:['由衷致谢','Credits']};\r\nconst date=value=>{if(!value)return '—';const raw=String(value);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw;const parsed=new Date(raw);return Number.isNaN(parsed.getTime())?raw.slice(0,10):[parsed.getFullYear(),String(parsed.getMonth()+1).padStart(2,'0'),String(parsed.getDate()).padStart(2,'0')].join('-');};\r\nconst readPath=(w,s)=>`/${w}/read/${s}`;\r\nfunction Head({page,children}){const {lang}=useSite();return <PageHead label={page.toUpperCase()} title={words[page]?.[lang==='en'?1:0]||page}>{children}</PageHead>;}\r\nfunction Status({resource}){const t=useText();return <>{resource.loading&&<p className=\"loading-line\" role=\"status\">{t(\"正在读取…\",\"Loading…\")}</p>}<Notice error>{resource.error}</Notice>{resource.error&&<button className=\"button secondary\" onClick={resource.refresh}>{t(\"重试\",\"Try again\")}</button>}</>;}\r\nfunction Tags({tags=[]}){return <span className=\"tags\">{tags.map(t=><span key={t}>{t}</span>)}</span>;}\r\nfunction Lightbox({image,onClose}){const t=useText();const close=useRef(null);useEffect(()=>{const previous=document.activeElement;close.current?.focus();const onKey=e=>{if(e.key==='Escape')onClose();if(e.key==='Tab'){e.preventDefault();close.current?.focus();}};document.addEventListener('keydown',onKey);const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=old;previous?.focus?.();};},[]);return <div className=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label={t(\"图片预览\",\"Image preview\")} onClick={onClose}><button ref={close} className=\"lightbox-close icon-button\" aria-label={t(\"关闭图片\",\"Close image\")} onClick={onClose}><Icon name=\"close\"/></button><figure onClick={e=>e.stopPropagation()}><img src={image.src} alt={image.alt||t(\"素材图片预览\",\"Artwork preview\")}/>{image.alt&&<figcaption>{image.alt}</figcaption>}</figure></div>;}\r\n\r\nfunction About(){\r\n  const {route,media,lang}=useSite(),t=useText(),w=route.world;\r\n  const copy=<div className=\"about-copy\"><span className=\"page-label\">HELLO, I'M</span><h2>{lang==='en'?'Lu Xun':'陆循'}<span>{lang==='en'?'陆循':'Lu Xun'}</span></h2><p>{t('欢迎来到我的一小片网络空间。','Welcome to my little corner of the web.')}</p><p>{t('这里有四个彼此独立的世界，留给文字、影像、相遇，以及日常使用的东西。你可以从右上角的符号，去另一个世界走走。','Four independent worlds hold writing, images, encounters and everyday tools. Follow the symbols in the header into another world.')}</p></div>;\r\n  return <><Head page=\"about\"/><section className=\"about-text-only\">{copy}</section></>;\n}\r\nfunction FriendAvatar({friend}){const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);return <span className=\"friend-avatar\"><span>{friend.name.slice(0,1)}</span>{!failed&&<img src={friend.avatar||new URL('/favicon.ico',friend.url).href} alt=\"\" loading=\"lazy\" referrerPolicy=\"no-referrer\" className={loaded?'is-loaded':''} onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>}</span>;}\nfunction Friends(){const t=useText();const r=useData('/api/friends'),items=useMemo(()=>[...r.data],[r.data]),[open,setOpen]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);async function submit(e){e.preventDefault();setBusy(true);setError('');setMessage('');try{const form=e.currentTarget;await api('/api/friend-requests',{method:'POST',body:Object.fromEntries(new FormData(form))});form.reset();setMessage(t(\"申请已保存，等待站长审核。\",\"Your request was saved for the owner to review.\"));}catch(e){setError(e.message);}finally{setBusy(false);}}return <><Head page=\"friends\">{t(\"怀明亦未寝\",\"Still awake, Huai Ming.\")}</Head><div className=\"section-heading\"><p>{items.length} {t(\"个站点\",\"sites\")} · {t(\"按收录顺序\",\"In order of collection\")}</p><button className=\"button secondary\" onClick={()=>setOpen(!open)}>{open?t(\"收起申请\",\"Close application\"):t(\"申请友链\",\"Apply for a link\")} <Icon name=\"plus\" size={15}/></button></div><Status resource={r}/><div className=\"friend-strip\">{items.map((f,i)=><a className=\"friend-card\" href={f.url} target=\"_blank\" rel=\"noopener noreferrer\" key={f.id}><span className=\"friend-number\">{String(i+1).padStart(2,'0')} ↗</span><FriendAvatar friend={f}/><h2>{f.name}</h2><p>{f.description&&!f.description.startsWith('单向参考')?f.description:new URL(f.url).hostname}</p></a>)}</div><p className=\"muted small\">{t(\"继续向下，发现别处的文字。参考收录不代表双方已互链。\",\"Keep exploring below. Reference links do not imply reciprocal links.\")}</p>{open&&<section className=\"panel application\"><h2>{t(\"交换一个入口\",\"Exchange an entrance\")}</h2><p>{t(\"欢迎有原创内容、可以正常访问、尊重彼此的个人站点。请填写真实站名与简介；审核结果以站点收录为准，暂未配置邮件通知。\",\"Personal sites with original content, working links and mutual respect are welcome. Please enter accurate details. Accepted requests appear in the directory; email notifications are not configured.\")}</p><form onSubmit={submit} className=\"form-grid\"><label>{t(\"站点名称\",\"Site name\")}<input name=\"name\" required maxLength=\"100\"/></label><label>{t(\"站点网址\",\"Site URL\")}<input name=\"url\" type=\"url\" required placeholder=\"https://\"/></label><label className=\"full\">{t(\"站点简介\",\"Description\")}<textarea name=\"description\" maxLength=\"1000\" required/></label><label className=\"full\">{t(\"头像地址（可选）\",\"Avatar URL (optional)\")}<input name=\"avatar\" type=\"url\" placeholder=\"https://\"/></label><div className=\"full\"><button className=\"button\" disabled={busy}>{busy?t(\"正在提交…\",\"Submitting…\"):t(\"提交申请\",\"Submit request\")}</button><Notice>{message}</Notice><Notice error>{error}</Notice></div></form></section>}</>;}\r\n\r\n\r\nexport function restoreGuestbookDraft(raw,world,tokenFor=id=>localStorage.getItem('lx-author-'+id)){\r\n  let value;try{value=JSON.parse(raw||'null');}catch{value=raw;}\r\n  if(typeof value==='string')value={body:value};\r\n  if(!value||typeof value!=='object'||Array.isArray(value))value={};\r\n  const text=(v,max)=>typeof v==='string'?v.slice(0,max):'';\r\n  const name=text(value.name,100),original=text(value.body,5000),editBody=text(value.editBody,5000);\r\n  const requestedEdit=typeof value.editing==='string'?value.editing:null;\r\n  const editing=requestedEdit&&tokenFor(requestedEdit)?requestedEdit:null;\r\n  const recoverEdit=Boolean(requestedEdit&&!editing&&editBody);\r\n  const body=recoverEdit?[original,editBody].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\\n\\n'):original;\r\n  const reply=value.reply&&typeof value.reply==='object'&&typeof value.reply.id==='string'&&(!value.reply.world||value.reply.world===world)?{id:value.reply.id,name:text(value.reply.name,100),world}:null;\r\n  return {name,body,reply,editing,editBody:editing?editBody:'',recovered:recoverEdit};\r\n}\r\n\r\nfunction Guestbook(){const t=useText();const {route,setDirty,confirmLeave}=useSite(),w=route.world,r=useData('/api/comments?world='+w),draftKey='lx-draft-'+w,[restored]=useState(()=>restoreGuestbookDraft(localStorage.getItem(draftKey),w)),[draft,setDraft]=useState(()=>({name:restored.name,body:restored.body})),[reply,setReply]=useState(restored.reply),[editing,setEditing]=useState(restored.editing),[editBody,setEditBody]=useState(()=>restored.editing?(localStorage.getItem('lx-comment-edit-'+w+'-'+restored.editing)??restored.editBody):''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(()=>restored.recovered?t('原留言的编辑凭证已丢失，编辑内容已保留为新留言草稿。','The original author token is unavailable. Your edits were kept as a new message draft.'):''),discarded=useRef(false);\r\nconst commentEditKey=id=>'lx-comment-edit-'+w+'-'+id;\r\nuseEffect(()=>{\r\n  if(discarded.current){localStorage.removeItem(draftKey);setDirty(false);return;}\r\n  if(editing)localStorage.setItem(commentEditKey(editing),editBody);\r\n  const composite={...draft,reply:reply?{id:reply.id,name:reply.name,world:w}:null,editing,editBody};\r\n  const dirty=Boolean(draft.body.trim()||editing||reply);\r\n  if(dirty||draft.name.trim())localStorage.setItem(draftKey,JSON.stringify(composite));else localStorage.removeItem(draftKey);\r\n  setDirty(dirty,()=>{discarded.current=true;if(editing)localStorage.removeItem(commentEditKey(editing));localStorage.removeItem(draftKey);setDraft({name:'',body:''});setReply(null);setEditing(null);setEditBody('');setDirty(false);});\r\n  return()=>setDirty(false);\r\n},[draft,reply,editing,editBody,w]);\r\nuseEffect(()=>{\r\n  if(r.loading||r.error)return;\r\n  if(reply&&!r.data.some(c=>c.id===reply.id&&c.world===w)){setReply(null);setMessage(t('原回复目标已移除，文字仍保存在草稿中。','The reply target was removed. Your message text is still in the draft.'));}\r\n  if(editing&&!r.data.some(c=>c.id===editing&&c.world===w)){setDraft(previous=>({...previous,body:[previous.body,editBody].filter(Boolean).join('\\n\\n')}));setEditing(null);setEditBody('');setMessage(t('原留言已移除，编辑内容已保留为新留言草稿。','The original message was removed. Your edits were kept as a new message draft.'));}\r\n},[r.loading,r.error,r.data]);\r\nasync function startEdit(comment){\r\n  if(busy||editing===comment.id)return;\r\n  if(editing){localStorage.setItem(commentEditKey(editing),editBody);if(confirmLeave&&!await confirmLeave())return;}\r\n  discarded.current=false;\r\n  setEditing(comment.id);setEditBody(localStorage.getItem(commentEditKey(comment.id))??comment.body);\r\n}\r\nasync function closeEdit(){\r\n  if(busy||!editing)return;localStorage.setItem(commentEditKey(editing),editBody);\r\n  if(confirmLeave&&!await confirmLeave())return;\r\n  discarded.current=false;setEditing(null);setEditBody('');\r\n}\r\nasync function submit(e){e.preventDefault();if(busy)return;setError('');setBusy(true);try{const v=await api('/api/comments',{method:'POST',body:{...draft,name:draft.name.trim()||t(\"过客\",\"Visitor\"),world:w,parentId:reply?.id||null}});localStorage.setItem(`lx-author-${v.comment.id}`,v.authorToken);setDraft({name:draft.name,body:''});setReply(null);setMessage(t(\"已经留下你的回声。\",\"Your message has been posted.\"));await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}async function mutate(c,method){if(busy)return;if(method==='DELETE'&&!window.confirm(t(\"删除这条留言及其回复？此操作无法撤销。\",\"Delete this message and all replies? This cannot be undone.\")))return;setBusy(true);setError('');try{await api(`/api/comments/${c.id}`,{method,headers:{'X-Author-Token':localStorage.getItem(`lx-author-${c.id}`)||''},...(method==='PATCH'?{body:{body:editBody}}:{})});localStorage.removeItem(commentEditKey(c.id));if(editing===c.id){setEditing(null);setEditBody('');}await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}function comment(c,depth=0){const owned=Boolean(localStorage.getItem(`lx-author-${c.id}`));return <article className={`comment-card ${depth?'is-reply':''}`} key={c.id}><header><span className=\"comment-avatar\">{c.name.slice(0,1)}</span><strong>{c.name}</strong><time>{date(c.createdAt)}</time></header>{editing===c.id?<div className=\"comment-edit\"><textarea disabled={busy} aria-label={t(\"编辑留言\",\"Edit message\")} value={editBody} onChange={e=>setEditBody(e.target.value)} maxLength=\"5000\"/><button disabled={busy||!editBody.trim()} className=\"button\" onClick={()=>mutate(c,'PATCH')}>{t(\"保存\",\"Save\")}</button><button disabled={busy} className=\"text-button\" onClick={closeEdit}>{t(\"取消\",\"Cancel\")}</button></div>:<p className=\"comment-body\">{c.body}</p>}<div className=\"comment-actions\"><button disabled={busy} onClick={()=>{setReply(c);document.getElementById('guestbook-body')?.focus();}}>{t(\"回复\",\"Reply\")}</button>{owned&&<><button disabled={busy} onClick={()=>startEdit(c)}>{localStorage.getItem(commentEditKey(c.id))!==null?t(\"继续编辑\",\"Continue editing\"):t(\"编辑\",\"Edit\")}</button><button disabled={busy} onClick={()=>mutate(c,'DELETE')}>{t(\"删除\",\"Delete\")}</button></>}</div><div className=\"replies\">{r.data.filter(x=>x.parentId===c.id).map(x=>comment(x,depth+1))}</div></article>;}const writing=<section className=\"guestbook-writing panel\"><span className=\"page-label\">WRITE A LITTLE NOTE</span><h2>{w==='spring'?t(\"风会替你送到\",\"Let the breeze deliver it\"):w==='summer'?t(\"寄一封来信\",\"Send a postcard\"):w==='autumn'?t(\"写在这一页边上\",\"A note in the margin\"):t(\"在雪地留下一行字\",\"A line in the snow\")}</h2><form onSubmit={submit}><label>{t(\"称呼\",\"Your name\")}<input disabled={busy} maxLength=\"100\" value={draft.name} placeholder={t(\"过客\",\"Visitor\")} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>{reply&&<div className=\"reply-banner\">{t(\"回复\",\"Reply\")} {reply.name}<button disabled={busy} type=\"button\" onClick={()=>setReply(null)}>{t(\"取消\",\"Cancel\")}</button></div>}<label>{t(\"想说的话\",\"Your message\")}<textarea disabled={busy} id=\"guestbook-body\" required maxLength=\"5000\" rows=\"6\" value={draft.body} placeholder={t(\"在这里，慢慢写…\",\"Take your time. Write a little…\")} onChange={e=>setDraft({...draft,body:e.target.value})}/></label><div className=\"form-bottom\"><small>{draft.body.length} / 5000</small><button className=\"button\" disabled={busy||!draft.body.trim()}>{busy?t(\"正在投递…\",\"Sending…\"):t(\"投递留言\",\"Post message\")} <Icon name=\"arrow\" size={16}/></button></div></form><Notice>{message}</Notice><p className=\"muted small\">{t(\"草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。\",\"Drafts and author tokens stay in this browser. Clearing browser data removes your ability to edit or delete your messages.\")}</p></section>;const stream=<section className=\"comment-stream\"><div className=\"section-heading\"><h2>{t(\"回声\",\"Echoes\")} <span>{r.data.length}</span></h2><span className=\"page-label\">{names[w]}</span></div><Status resource={r}/><Notice error>{error}</Notice>{!r.loading&&!r.error&&!r.data.length&&<Empty title={t(\"第一句话，留给你\",\"The first word is yours\")}>{t(\"这个世界的信箱还是空的。\",\"This world’s mailbox is still empty.\")}</Empty>}{r.data.filter(c=>!c.parentId||!r.data.some(p=>p.id===c.parentId)).slice().reverse().map(c=>comment(c))}</section>;return <div className={'guestbook-'+w}><Head page=\"guestbook\">{t('这里只保存这个世界的留言。路过也好，久坐也好。','Messages stay in this world. Pass by, or make yourself at home.')}</Head>{w==='spring'?<div className=\"spring-message-garden\"><header className=\"guestbook-world-note\"><Icon name=\"circle\" size={23}/><p>{t('写给风的信，在花间停一停。','Letters to the breeze, resting among flowers.')}</p></header>{writing}{stream}</div>:w==='summer'?<div className=\"summer-post-office\"><div className=\"summer-letter-stack\"><span className=\"page-label\">RECEIVED / LETTER POST</span>{stream}</div><aside className=\"summer-postcard\"><span className=\"postcard-stamp\">POST<br/>LETTERS</span>{writing}<div className=\"postcard-edge\"/></aside></div>:w==='autumn'?<div className=\"autumn-guest-notebook\"><aside className=\"notebook-spine\"><span className=\"page-label\">MARGINALIA</span><h2>{t('这一册的回声','Notes in this volume')}</h2><strong>{r.data.length}</strong><p>{t('条留言，保存在这一册。','messages, kept in this volume.')}</p><a href=\"#autumn-write\">{t('翻到空白页','Turn to a blank page')} ↓</a><a href={publicPath('/rss/'+w+'.xml')}>RSS ↗</a></aside><div className=\"notebook-pages\">{stream}<div id=\"autumn-write\">{writing}</div></div></div>:<div className=\"winter-snow-mail\">{writing}<div className=\"snow-mail-divider\"><Icon name=\"diamond\" size={17}/></div>{stream}</div>}</div>;}\r\n\r\nfunction readBookmarks(world){try{const saved=JSON.parse(localStorage.getItem('lx-bookmarks-'+world)||'[]');return Array.isArray(saved)?saved.filter(item=>item&&item.world===world&&typeof item.slug==='string'&&typeof item.title==='string'):[];}catch{return [];}}\r\nfunction ContentIndex({mode}){\r\n  const t=useText(),{route,lang,media}=useSite(),w=route.world,r=useData(`/api/content?world=${w}`),[tag,setTag]=useState(''),[category,setCategory]=useState(()=>new URLSearchParams(location.search).get('category')||''),[series,setSeries]=useState(()=>new URLSearchParams(location.search).get('series')||''),[selected,setSelected]=useState(''),[bookmarks]=useState(()=>readBookmarks(w)),[onlySaved,setOnlySaved]=useState(()=>new URLSearchParams(location.search).get('saved')==='1');\r\n  const published=r.data.filter(x=>x.status==='published').filter(x=>mode==='projects'?x.kind==='project':mode==='articles'?x.kind!=='project':mode==='notes'?x.kind==='note':true),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published;\r\n  const bookmarkSlugs=new Set(bookmarks.map(item=>item.slug)),bookmarkCount=published.filter(item=>bookmarkSlugs.has(item.slug)).length,base=onlySaved?published.filter(item=>bookmarkSlugs.has(item.slug)):source,tags=[...new Set(base.flatMap(x=>x.tags||[]))],categories=[...new Set(base.map(x=>x.category).filter(Boolean))],seriesNames=[...new Set(base.map(x=>x.series).filter(Boolean))],items=base.filter(x=>(!tag||x.tags?.includes(tag))&&(!category||x.category===category)&&(!series||x.series===series)),active=items.find(x=>x.slug===selected)||items[0];\r\n  const thumb=x=>x.cover?<Artwork image={{src:x.cover}} className=\"content-cover\"/>:null;\n  const entry=(x,i)=><button key={x.slug} className={active?.slug===x.slug?'entry active':'entry'} onClick={()=>setSelected(x.slug)}>{thumb(x)}<span className=\"entry-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><Tags tags={x.tags}/><Icon name=\"arrow\" size={18}/></button>;\r\n  const preview=active&&<section className=\"entry-preview\" >{thumb(active)}<span className=\"page-label\">{active.kind==='project'?'PROJECT':'SELECTED ENTRY'}</span><h2>{active.title}</h2><p>{active.summary||t('打开全文，继续阅读。','Open the full entry to keep reading.')}</p><Tags tags={active.tags}/>{active.category&&<p className=\"entry-classification\">{t('分类','Category')} / {active.category}</p>}{active.series&&<p className=\"entry-classification\">{t('系列','Series')} / {active.series}</p>}<Link className=\"button\" to={readPath(w,active.slug)}>{t('阅读全文','Read entry')} <Icon name=\"arrow\" size={16}/></Link><div className=\"preview-foot\"><time>{date(active.date)}</time><span>{active.lang.toUpperCase()}</span></div></section>;\r\n  return <><Head page={mode}/> {mode==='archive'&&<section className=\"local-bookmarks-bar\"><button className={onlySaved?'bookmark-filter active':'bookmark-filter'} aria-pressed={onlySaved} onClick={()=>{setOnlySaved(!onlySaved);setTag('');setCategory('');setSeries('');setSelected('');}}><span aria-hidden=\"true\">{onlySaved?'★':'☆'}</span>{t('本机收藏','Saved on this device')} <strong>{bookmarkCount}</strong></button><p>{onlySaved?t('按原文语言显示，点击按钮返回全部归档。','Shown in the original language. Select again to return to all entries.'):t('仅当前世界 · 收藏保存在这个浏览器。','This world only · bookmarks stay in this browser.')}</p></section>}<Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}<div className=\"filter-row\"><button className={!tag?'active':''} onClick={()=>setTag('')}>{t('全部标签','All tags')} <span>{base.length}</span></button>{tags.map(value=><button className={tag===value?'active':''} key={value} onClick={()=>setTag(value)}>{value}</button>)}{categories.length>0&&<select value={category} aria-label={t('内容分类','Entry category')} onChange={e=>setCategory(e.target.value)}><option value=\"\">{t('全部分类','All categories')}</option>{categories.map(x=><option key={x}>{x}</option>)}</select>}{seriesNames.length>0&&<select value={series} aria-label={t('文章系列','Article series')} onChange={e=>setSeries(e.target.value)}><option value=\"\">{t('全部系列','All series')}</option>{seriesNames.map(x=><option key={x}>{x}</option>)}</select>}{(tag||category||series)&&<button onClick={()=>{setTag('');setCategory('');setSeries('');}}>{t('清除筛选','Clear filters')} ×</button>}<a className=\"rss-link\" href={publicPath(`/rss/${w}.xml`)}><Icon name=\"rss\" size={14}/> RSS</a></div>{!r.loading&&!items.length?<Empty title={onlySaved?t('这里还没有收藏','No saved entries yet'):mode==='projects'?t('项目尚未发布','No projects published yet'):t('这一页还很安静','A quiet page, for now')}>{onlySaved?t('打开一篇文字，点击「收藏到本机」，之后就能在这里找到。','Open an entry and select “Save on this device” to find it here later.'):t('已发布的内容会按照日期出现在这里。','Published entries appear here in date order.')}</Empty>:w==='spring'?<div className=\"spring-entry-garden\"><div className=\"spring-entry-flowers\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<span className=\"page-label\">{String(i+1).padStart(2,'0')} / {date(x.date)}</span><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\" size={19}/></Link>)}</div></div>:w==='summer'?<div className=\"summer-journal-layout\"><div className=\"summer-journal-line\"><span className=\"page-label\">JOURNAL / PAGES</span>{items.map(entry)}</div><aside className=\"summer-journal-selected\">{preview}</aside></div>:w==='winter'?<div className=\"winter-entry-ledger\"><header><span>{t('日期','DATE')}</span><span>{t('条目','ENTRY')}</span><span>{t('标签','TAGS')}</span></header>{items.map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<time>{date(x.date)}</time><div><h2>{x.title}</h2><p>{x.summary}</p></div><Tags tags={x.tags}/><Icon name=\"arrow\" size={17}/></Link>)}</div>:<div className=\"archive-split\"><div className=\"entry-list\">{items.map(entry)}</div>{preview}</div>}</>;\r\n}\r\nfunction Photos(){return <SummerAtmosphere/>;}\n\nfunction Reader(){const t=useText();const {route,lang}=useSite(),w=route.world,r=useData(`/api/content/${w}/${route.slug}`,null),all=useData(`/api/content?world=${w}`),body=useRef(null),[toc,setToc]=useState([]),[image,setImage]=useState(null),[progress,setProgress]=useState(0),[saved,setSaved]=useState(()=>Number(localStorage.getItem(`lx-read-${w}-${route.slug}`)||0)),[copyNotice,setCopyNotice]=useState(''),[bookmarks,setBookmarks]=useState(()=>readBookmarks(w));useEffect(()=>{if(r.data?.title)document.title=`${r.data.title} — 陆循`;},[r.data?.title]);const rendered=useMemo(()=>{if(r.data?.ir||!r.data?.body||!['published','draft'].includes(r.data.status))return '';let text=r.data.body;const code=[];text=text.replace(/```[\\s\\S]*?```|~~~[\\s\\S]*?~~~|`[^`\\n]+`/g,value=>{const key=`LXCODEPLACEHOLDER${code.length}END`;code.push(value);return key;});const maths=[];text=text.replace(/\\$\\$([\\s\\S]+?)\\$\\$|(?<!\\\\)\\$([^\\n$]+?)\\$/g,(_,block,inline)=>{const key=`LXMATHPLACEHOLDER${maths.length}END`;maths.push(katex.renderToString(block||inline,{throwOnError:false,displayMode:Boolean(block),trust:false}));return key;});const notes=[];text=text.replace(/^\\[\\^([^\\]]+)\\]:\\s*(.+)$/gm,(_,key,value)=>{notes.push({key,value});return '';}).replace(/\\[\\^([^\\]]+)\\]/g,(_,key)=>`<sup><a href=\"#fn-${key.replace(/[^\\w-]/g,'')}\">[${key}]</a></sup>`);if(notes.length)text+='\\n\\n---\\n\\n'+notes.map(n=>`<p id=\"fn-${n.key.replace(/[^\\w-]/g,'')}\"><strong>[${n.key}]</strong> ${n.value}</p>`).join('\\n');text=text.replace(/LXCODEPLACEHOLDER(\\d+)END/g,(_,n)=>code[Number(n)]);let html=marked.parse(text);html=html.replace(/LXMATHPLACEHOLDER(\\d+)END/g,(_,n)=>maths[Number(n)]);return DOMPurify.sanitize(html,{ADD_ATTR:['target'],ADD_TAGS:['annotation']});},[r.data?.body,r.data?.ir]);useEffect(()=>{if(!body.current||(!rendered&&!r.data?.ir))return;body.current.querySelectorAll('img').forEach(img=>Object.entries(artworkStyle(img.getAttribute('src'))).forEach(([key,value])=>img.style.setProperty(key,value)));const headings=[...body.current.querySelectorAll('h1,h2,h3')].map((e,i)=>{if(!e.id)e.id=`section-${i}`;return {id:e.id,text:e.textContent,level:e.tagName};});setToc(headings);body.current.querySelectorAll('.copy-code').forEach(button=>button.remove());body.current.querySelectorAll('pre code').forEach(el=>{hljs.highlightElement(el);const button=document.createElement('button');button.className='copy-code';button.textContent=t(\"复制\",\"Copy\");button.onclick=async()=>{try{await navigator.clipboard.writeText(el.textContent);button.textContent=t(\"已复制\",\"Copied\");setTimeout(()=>{button.textContent=t(\"复制\",\"Copy\");},1800);}catch{setCopyNotice(t(\"复制失败，请手动选择代码。\",\"Copy failed. Please select and copy the code manually.\"));}};el.parentElement.appendChild(button);});const tick=()=>{const e=body.current;if(!e)return;const rect=e.getBoundingClientRect(),v=Math.max(0,Math.min(100,(-rect.top+window.innerHeight*.25)/Math.max(1,e.offsetHeight-window.innerHeight*.5)*100));setProgress(v);if(v>0)localStorage.setItem(`lx-read-${w}-${route.slug}`,String(Math.round(v)));};window.addEventListener('scroll',tick,{passive:true});return()=>window.removeEventListener('scroll',tick);},[rendered,r.data?.ir,lang]);const item=r.data,published=item?.status==='published',readable=Boolean(item&&['published','draft'].includes(item.status)),others=all.data.filter(x=>x.status==='published'&&x.slug!==route.slug),seriesItems=published&&item.series?all.data.filter(x=>x.status==='published'&&x.series===item.series&&x.lang===item.lang).sort((a,b)=>a.date.localeCompare(b.date)):[],seriesPosition=seriesItems.findIndex(x=>x.slug===route.slug),seriesPrevious=seriesItems[seriesPosition-1],seriesNext=seriesItems[seriesPosition+1];\r\nconst bookmarked=Boolean(item&&bookmarks.some(entry=>entry.slug===item.slug));\r\nfunction toggleBookmark(){if(!published)return;const next=bookmarked?bookmarks.filter(entry=>entry.slug!==item.slug):[...bookmarks,{world:w,slug:item.slug,title:item.title}];localStorage.setItem('lx-bookmarks-'+w,JSON.stringify(next));setBookmarks(next);}\r\nconst metadata=readable&&<div className=\"reader-metadata\"><span className=\"publication-status\"><Icon name=\"check\" size={12}/>{published?t('已发布','Published'):t('草稿预览 · 仅管理员可见','Draft preview · administrators only')}</span><span>{published?t('发布','Published'):t('内容日期','Entry date')} <time>{date(item.date)}</time></span>{item.updatedAt&&<span>{t('修订','Revised')} <time>{date(item.updatedAt)}</time></span>}{item.revisionStatus&&<span>{t('修订状态','Revision status')} / {item.revisionStatus}</span>}</div>;\r\nconst classification=readable&&<div className=\"reader-classification\">{item.category&&<Link to={`${readingIndex(w)}?category=${encodeURIComponent(item.category)}`}>{t('分类','Category')} / {item.category} ↗</Link>}{item.series&&<Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('系列','Series')} / {item.series} ↗</Link>}<Tags tags={item.tags}/></div>;\r\nconst heading=readable&&<header className=\"reader-head\"><Link className=\"text-link\" to={readingIndex(w)}><Icon name=\"back\" size={15}/> {t('返回文字','Back to writing')}</Link>{metadata}<h1>{item.title}</h1><p>{item.summary}</p>{classification}{item.lang!==lang&&<Notice>{t('本篇正文以原文语言显示。','This entry is shown in its original language.')}</Notice>}{item.revisionNote&&<p className=\"revision-note\">{t('修订说明','Revision note')} · {item.revisionNote}</p>}{saved>2&&saved<98&&<button className=\"text-button\" onClick={()=>{const e=body.current;window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top+e.offsetHeight*saved/100-window.innerHeight*.25,behavior:'smooth'});setSaved(0);}}>{t('继续上次阅读','Resume reading')} · {saved}%</button>}</header>;\r\nconst article=<article ref={body} className=\"article-body\" {...(r.data?.ir?{}:{dangerouslySetInnerHTML:{__html:rendered}})} onClick={e=>{if(e.target.tagName==='IMG')setImage({src:e.target.src,alt:e.target.alt});}}>{r.data?.ir&&<ArticleBody blocks={publicIR(r.data.ir.blocks)}/>}</article>;\r\nconst contents=<aside className=\"reader-toc\"><span className=\"page-label\">{t('本篇目录','ON THIS PAGE')}</span><nav aria-label={t('文章目录','Table of contents')}>{toc.map(x=><a className={x.level==='H3'?'toc-sub':''} href={`#${x.id}`} key={x.id}>{x.text}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>{t('订阅这个世界 ↗','Subscribe to this world ↗')}</a></aside>;\r\nconst afterword=readable&&<><Notice>{copyNotice}</Notice>{item.series&&<nav className=\"series-navigation\" aria-label={t('系列导航','Series navigation')}><div><span className=\"page-label\">{t('同一系列','IN THIS SERIES')}</span><h2>{item.series}</h2><Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('查看系列目录','Browse this series')} ↗</Link></div><div>{seriesPrevious&&<Link to={readPath(w,seriesPrevious.slug)}>← {t('上一篇','Previous')}<strong>{seriesPrevious.title}</strong></Link>}{seriesNext&&<Link to={readPath(w,seriesNext.slug)}>{t('下一篇','Next')} →<strong>{seriesNext.title}</strong></Link>}</div></nav>}<section className=\"related\"><h2>{t('继续走走','Keep exploring')}</h2>{others.filter(x=>x.lang===item.lang).slice(0,3).map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{x.title}<Icon name=\"arrow\" size={16}/></Link>)}<Link to={readingIndex(w)}>{t('查看全部文字','Browse all entries')} <Icon name=\"arrow\" size={16}/></Link></section></>;\r\nreturn <><div className=\"reading-progress\" style={{width:`${progress}%`}}/><Status resource={r}/>{r.error||item&&!readable?<><Notice error>{!r.error&&t('这篇内容尚未公开发布。','This entry has not been published.')}</Notice><Link className=\"button\" to={readingIndex(w)}>{t('返回文字','Back to writing')}</Link></>:readable&&<div className={`reader-${w}`}>{w==='summer'?<>{heading}<div className=\"summer-reading-sheet\"><div className=\"summer-reading-dateline\"><span>JOURNAL / LONG READ</span><span>{date(item.date)}</span></div>{contents}{article}<footer className=\"summer-reading-signoff\">— {t('读到这里，谢谢你。','Thank you for reading.')}</footer></div>{afterword}</>:w==='autumn'?<div className=\"autumn-reading-notebook\"><aside className=\"autumn-reading-rail\"><span className=\"page-label\">WRITING / NOTEBOOK</span>{contents}</aside><div className=\"autumn-reading-page\">{heading}{article}{afterword}</div></div>:w==='spring'?<><div className=\"spring-reading-heading\"><Icon name=\"circle\" size={30}/>{heading}</div><div className=\"spring-reading-body\">{article}{contents}</div>{afterword}</>:<>{heading}<div className=\"winter-reading-workspace\">{contents}<div className=\"winter-reading-document\">{article}</div></div>{afterword}</>}</div>}{image&&<Lightbox image={image} onClose={()=>setImage(null)}/>}</>;}\r\nfunction Search(){\r\n  const {route,lang,media}=useSite(),t=useText(),w=route.world,r=useData(`/api/content?world=${w}`),[query,setQuery]=useState('');\r\n  const published=r.data.filter(x=>x.status==='published'),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published,items=searchEntries(source,query,w),tags=[...new Set(source.flatMap(x=>x.tags||[]))];\r\n  const field=<div className=\"search-field\"><Icon name=\"search\"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('输入标题、标签或摘要…','Search titles, tags or summaries…')} aria-label={t('搜索当前世界','Search this world')}/>{query&&<button className=\"icon-button\" aria-label={t('清空搜索','Clear search')} onClick={()=>setQuery('')}><Icon name=\"close\"/></button>}</div>;\r\n  const results=<><Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}{query&&<p className=\"search-count\">{t('找到','Found')} <strong>{items.length}</strong> {t('个结果','results')} · {names[w]}</p>}<div className=\"search-results\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}><span className=\"search-result-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\"/></Link>)}</div>{query&&!r.loading&&!items.length&&<Empty title={t('还没有找到','No matches yet')}>{t('换一个词试试。','Try another word, or browse the archive.')}</Empty>}{!query&&<div className=\"search-suggestions\"><span className=\"page-label\">{t('从标签开始','START WITH A TAG')}</span>{tags.map(tag=><button key={tag} onClick={()=>setQuery(tag)}>{tag} ↗</button>)}{!tags.length&&<p className=\"muted\">{t('输入一个词，开始寻找。','Enter a word to start looking.')}</p>}</div>}</>;\r\n  return <><Head page=\"search\">{t('只寻找这个世界里已经发布的文字。','Search published entries in this world only.')}</Head>{w==='spring'?<section className=\"search-spring\"><div className=\"spring-search-prompt\"><Icon name=\"circle\" size={33}/><span className=\"page-label\">A WORD, A LITTLE ENCOUNTER</span>{field}</div><div className=\"spring-search-garden\">{results}</div></section>:w==='summer'?<section className=\"search-summer\"><aside className=\"summer-search-cover\">{media[w]?.images?.[0]&&<img src={media[w].images[0].src} alt={t('夏日重现世界配图','World artwork')}/>}<div><span>LITTLE<br/>FINDINGS</span><p>{t('在日子的夹页里，找一束光。','Find a little light between the pages.')}</p></div></aside><div className=\"summer-search-paper\">{field}{results}</div></section>:w==='autumn'?<section className=\"search-autumn\"><aside className=\"catalog-rail\"><span>CATALOGUE / 03</span><h2>{t('文字检索','The catalogue')}</h2><p>{t('标题、摘要与标签，依相关性排列。','Titles, summaries and tags, ranked by relevance.')}</p><Link to=\"/autumn/articles\">{t('浏览技术文章','Browse the writing')} →</Link></aside><div className=\"catalog-results\">{field}{results}</div></section>:<section className=\"search-winter\"><header className=\"winter-search-command\"><span className=\"page-label\">FIRST LOVE / LOCAL INDEX</span><span>{source.length} {t('篇已发布','published entries')}</span></header>{field}<div className=\"winter-search-body\">{results}</div><footer><Icon name=\"diamond\" size={13}/>{t('仅检索当前世界，不跨世界混合结果。','This index never mixes results from other worlds.')}</footer></section>}</>;\r\n}\r\n\r\nfunction Monitor(){const t=useText();const {route}=useSite(),session=useData('/api/session',null),[data,setData]=useState(null),[error,setError]=useState('');useEffect(()=>{if(session.data?.admin)api('/api/admin/monitoring').then(setData).catch(e=>setError(e.message));},[session.data?.admin]);return <><Head page=\"monitor\">{t(\"服务器的私人状态入口。\",\"Your private server status.\")}</Head><Status resource={session}/><Notice error>{error}</Notice>{session.data&&!session.data.admin?<section className=\"panel private-panel\"><Icon name=\"diamond\" size={38}/><h2>{t(\"这是站长的私人面板\",\"The owner’s private panel\")}</h2><p>{t(\"监测配置与主机信息仅在登录后读取。\",\"Monitoring settings and host information are fetched only after login.\")}</p><Link className=\"button\" to=\"/autumn/admin\">{t(\"管理员登录\",\"Administrator login\")} <Icon name=\"arrow\" size={16}/></Link></section>:data?<><Notice>{data.collectorConfigured?t(\"已配置采集器\",\"Collector configured\"):t(\"尚未连接实时采集器；下方仅展示手动维护的信息。\",\"No live collector is connected. Only manually maintained information appears below.\")}</Notice>{!data.configured?<Empty title={t(\"探针尚未配置\",\"Monitoring is not configured\")}>{t(\"进入管理面板添加主机。当前没有实时运行指标。\",\"Add hosts in administration. No live metrics are available.\")}</Empty>:<div className=\"subscription-grid\">{data.hosts.map(x=><article className=\"subscription-card\" key={x.id}><span className=\"pill\">{t(\"手动状态\",\"Manual status\")} · {x.status||'unknown'}</span><h2>{x.name}</h2><p>{x.note}</p>{x.url&&<a href={x.url} target=\"_blank\" rel=\"noopener noreferrer\">{t(\"访问服务 ↗\",\"Open service ↗\")}</a>}</article>)}</div>}<Link className=\"text-link\" to=\"/autumn/admin\">{t(\"管理探针配置\",\"Manage monitoring\")} <Icon name=\"arrow\" size={16}/></Link></>:session.data?.admin&&!error?<p role=\"status\">{t(\"正在读取私人配置…\",\"Loading private settings…\")}</p>:null}</>;}\r\nfunction Tools(){const t=useText();const {route}=useSite();return <><Head page=\"tools\">{t(\"一些实用的入口，安静地放在这里。\",\"Useful entrances, quietly kept here.\")}</Head><div className=\"tool-grid\"><Link to={'/spring/memberships'}><span>01 / MEMBERSHIPS</span><Icon name=\"diamond\" size={34}/><h2>{t(\"订阅备忘录\",\"Membership ledger\")}</h2><p>{t(\"查找分类、预算与到期时间。\",\"Browse categories, recorded budgets and expiry dates.\")}</p><Icon name=\"arrow\"/></Link><Link to={'/spring/monitor'}><span>02 / MONITOR</span><Icon name=\"wave\" size={34}/><h2>{t(\"服务探针\",\"Service monitor\")}</h2><p>{t(\"管理员专属的服务信息入口。\",\"A private service information panel for the owner.\")}</p><Icon name=\"arrow\"/></Link></div></>;}\r\nfunction Information({page}){\r\n  const {route,media}=useSite(),t=useText(),w=route.world;\r\n  const source=(href,label)=><a href={href} target=\"_blank\" rel=\"noopener noreferrer\">{label} ↗</a>;\r\n  const sections=page==='guide'?[\n    {title:t('入口','Entrances'),body:<><p>{t('右上角的符号连接四个世界，可以随意走走。','The header symbols connect four worlds. Feel free to explore.')}</p><nav>{Object.entries(names).map(([key,name])=><Link key={key} to={'/'+key}>{name} ↗ </Link>)}</nav></>},\n    {title:t('阅读','Reading'),body:<p>{t('文章支持目录、阅读进度、代码复制和正文图片预览。','Articles offer a table of contents, reading progress, code copying and image previews.')}</p>},\n    {title:t('留言','Guestbooks'),body:<p>{t('每个世界有独立留言。回复和编辑凭证留在当前浏览器，清理浏览器数据后可能无法再修改原留言。','Each world has its own guestbook. Reply and editing credentials stay in this browser; clearing browser data may remove your ability to edit a message.')}</p>},\n    {title:t('声音','Sound'),body:<p>{t('有配乐时可以播放、暂停、静音和调整音量。浏览器可能需要先点击页面才能播放。','When a soundtrack is available, use play, pause, mute and volume controls. Your browser may require a click before playback.')}</p>}\n  ]:[\r\n    {title:t('建造这个小站的工具','Tools behind this site'),body:<p className=\"credit-links\">{source('https://react.dev/','React')}{source('https://vite.dev/','Vite')}{source('https://marked.js.org/','Marked')}{source('https://github.com/cure53/DOMPurify','DOMPurify')}{source('https://highlightjs.org/','highlight.js')}{source('https://katex.org/','KaTeX')}</p>},\r\n    {title:t('视觉实验与许可','Visual experiments and licensing'),body:<><p>{t('流体交互参考 PavelDoGreat 的 WebGL Fluid Simulation（MIT）。原始来源与许可随项目保留。','The fluid interaction references PavelDoGreat’s WebGL Fluid Simulation (MIT). Its source attribution and license are preserved with the project.')}</p><p>{source('https://github.com/PavelDoGreat/WebGL-Fluid-Simulation','WebGL Fluid Simulation')} · <a href={publicPath(\"/vendor/fluid-LICENSE.txt\")}>{t('查看保留的 MIT 许可','Read the preserved MIT license')}</a></p></>},\r\n    {title:t('字体','Typography'),body:<p>{source('https://github.com/googlefonts/googlesans-code','Google Sans Code')} {t('用于等宽标签，正文采用系统字体回退；字体加载以实际运行环境为准。','is used for monospaced labels. Body text uses system font fallbacks. Availability depends on the browser environment.')}</p>},\r\n    {title:t('配图与音乐','Artwork and audio'),body:<><p>{t('配图和音乐来自站长本次提供的素材。文件名称保留在清单中；原作者与授权信息尚未完整提供，不将这些素材声明为本站原创。','Artwork and audio were supplied for this site. Original filenames remain in the manifest. Complete creator and permission details have not been supplied; these assets are not claimed as original work by this site.')}</p><a href={publicPath(\"/media.json\")}>{t('查看素材清单','View the asset manifest')} ↗</a></>}\r\n  ];\r\n  const heading=<Head page={page}/>;\r\n  const section=(item,i)=><section className=\"information-section\" id={`info-${i}`} key={item.title}><span className=\"info-number\">{String(i+1).padStart(2,'0')}</span><h2>{item.title}</h2>{item.body}</section>;\r\n  return <div className={`information-${w} information-${page}`}>{w==='spring'?<>{heading}<div className=\"spring-information-intro\"><Icon name=\"circle\" size={35}/><span>{t('把小站的来处与使用方式，轻轻放在这里。','A little space for how this site works and where it came from.')}</span></div><div className=\"spring-information-cards\">{sections.map(section)}</div></>:w==='summer'?<><div className=\"summer-information-cover\"><span className=\"page-label\">JOURNAL / FIELD NOTES</span>{heading}<nav>{sections.map((x,i)=><a key={x.title} href={`#info-${i}`}>{String(i+1).padStart(2,'0')} — {x.title}</a>)}</nav></div><article className=\"summer-information-letter\"><span className=\"letter-stamp\">READ ME<br/>夏日重现</span>{sections.map(section)}<span className=\"information-end\">— {t('陆循的小站','Lu Xun’s little site')}</span></article></>:w==='autumn'?<><aside className=\"autumn-information-index\">{heading}<span className=\"page-label\">CONTENTS</span><nav>{sections.map((x,i)=><a href={`#info-${i}`} key={x.title}>{String(i+1).padStart(2,'0')} / {x.title}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>RSS ↗</a></aside><article className=\"autumn-information-pages\">{sections.map(section)}</article></>:<>{heading}<div className=\"winter-information-summary\"><Icon name=\"diamond\" size={28}/><p>{t('站点档案','SITE DOCUMENTATION')}</p><span>{sections.length} {t('个章节 · 点击展开','sections · select to expand')}</span></div><div className=\"winter-information-panels\">{sections.map((x,i)=><details open={i===0} key={x.title}><summary><span>{String(i+1).padStart(2,'0')}</span><h2>{x.title}</h2><Icon name=\"plus\" size={17}/></summary><div>{x.body}</div></details>)}</div></>}</div>;\r\n}\r\nfunction Space(){const {route,media,lang}=useSite(),w=route.world;const image=spaceArtwork(w,media);return <section className={'quiet-space quiet-space-'+w}><Artwork image={image} alt={lang==='en'?'Seasonal landscape':'季节风景'} loading=\"eager\"/><Link className=\"space-return\" to={'/'+w}><Icon name=\"back\"/>{lang==='en'?'Return home':'返回首页'}</Link></section>;}\nexport default function PublicPage(){const t=useText();const {route,media}=useSite();const page=route.page,scene=pageArtwork(route,media);let content;if(page==='knowledge')content=<Knowledge/>;else if(page==='about')content=<About/>;else if(page==='friends')content=<Friends/>;else if(page==='guestbook')content=<Guestbook key={route.world}/>;else if(isSpace(route.world,page))content=<Space/>;else if(['notes','articles'].includes(page))content=<ContentIndex key={`${route.world}-${page}`} mode={page}/>;else if(page==='photos')content=<Photos/>;else if(page==='read')content=<Reader key={`${route.world}-${route.slug}`}/>;else if(page==='search')content=<Search key={route.world}/>;else if(page==='memberships')content=<Memberships/>;else if(page==='monitor')content=<Monitor/>;else if(page==='tools')content=<Tools/>;else if(['guide','updates','credits'].includes(page))content=<Information page={page}/>;else content=<div className=\"not-found\"><span>404</span><h1>{t(\"这一页，走散了\",\"This page wandered away\")}</h1><p>{t(\"沿着原路，回到这个世界。\",\"Follow the path back to this world.\")}</p><Link className=\"button\" to={`/${route.world}`}>{t(\"返回首页\",\"Return home\")} <Icon name=\"arrow\" size={16}/></Link></div>;const body=<>{staticMode()&&['guestbook','friends','memberships','monitor'].includes(page)&&<Notice>{staticMessage}</Notice>}{content}</>;return <div className={`page-shell page-${page}`}>{scene?<><Artwork className=\"page-scenery\" image={scene} alt={scene.title||scene.original||t(\"季节风景\",\"Seasonal landscape\")} loading=\"eager\"/><div className=\"illustrated-content\">{body}</div></>:body}</div>;}\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+    "afterSha256": "76aba81583fce4ac30f77415abfae7a84cd600010e075fcba3cc717db9911218"
+  },
+  {
+    "path": "worlds-site/src/Memberships.jsx",
+    "beforeSha256": "eb9a09ec8e8cca43be5fe9fec43c590e02648794a598ed15c6aeceb8cedebd4f",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import React from 'react';"
+      },
+      {
+        "line": 2,
+        "text": "import Artwork from './Artwork.jsx';"
+      },
+      {
+        "line": 3,
+        "text": "import {Icon,useSite,useData} from './ui.jsx';"
+      },
+      {
+        "line": 4,
+        "text": "import {staticMode} from './static.mjs';"
+      },
+      {
+        "line": 5,
+        "text": "export default function Memberships(){"
+      },
+      {
+        "line": 6,
+        "text": " const {media,lang}=useSite(),en=lang==='en',subscriptions=useData('/api/subscriptions');"
+      },
+      {
+        "line": 7,
+        "text": " const opening=<Artwork className=\"membership-portrait\" image={media.spring?.membershipPortrait} alt={en?'A summer scene under the trees':'树荫下的夏日场景'} loading=\"eager\"/>;"
+      },
+      {
+        "line": 8,
+        "text": " return <>{opening}{staticMode()?<><h1 className=\"membership-title\"><Icon name=\"circle\"/>{en?\"Lu Xun’s membership dashboard\":'陆循的会员看板'}</h1><p>{en?'Open the local dashboard to manage subscriptions.':'打开本地看板继续管理。'}</p>{subscriptions.data.length?<ul>{subscriptions.data.map((s,i)=><li key={i}>{s.name}</li>)}</ul>:<p>{en?'No membership records':'暂无会员记录'}</p>}<a className=\"button\" href=\"http://127.0.0.1:4313/spring/memberships\">{en?'Open local dashboard':'打开本地订阅看板'}</a></>:<iframe className=\"vip-manager-frame\" src=\"/spring/vip-manager/\" title={en?'Lu Xun membership dashboard':'陆循的会员看板'}/>}</>;"
+      },
+      {
+        "line": 9,
+        "text": "}"
+      },
+      {
+        "line": 10,
+        "text": ""
+      }
+    ],
+    "replacement": "import React from 'react';\nimport {Icon,useSite,useData} from './ui.jsx';\nimport {staticMode} from './static.mjs';\nexport default function Memberships(){\n const {media,lang}=useSite(),en=lang==='en',subscriptions=useData('/api/subscriptions');\n return <>{staticMode()?<><h1 className=\"membership-title\"><Icon name=\"circle\"/>{en?\"Lu Xun’s membership dashboard\":'陆循的会员看板'}</h1><p>{en?'Open the local dashboard to manage subscriptions.':'打开本地看板继续管理。'}</p>{subscriptions.data.length?<ul>{subscriptions.data.map((s,i)=><li key={i}>{s.name}</li>)}</ul>:<p>{en?'No membership records':'暂无会员记录'}</p>}<a className=\"button\" href=\"http://127.0.0.1:4313/spring/memberships\">{en?'Open local dashboard':'打开本地订阅看板'}</a></>:<iframe className=\"vip-manager-frame\" src=\"/spring/vip-manager/\" title={en?'Lu Xun membership dashboard':'陆循的会员看板'}/>}</>;\n}\n",
+    "afterSha256": "0855ec285dba12f9c148f5f8a11437f5279ad8d5fdc33e4f5d26b6bd35e1b67c"
+  },
+  {
+    "path": "worlds-site/src/artwork-direction.css",
+    "beforeSha256": "76f0783121a0111d76d2ada0917b357a89d67a7ceee4d05cf9f3086928de45c7",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "/* Shared image treatments and the four approved seasonal directions. */"
+      },
+      {
+        "line": 2,
+        "text": ".site-shell.world-spring{--paper:#fbf4f6;--panel:#f6e9ee;--ink:#493740;--muted:#886d79;--line:#ddc5cf;--accent:#a45c7d;--accent-soft:#f0dbe5;--radius:14px}"
+      },
+      {
+        "line": 3,
+        "text": ".site-shell.world-summer{--paper:#eef6f1;--panel:#e0eee7;--ink:#24453d;--muted:#617e73;--line:#c0d8cc;--accent:#39836d;--accent-soft:#d2e8dc;--radius:6px}"
+      },
+      {
+        "line": 4,
+        "text": ".site-shell.world-autumn{--paper:#0b171c;--panel:#12252b;--ink:#d9e9e7;--muted:#8da9aa;--line:#29454a;--accent:#6dc6ba;--accent-soft:#183a3c;--title:var(--sans);--radius:2px;--shadow:0 16px 45px #030a0d55}"
+      },
+      {
+        "line": 5,
+        "text": ".site-shell.world-winter{--paper:#eef3f7;--panel:#e2eaf2;--ink:#304555;--muted:#6d8394;--line:#c2d0df;--accent:#668da8;--accent-soft:#dce8f3;--radius:9px}"
+      },
+      {
+        "line": 6,
+        "text": ".site-shell{background:var(--paper);color:var(--ink);min-height:100svh}"
+      },
+      {
+        "line": 7,
+        "text": ".site-shell.world-autumn .site-header,.site-shell.world-autumn .site-footer{color:var(--ink);border-color:var(--line)}"
+      },
+      {
+        "line": 8,
+        "text": ".site-shell.world-autumn:not(.page-home) .site-header{background:var(--paper)}"
+      },
+      {
+        "line": 9,
+        "text": ".site-shell.world-autumn .page-shell{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 160px;background-position:0 100px}"
+      },
+      {
+        "line": 10,
+        "text": ".site-shell.world-autumn :is(.panel,.entry-preview,.autumn-reading-page,.knowledge-locked,.knowledge-entries>button,.knowledge-search input,.form-grid input,.form-grid textarea){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:2px}"
+      },
+      {
+        "line": 11,
+        "text": ".site-shell.world-autumn :is(.knowledge-header p,.knowledge-locked p,.knowledge-directory button,.knowledge-related button){color:var(--muted)}"
+      },
+      {
+        "line": 12,
+        "text": ".site-shell.world-autumn .page-head h1{font-family:var(--sans);letter-spacing:.025em;font-weight:500}"
+      },
+      {
+        "line": 13,
+        "text": ".site-shell.world-autumn .entry.active{background:var(--accent-soft)}"
+      },
+      {
+        "line": 14,
+        "text": ".site-shell.world-autumn .knowledge-directory nav button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}"
+      },
+      {
+        "line": 15,
+        "text": ".site-shell.world-autumn .site-footer{background:var(--paper)}"
+      },
+      {
+        "line": 16,
+        "text": ""
+      },
+      {
+        "line": 17,
+        "text": ".artwork{--art-back:var(--panel);--art-edge:var(--line);--art-line:var(--line);--art-shadow:#10282b;--art-ink:var(--ink);margin:0;min-width:0;color:var(--art-ink)}"
+      },
+      {
+        "line": 18,
+        "text": ".artwork .artwork-surface{position:relative;isolation:isolate;padding:clamp(5px,.65vw,9px);overflow:hidden;border:1px solid var(--art-line);border-radius:6px;background:var(--art-back);box-shadow:0 14px 35px -22px color-mix(in srgb,var(--art-shadow) 65%,transparent)}"
+      },
+      {
+        "line": 19,
+        "text": ".artwork .artwork-surface:before{content:\"\";position:absolute;inset:-25px;z-index:-1;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(24px);opacity:.24;transform:scale(1.08)}"
+      },
+      {
+        "line": 20,
+        "text": ".artwork .artwork-surface img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;opacity:1;border:0;border-radius:2px}"
+      },
+      {
+        "line": 21,
+        "text": ".artwork figcaption{margin-top:9px;font:11px/1.6 var(--sans);color:var(--muted)}"
+      },
+      {
+        "line": 22,
+        "text": ".artwork-fade .artwork-surface{padding:0;border:0;box-shadow:none;border-radius:0;mask-image:linear-gradient(#000 75%,transparent);background:none}"
+      },
+      {
+        "line": 23,
+        "text": ".about-text-only{max-width:720px;padding:20px 0 70px}"
+      },
+      {
+        "line": 24,
+        "text": ".about-text-only .about-copy{padding:0;background:none;border:0;max-width:650px}"
+      },
+      {
+        "line": 25,
+        "text": ".about-text-only .about-copy h2{margin:0 0 35px}"
+      },
+      {
+        "line": 26,
+        "text": ".about-text-only .about-copy p{line-height:2.2}"
+      },
+      {
+        "line": 27,
+        "text": ".world-spring .spring-home.pigment{background:radial-gradient(ellipse at 70% 30%,#f1dbe8a0,transparent 52%),#fbf2f6;color:#634858}"
+      },
+      {
+        "line": 28,
+        "text": ".world-spring .spring-home.pigment .spring-function-list a{color:#634858;background:#f7e6ee80;border-color:#b984a34d}"
+      },
+      {
+        "line": 29,
+        "text": ".world-spring .spring-home.pigment .welcome-script,.world-spring .spring-home.pigment .spring-motto{color:#865d75}"
+      },
+      {
+        "line": 30,
+        "text": ""
+      },
+      {
+        "line": 31,
+        "text": ".friend-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 18px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:23px;overflow:hidden}"
+      },
+      {
+        "line": 32,
+        "text": ".friend-avatar>img{position:absolute;inset:8px;width:28px;height:28px;object-fit:contain;border-radius:3px}"
+      },
+      {
+        "line": 33,
+        "text": ".friend-avatar>span{line-height:1}"
+      },
+      {
+        "line": 34,
+        "text": ".friend-avatar:has(img.is-loaded)>span{opacity:0}"
+      },
+      {
+        "line": 35,
+        "text": ".world-autumn .friend-card .friend-avatar{display:grid;border-radius:2px}"
+      },
+      {
+        "line": 36,
+        "text": ".article-body img{height:auto;max-width:100%;background:var(--art-back,var(--panel));padding:8px;border:1px solid var(--art-line,var(--line));box-shadow:0 15px 30px -23px var(--art-shadow,var(--ink));border-radius:4px}"
+      },
+      {
+        "line": 37,
+        "text": ".friend-avatar>img{opacity:0}.friend-avatar>img.is-loaded{opacity:1}"
+      },
+      {
+        "line": 38,
+        "text": ".site-shell .winter-entry-ledger>header{display:none}"
+      },
+      {
+        "line": 39,
+        "text": ".site-shell.world-autumn .page-label,.site-shell.world-autumn .filter-row button,.site-shell.world-autumn .friend-number{color:var(--muted)}"
+      },
+      {
+        "line": 40,
+        "text": ""
+      },
+      {
+        "line": 41,
+        "text": "/* These five spaces inherit the sampled colours of their own illustration. */"
+      },
+      {
+        "line": 42,
+        "text": ".site-shell.is-space{--paper:var(--art-back);--panel:var(--art-back);--ink:var(--art-ink);--accent:var(--art-ink);--accent-soft:color-mix(in srgb,var(--art-ink) 12%,var(--art-back));--line:color-mix(in srgb,var(--art-line) 30%,var(--art-back));background:var(--art-back);color:var(--art-ink)}"
+      },
+      {
+        "line": 43,
+        "text": ".site-shell.is-space .site-header.space-header{justify-content:flex-end;background:transparent;border-color:transparent}"
+      },
+      {
+        "line": 44,
+        "text": ".site-shell.is-space .page-shell{width:100%;max-width:none;margin:0;padding:0;background-image:none}"
+      },
+      {
+        "line": 45,
+        "text": ".quiet-space{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--header));display:grid;place-items:center;padding:44px 12px 92px}"
+      },
+      {
+        "line": 46,
+        "text": ".quiet-space:before{content:\"\";position:absolute;inset:-12%;z-index:-1;pointer-events:none;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(85px);opacity:.18;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}"
+      },
+      {
+        "line": 47,
+        "text": ".quiet-space>.artwork{width:min(96vw,1180px)}"
+      },
+      {
+        "line": 48,
+        "text": ".quiet-space .artwork-surface{padding:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}"
+      },
+      {
+        "line": 49,
+        "text": ".quiet-space .artwork-surface:before{display:none}"
+      },
+      {
+        "line": 50,
+        "text": ".quiet-space .artwork-surface img{border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}"
+      },
+      {
+        "line": 51,
+        "text": ".space-return{display:flex;align-items:center;gap:12px;position:absolute;bottom:28px;left:clamp(24px,6vw,80px);color:var(--art-ink)}"
+      },
+      {
+        "line": 52,
+        "text": ".space-return:focus-visible{outline:2px solid currentColor;outline-offset:8px}"
+      },
+      {
+        "line": 53,
+        "text": "@media(max-width:760px){.quiet-space{padding-top:24px;padding-bottom:90px}.quiet-space:before{filter:blur(48px)}.quiet-space .artwork-surface img{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 8%,#000 91%,transparent)}}"
+      },
+      {
+        "line": 54,
+        "text": ""
+      },
+      {
+        "line": 55,
+        "text": ".membership-portrait{width:min(900px,90%);margin:25px auto 35px}"
+      },
+      {
+        "line": 56,
+        "text": ".membership-title{display:flex;gap:12px;align-items:center;font-size:28px}"
+      },
+      {
+        "line": 57,
+        "text": ".autumn-article-opening{max-width:1000px;margin:35px auto 20px;mask-image:linear-gradient(#000 85%,transparent)}"
+      },
+      {
+        "line": 58,
+        "text": ".autumn-article-opening .artwork-surface{background:var(--panel);border-radius:2px}"
+      },
+      {
+        "line": 59,
+        "text": ".world-winter .winter-scene{position:relative;height:auto;overflow:hidden;border-radius:12px;background:#1f2746}"
+      },
+      {
+        "line": 60,
+        "text": ".world-winter .winter-scene>img{display:block;width:100%;height:auto;object-fit:contain;opacity:1}"
+      },
+      {
+        "line": 61,
+        "text": ".world-winter .winter-scene>div{position:absolute;left:5%;bottom:5%;color:#fff;text-shadow:0 2px 8px #000,0 0 28px #000}"
+      },
+      {
+        "line": 62,
+        "text": "@media(max-width:760px){.membership-portrait{width:88%;max-width:430px;margin:18px auto}.world-winter .winter-scene h2{font-size:25px}.world-winter .winter-scene p{font-size:10px}.world-winter .winter-scene>div{bottom:3%}}"
+      },
+      {
+        "line": 63,
+        "text": ""
+      }
+    ],
+    "replacement": "/* Shared image treatments and the four approved seasonal directions. */\n.site-shell.world-spring{--paper:#fbf4f6;--panel:#f6e9ee;--ink:#493740;--muted:#886d79;--line:#ddc5cf;--accent:#a45c7d;--accent-soft:#f0dbe5;--radius:14px}\n.site-shell.world-summer{--paper:#eef6f1;--panel:#e0eee7;--ink:#24453d;--muted:#617e73;--line:#c0d8cc;--accent:#39836d;--accent-soft:#d2e8dc;--radius:6px}\n.site-shell.world-autumn{--paper:#0b171c;--panel:#12252b;--ink:#d9e9e7;--muted:#8da9aa;--line:#29454a;--accent:#6dc6ba;--accent-soft:#183a3c;--title:var(--sans);--radius:2px;--shadow:0 16px 45px #030a0d55}\n.site-shell.world-winter{--paper:#eef3f7;--panel:#e2eaf2;--ink:#304555;--muted:#6d8394;--line:#c2d0df;--accent:#668da8;--accent-soft:#dce8f3;--radius:9px}\n.site-shell{background:var(--paper);color:var(--ink);min-height:100svh}\n.site-shell.world-autumn .site-header,.site-shell.world-autumn .site-footer{color:var(--ink);border-color:var(--line)}\n.site-shell.world-autumn:not(.page-home) .site-header{background:var(--paper)}\n.site-shell.world-autumn .page-shell{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 160px;background-position:0 100px}\n.site-shell.world-autumn :is(.panel,.entry-preview,.autumn-reading-page,.knowledge-locked,.knowledge-entries>button,.knowledge-search input,.form-grid input,.form-grid textarea){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:2px}\n.site-shell.world-autumn :is(.knowledge-header p,.knowledge-locked p,.knowledge-directory button,.knowledge-related button){color:var(--muted)}\n.site-shell.world-autumn .page-head h1{font-family:var(--sans);letter-spacing:.025em;font-weight:500}\n.site-shell.world-autumn .entry.active{background:var(--accent-soft)}\n.site-shell.world-autumn .knowledge-directory nav button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}\n.site-shell.world-autumn .site-footer{background:var(--paper)}\n\n.artwork{--art-back:var(--panel);--art-edge:var(--line);--art-line:var(--line);--art-shadow:#10282b;--art-ink:var(--ink);margin:0;min-width:0;color:var(--art-ink)}\n.artwork .artwork-surface{position:relative;isolation:isolate;padding:clamp(5px,.65vw,9px);overflow:hidden;border:1px solid var(--art-line);border-radius:6px;background:var(--art-back);box-shadow:0 14px 35px -22px color-mix(in srgb,var(--art-shadow) 65%,transparent)}\n.artwork .artwork-surface:before{content:\"\";position:absolute;inset:-25px;z-index:-1;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(24px);opacity:.24;transform:scale(1.08)}\n.artwork .artwork-surface img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;opacity:1;border:0;border-radius:2px}\n.artwork figcaption{margin-top:9px;font:11px/1.6 var(--sans);color:var(--muted)}\n.artwork-fade .artwork-surface{padding:0;border:0;box-shadow:none;border-radius:0;mask-image:linear-gradient(#000 75%,transparent);background:none}\n.about-text-only{max-width:720px;padding:20px 0 70px}\n.about-text-only .about-copy{padding:0;background:none;border:0;max-width:650px}\n.about-text-only .about-copy h2{margin:0 0 35px}\n.about-text-only .about-copy p{line-height:2.2}\n.world-spring .spring-home.pigment{background:radial-gradient(ellipse at 70% 30%,#f1dbe8a0,transparent 52%),#fbf2f6;color:#634858}\n.world-spring .spring-home.pigment .spring-function-list a{color:#634858;background:#f7e6ee80;border-color:#b984a34d}\n.world-spring .spring-home.pigment .welcome-script,.world-spring .spring-home.pigment .spring-motto{color:#865d75}\n\n.friend-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 18px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:23px;overflow:hidden}\n.friend-avatar>img{position:absolute;inset:8px;width:28px;height:28px;object-fit:contain;border-radius:3px}\n.friend-avatar>span{line-height:1}\n.friend-avatar:has(img.is-loaded)>span{opacity:0}\n.world-autumn .friend-card .friend-avatar{display:grid;border-radius:2px}\n.article-body img{height:auto;max-width:100%;background:var(--art-back,var(--panel));padding:8px;border:1px solid var(--art-line,var(--line));box-shadow:0 15px 30px -23px var(--art-shadow,var(--ink));border-radius:4px}\n.friend-avatar>img{opacity:0}.friend-avatar>img.is-loaded{opacity:1}\n.site-shell .winter-entry-ledger>header{display:none}\n.site-shell.world-autumn .page-label,.site-shell.world-autumn .filter-row button,.site-shell.world-autumn .friend-number{color:var(--muted)}\n\n/* These five spaces inherit the sampled colours of their own illustration. */\n.site-shell.is-space{--paper:var(--art-back);--panel:var(--art-back);--ink:var(--art-ink);--accent:var(--art-ink);--accent-soft:color-mix(in srgb,var(--art-ink) 12%,var(--art-back));--line:color-mix(in srgb,var(--art-line) 30%,var(--art-back));background:var(--art-back);color:var(--art-ink)}\n.site-shell.is-space .site-header.space-header{justify-content:flex-end;background:transparent;border-color:transparent}\n.site-shell.is-space .page-shell{width:100%;max-width:none;margin:0;padding:0;background-image:none}\n.quiet-space{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--header));display:grid;place-items:center;padding:24px 0 92px}\n.quiet-space:before{content:\"\";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--art-edge) 30%,var(--art-back)),var(--art-back) 76%)}\n.quiet-space>.artwork{position:relative;isolation:isolate;width:100%}\n.quiet-space>.artwork:before{content:\"\";position:absolute;inset:-72px;z-index:-1;pointer-events:none;background-image:var(--art-image);background-position:center;background-repeat:no-repeat;background-size:calc(100% - 144px) calc(100% - 144px);filter:blur(40px);opacity:.9}\n.quiet-space .artwork-surface{padding:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}\n.quiet-space .artwork-surface:before{display:none}\n.quiet-space .artwork-surface img{border-radius:0;mask-image:linear-gradient(transparent,#000 3%,#000 86%,transparent)}\n.space-return{display:flex;align-items:center;gap:12px;position:absolute;bottom:28px;left:clamp(24px,6vw,80px);color:var(--art-ink)}\n.space-return:focus-visible{outline:2px solid currentColor;outline-offset:8px}\n@media(max-width:760px){.quiet-space{padding-top:24px;padding-bottom:90px}.quiet-space>.artwork:before{inset:-42px;background-size:calc(100% - 84px) calc(100% - 84px);filter:blur(25px)}.quiet-space .artwork-surface img{mask-image:linear-gradient(transparent,#000 3%,#000 87%,transparent)}}\n\n.membership-title{display:flex;gap:12px;align-items:center;font-size:28px}\n.world-winter .winter-scene{position:relative;height:auto;overflow:hidden;border-radius:12px;background:#1f2746}\n.world-winter .winter-scene>img{display:block;width:100%;height:auto;object-fit:contain;opacity:1}\n.world-winter .winter-scene>div{position:absolute;left:5%;bottom:5%;color:#fff;text-shadow:0 2px 8px #000,0 0 28px #000}\n@media(max-width:760px){.world-winter .winter-scene h2{font-size:25px}.world-winter .winter-scene p{font-size:10px}.world-winter .winter-scene>div{bottom:3%}}\n\n/* Functional pages share their illustration's atmosphere, with readable inset content. */\n.site-shell.is-illustrated{--paper:var(--art-back);--panel:color-mix(in srgb,var(--art-back) 94%,var(--art-ink));--ink:var(--art-ink);--muted:color-mix(in srgb,var(--art-ink) 72%,var(--art-back));--accent:var(--art-ink);--accent-soft:color-mix(in srgb,var(--art-ink) 12%,var(--art-back));--line:color-mix(in srgb,var(--art-line) 40%,var(--art-back));background:var(--art-back);color:var(--art-ink)}\n.site-shell.is-illustrated .site-header{background:var(--art-back);color:var(--art-ink);border-color:transparent}\n.site-shell.is-illustrated .page-shell{width:100%;max-width:none;margin:0;padding:0;background-image:none}\n.site-shell.is-illustrated .page-scenery{position:relative;isolation:isolate;width:100%;max-width:none;margin:0;background:var(--art-back)}\n.page-scenery .artwork-surface{padding:0;border:0;border-radius:0;box-shadow:none;background:none}\n.page-scenery .artwork-surface:before{display:none}\n.page-scenery .artwork-surface img{border-radius:0;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 3%,#000 78%,transparent)}\n.illustrated-content{width:90%;max-width:1180px;margin:0 auto;padding:20px 0 40px}\n.site-shell.is-illustrated .site-footer{background:transparent;color:var(--muted)}\n.site-shell.is-illustrated.page-memberships .illustrated-content{width:100%;max-width:none;padding:10px 0 0}\n.illustrated-content>.notice{width:90%;max-width:1180px;margin:20px auto}\n@media(max-width:760px){.illustrated-content{width:calc(100% - 40px);padding-top:12px}.page-scenery .artwork-surface img{mask-image:linear-gradient(transparent,#000 2%,#000 82%,transparent)}}\n",
+    "afterSha256": "3de60a38b5096d0188f91f76d35ee0f35fa2719d2a236709f5b408a95116501f"
+  },
+  {
+    "path": "worlds-site/src/knowledge-atmosphere.css",
+    "beforeSha256": "4d9421e3e667f2ec0b75e0f9be339c815ad5443e8d6314efb83195cc21c7818e",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": ".site-shell.world-autumn.page-knowledge{background:#101a23;color:#d9e2e8;min-height:100svh}"
+      },
+      {
+        "line": 2,
+        "text": ".world-autumn.page-knowledge .site-header{color:#d9e2e8;background:#101a23;border-color:#8ea9b221}"
+      },
+      {
+        "line": 3,
+        "text": ".world-autumn.page-knowledge .site-footer{color:#a3b4c0;border-color:#8ea9b221}"
+      },
+      {
+        "line": 4,
+        "text": ".world-autumn.page-knowledge .page-shell{padding-top:20px}"
+      },
+      {
+        "line": 5,
+        "text": ".knowledge-space .knowledge-header{position:relative;max-width:none;min-height:510px;display:flex;align-items:center;isolation:isolate;border-color:#8ea9b22b;padding:40px 0 50px;overflow:hidden}"
+      },
+      {
+        "line": 6,
+        "text": ".knowledge-intro{position:relative;width:43%;padding:40px 0;z-index:1}"
+      },
+      {
+        "line": 7,
+        "text": ".knowledge-intro .page-label{font-size:10px;letter-spacing:.19em;color:#9cb0bf}"
+      },
+      {
+        "line": 8,
+        "text": ".knowledge-intro h1{font-size:clamp(30px,3.3vw,43px);line-height:1.8;font-weight:400;letter-spacing:.08em;margin:28px 0 25px;max-width:390px}"
+      },
+      {
+        "line": 9,
+        "text": ".knowledge-intro>p:not(.page-label){color:#a2b3c0;font-size:12px;line-height:2.4;max-width:320px}"
+      },
+      {
+        "line": 10,
+        "text": ".knowledge-pause{display:block;margin-top:45px;color:#728d9d;font:24px Georgia,serif}"
+      },
+      {
+        "line": 11,
+        "text": ".knowledge-atmosphere{position:absolute;top:0;right:0;width:min(58%,610px);margin:0;aspect-ratio:2560/2130;max-height:100%;overflow:hidden;background:#101a23}"
+      },
+      {
+        "line": 12,
+        "text": ".knowledge-artwork-pair{display:flex;width:100%;height:100%;gap:0}"
+      },
+      {
+        "line": 13,
+        "text": ".knowledge-artwork-pair img{display:block;width:50%;height:100%;object-fit:fill;flex:none;max-width:none;filter:saturate(.72)}"
+      },
+      {
+        "line": 14,
+        "text": ".knowledge-atmosphere:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#101a23 0%,#101a2350 13%,transparent 32%),linear-gradient(0deg,#101a23 0%,#101a2300 24%,#101a2300 82%,#101a2340)}"
+      },
+      {
+        "line": 15,
+        "text": ".knowledge-atmosphere figcaption{position:absolute;z-index:1;bottom:22px;right:16px;color:#a5bac7;font:8px/1.7 monospace;letter-spacing:.2em;opacity:.65}"
+      },
+      {
+        "line": 16,
+        "text": ".knowledge-space .knowledge-layout{margin-top:42px;gap:55px}"
+      },
+      {
+        "line": 17,
+        "text": ".knowledge-space .knowledge-search{color:#acbdc7;letter-spacing:.08em}"
+      },
+      {
+        "line": 18,
+        "text": ".knowledge-space .knowledge-search input{background:#17252f;border-color:#809cad38;color:#e3ebef}"
+      },
+      {
+        "line": 19,
+        "text": ".knowledge-space .knowledge-directory nav button{border-color:#809cad38;color:#b2c4ce}"
+      },
+      {
+        "line": 20,
+        "text": ".knowledge-space .knowledge-directory nav button[aria-pressed=true]{background:#283f4e;color:#eff5f7}"
+      },
+      {
+        "line": 21,
+        "text": ".knowledge-space .knowledge-entries>button{background:#17252f80;border-color:#809cad24;color:#dce5e9;padding:22px 18px}"
+      },
+      {
+        "line": 22,
+        "text": ".knowledge-space .knowledge-entries>button.selected{background:#203440;border-color:#718d9c8a}"
+      },
+      {
+        "line": 23,
+        "text": ".knowledge-space .knowledge-entries small,.knowledge-space .knowledge-entries button>span{color:#91a8b7}"
+      },
+      {
+        "line": 24,
+        "text": ".knowledge-space .knowledge-directory>.text-link{color:#a6bac7;font-size:12px}"
+      },
+      {
+        "line": 25,
+        "text": ".knowledge-space .knowledge-reader>.empty{background:transparent;color:#b8c8d1;min-height:330px;padding-top:45px}"
+      },
+      {
+        "line": 26,
+        "text": ".knowledge-space .knowledge-reader .empty h2{font-weight:400;letter-spacing:.05em;font-size:22px}"
+      },
+      {
+        "line": 27,
+        "text": ".knowledge-space .knowledge-reader .empty p{color:#8ca3b2}"
+      },
+      {
+        "line": 28,
+        "text": ".knowledge-space .knowledge-locked{background:linear-gradient(145deg,#24374555,transparent);border-color:#809cad30;color:#dce5e9;min-height:350px}"
+      },
+      {
+        "line": 29,
+        "text": ".knowledge-space .knowledge-locked p{color:#9eb2bf}"
+      },
+      {
+        "line": 30,
+        "text": ".knowledge-space .knowledge-locked .button{color:#cfdee7;border-color:#7897a87a;background:transparent}"
+      },
+      {
+        "line": 31,
+        "text": ".knowledge-space .knowledge-reader>article{background:#eef1ed;color:#26323b;padding:35px 38px;border-radius:3px}"
+      },
+      {
+        "line": 32,
+        "text": ".knowledge-space .knowledge-reader article .page-label,.knowledge-space .knowledge-reader article .knowledge-updated{color:#677b88}"
+      },
+      {
+        "line": 33,
+        "text": ".knowledge-space input:focus-visible,.knowledge-space button:focus-visible,.knowledge-space a:focus-visible{outline:2px solid #9bbdd0;outline-offset:4px}"
+      },
+      {
+        "line": 34,
+        "text": "@media(max-width:800px){.knowledge-space .knowledge-header{min-height:440px}.knowledge-intro{width:46%}.knowledge-atmosphere{width:56%;top:20px}.knowledge-intro h1{font-size:29px}.knowledge-space .knowledge-layout{gap:28px}}"
+      },
+      {
+        "line": 35,
+        "text": "@media(max-width:600px){.world-autumn.page-knowledge .page-shell{padding-top:0}.knowledge-space .knowledge-header{display:flex;flex-direction:column;align-items:stretch;padding:0 0 24px;min-height:0;overflow:visible}.knowledge-atmosphere{position:relative;top:auto;right:auto;order:0;width:100%;max-height:none;aspect-ratio:2560/2130}.knowledge-atmosphere:after{background:linear-gradient(0deg,#101a23 0%,transparent 27%,transparent 90%,#101a2350)}.knowledge-intro{order:1;width:100%;padding:8px 0 0}.knowledge-intro h1{font-size:29px;line-height:1.7;margin:18px 0}.knowledge-intro>p:not(.page-label){max-width:none}.knowledge-pause{margin-top:20px}.knowledge-space .knowledge-layout{margin-top:26px;gap:32px}.knowledge-space .knowledge-reader>article{padding:25px 20px}.knowledge-atmosphere figcaption{bottom:14px;right:10px;font-size:7px}}"
+      },
+      {
+        "line": 36,
+        "text": ""
+      }
+    ],
+    "replacement": ".site-shell.world-autumn.page-knowledge{background:#101a23;color:#d9e2e8;min-height:100svh}\n.world-autumn.page-knowledge .site-header{color:#d9e2e8;background:#101a23;border-color:#8ea9b221}\n.world-autumn.page-knowledge .site-footer{color:#a3b4c0;border-color:#8ea9b221}\n.world-autumn.page-knowledge .page-shell{padding-top:20px}\n.knowledge-space .knowledge-header{position:relative;max-width:none;min-height:580px;display:flex;align-items:center;isolation:isolate;border-color:#8ea9b22b;padding:40px 0 50px;overflow:hidden}\n.knowledge-intro{position:relative;width:43%;padding:40px 0;z-index:1}\n.knowledge-intro .page-label{font-size:10px;letter-spacing:.19em;color:#9cb0bf}\n.knowledge-intro h1{font-size:clamp(30px,3.3vw,43px);line-height:1.8;font-weight:400;letter-spacing:.08em;margin:28px 0 25px;max-width:390px}\n.knowledge-intro>p:not(.page-label){color:#a2b3c0;font-size:12px;line-height:2.4;max-width:320px}\n.knowledge-pause{display:block;margin-top:45px;color:#728d9d;font:24px Georgia,serif}\n.knowledge-atmosphere{position:absolute;top:0;right:0;width:min(62%,680px);margin:0;aspect-ratio:2560/2130;max-height:100%;overflow:hidden;background:#101a23}\n.knowledge-artwork-pair{display:flex;width:100%;height:100%;gap:0}\n.knowledge-artwork-pair img{display:block;width:50%;height:100%;object-fit:fill;flex:none;max-width:none;filter:saturate(.72)}\n.knowledge-atmosphere:after{content:\"\";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#101a23 0%,#101a2350 13%,transparent 32%),linear-gradient(0deg,#101a23 0%,#101a2300 24%,#101a2300 82%,#101a2340)}\n.knowledge-atmosphere figcaption{position:absolute;z-index:1;bottom:22px;right:16px;color:#a5bac7;font:8px/1.7 monospace;letter-spacing:.2em;opacity:.65}\n.knowledge-space .knowledge-layout{margin-top:42px;gap:55px}\n.knowledge-space .knowledge-search{color:#acbdc7;letter-spacing:.08em}\n.knowledge-space .knowledge-search input{background:#17252f;border-color:#809cad38;color:#e3ebef}\n.knowledge-space .knowledge-directory nav button{border-color:#809cad38;color:#b2c4ce}\n.knowledge-space .knowledge-directory nav button[aria-pressed=true]{background:#283f4e;color:#eff5f7}\n.knowledge-space .knowledge-entries>button{background:#17252f80;border-color:#809cad24;color:#dce5e9;padding:22px 18px}\n.knowledge-space .knowledge-entries>button.selected{background:#203440;border-color:#718d9c8a}\n.knowledge-space .knowledge-entries small,.knowledge-space .knowledge-entries button>span{color:#91a8b7}\n.knowledge-space .knowledge-directory>.text-link{color:#a6bac7;font-size:12px}\n.knowledge-space .knowledge-reader>.empty{background:transparent;color:#b8c8d1;min-height:330px;padding-top:45px}\n.knowledge-space .knowledge-reader .empty h2{font-weight:400;letter-spacing:.05em;font-size:22px}\n.knowledge-space .knowledge-reader .empty p{color:#8ca3b2}\n.knowledge-space .knowledge-locked{background:linear-gradient(145deg,#24374555,transparent);border-color:#809cad30;color:#dce5e9;min-height:350px}\n.knowledge-space .knowledge-locked p{color:#9eb2bf}\n.knowledge-space .knowledge-locked .button{color:#cfdee7;border-color:#7897a87a;background:transparent}\n.knowledge-space .knowledge-reader>article{background:#eef1ed;color:#26323b;padding:35px 38px;border-radius:3px}\n.knowledge-space .knowledge-reader article .page-label,.knowledge-space .knowledge-reader article .knowledge-updated{color:#677b88}\n.knowledge-space input:focus-visible,.knowledge-space button:focus-visible,.knowledge-space a:focus-visible{outline:2px solid #9bbdd0;outline-offset:4px}\n@media(max-width:800px){.knowledge-space .knowledge-header{min-height:470px}.knowledge-intro{width:46%}.knowledge-atmosphere{width:60%;top:20px}.knowledge-intro h1{font-size:29px}.knowledge-space .knowledge-layout{gap:28px}}\n@media(max-width:600px){.world-autumn.page-knowledge .page-shell{padding-top:0}.knowledge-space .knowledge-header{display:flex;flex-direction:column;align-items:stretch;padding:0 0 24px;min-height:0;overflow:visible}.knowledge-atmosphere{position:relative;top:auto;right:auto;order:0;width:calc(100% + 20px);margin-left:-10px;max-height:none;aspect-ratio:2560/2130}.knowledge-atmosphere:after{background:linear-gradient(0deg,#101a23 0%,transparent 27%,transparent 90%,#101a2350)}.knowledge-intro{order:1;width:100%;padding:8px 0 0}.knowledge-intro h1{font-size:29px;line-height:1.7;margin:18px 0}.knowledge-intro>p:not(.page-label){max-width:none}.knowledge-pause{margin-top:20px}.knowledge-space .knowledge-layout{margin-top:26px;gap:32px}.knowledge-space .knowledge-reader>article{padding:25px 20px}.knowledge-atmosphere figcaption{bottom:14px;right:10px;font-size:7px}}\n",
+    "afterSha256": "54210c3c6a6de0c2e1c518c2736fa26dc6f28ec641a524f6cb6dd6b89b374875"
+  },
+  {
+    "path": "scripts/build-vip-manager.mjs",
+    "beforeSha256": "f18d5d78bcbd54fc058ede486edfffc7414fc09454ba75015f52ae327c874c1f",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import {spawn} from 'node:child_process';"
+      },
+      {
+        "line": 2,
+        "text": "import {createRequire} from 'node:module';"
+      },
+      {
+        "line": 3,
+        "text": "import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';"
+      },
+      {
+        "line": 4,
+        "text": "import {dirname,join} from 'node:path';"
+      },
+      {
+        "line": 5,
+        "text": "import {fileURLToPath} from 'node:url';"
+      },
+      {
+        "line": 6,
+        "text": "const root=fileURLToPath(new URL('../integrations/vip-manager/',import.meta.url));"
+      },
+      {
+        "line": 7,
+        "text": "const local=createRequire(join(root,'frontend/package.json'));"
+      },
+      {
+        "line": 8,
+        "text": "const run=(args,cwd=root)=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,args,{cwd,stdio:'inherit',windowsHide:true,env:{...process.env,VITE_SITE_DASHBOARD_TITLE:'陆循的会员看板',VITE_API_BASE_URL:'/api/vip-manager',VITE_SITE_AUTH_URL:'/autumn/admin?returnTo=%2Fspring%2Fmemberships'}});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('VIP Manager build failed: '+code)));});"
+      },
+      {
+        "line": 9,
+        "text": "await run([join(root,'node_modules/typescript/bin/tsc'),'-p','frontend/tsconfig.json']);"
+      },
+      {
+        "line": 10,
+        "text": "await run([join(dirname(local.resolve('vite/package.json')),'bin/vite.js'),'build','--configLoader','native','--base','/spring/vip-manager/'],join(root,'frontend'));"
+      },
+      {
+        "line": 11,
+        "text": "const html=join(root,'frontend/dist/index.html');let text=await readFile(html,'utf8');text=text.replace(/(src|href)=\"\\/(?!spring\\/vip-manager\\/)([^\"\\n]+)\"/g,'$1=\"/spring/vip-manager/$2\"');await writeFile(html,text);"
+      },
+      {
+        "line": 12,
+        "text": "// This directory is retained in complete maintenance packages (unlike transient dist)."
+      },
+      {
+        "line": 13,
+        "text": "await mkdir(join(root,'frontend/site-dist'),{recursive:true});"
+      },
+      {
+        "line": 14,
+        "text": "await cp(join(root,'frontend/dist'),join(root,'frontend/site-dist'),{recursive:true});"
+      },
+      {
+        "line": 15,
+        "text": "console.log('VIP Manager ready at /spring/vip-manager/');"
+      },
+      {
+        "line": 16,
+        "text": ""
+      }
+    ],
+    "replacement": "import {spawn} from 'node:child_process';\nimport {createRequire} from 'node:module';\nimport {readFile,writeFile,mkdir,cp} from 'node:fs/promises';\nimport {dirname,join} from 'node:path';\nimport {fileURLToPath} from 'node:url';\nconst root=fileURLToPath(new URL('../integrations/vip-manager/',import.meta.url));\nconst local=createRequire(join(root,'frontend/package.json'));\nconst palettes=JSON.parse(await readFile(new URL('../worlds-site/src/artwork-palettes.json',import.meta.url),'utf8'));\nconst backdrop=palettes['/media/spring/library/74070895c33aa6bc.webp'];\nconst run=(args,cwd=root)=>new Promise((resolve,reject)=>{const child=spawn(process.execPath,args,{cwd,stdio:'inherit',windowsHide:true,env:{...process.env,VITE_SITE_DASHBOARD_TITLE:'陆循的会员看板',VITE_SITE_DASHBOARD_BACKGROUND:backdrop.back,VITE_SITE_DASHBOARD_FOREGROUND:backdrop.ink,VITE_API_BASE_URL:'/api/vip-manager',VITE_SITE_AUTH_URL:'/autumn/admin?returnTo=%2Fspring%2Fmemberships'}});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(Error('VIP Manager build failed: '+code)));});\nawait run([join(root,'node_modules/typescript/bin/tsc'),'-p','frontend/tsconfig.json']);\nawait run([join(dirname(local.resolve('vite/package.json')),'bin/vite.js'),'build','--configLoader','native','--base','/spring/vip-manager/'],join(root,'frontend'));\nconst html=join(root,'frontend/dist/index.html');let text=await readFile(html,'utf8');text=text.replace(/(src|href)=\"\\/(?!spring\\/vip-manager\\/)([^\"\\n]+)\"/g,'$1=\"/spring/vip-manager/$2\"');await writeFile(html,text);\n// This directory is retained in complete maintenance packages (unlike transient dist).\nawait mkdir(join(root,'frontend/site-dist'),{recursive:true});\nawait cp(join(root,'frontend/dist'),join(root,'frontend/site-dist'),{recursive:true});\nconsole.log('VIP Manager ready at /spring/vip-manager/');\n",
+    "afterSha256": "9498eae5404ad71d7972525bf53d985e6b9d5324d3fcf8337e20a6c42c4a8526"
+  },
+  {
+    "path": "integrations/vip-manager/frontend/src/main.tsx",
+    "beforeSha256": "5eee84784c189186d391b5bf9ec17ef62c004411605f728cded846bfbbe8cc14",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import { createRoot } from \"react-dom/client\";"
+      },
+      {
+        "line": 2,
+        "text": "import Dashboard from \"./app/dashboard\";"
+      },
+      {
+        "line": 3,
+        "text": "import \"./app/globals.css\";"
+      },
+      {
+        "line": 4,
+        "text": "import \"./app/dashboard-polish.css\";"
+      },
+      {
+        "line": 5,
+        "text": "import \"./app/readability.css\";"
+      },
+      {
+        "line": 6,
+        "text": "import \"./app/vps-dashboard.css\";"
+      },
+      {
+        "line": 7,
+        "text": "const root = document.getElementById(\"root\");"
+      },
+      {
+        "line": 8,
+        "text": "if (!root) throw new Error(\"页面入口不存在，请刷新重试。\");"
+      },
+      {
+        "line": 9,
+        "text": "createRoot(root).render(<Dashboard />);"
+      },
+      {
+        "line": 10,
+        "text": ""
+      }
+    ],
+    "replacement": "import { createRoot } from \"react-dom/client\";\nimport Dashboard from \"./app/dashboard\";\nimport \"./app/globals.css\";\nimport \"./app/dashboard-polish.css\";\nimport \"./app/readability.css\";\nimport \"./app/vps-dashboard.css\";\nimport \"./app/site-backdrop.css\";\nif(import.meta.env.VITE_SITE_DASHBOARD_BACKGROUND){\n document.documentElement.dataset.siteIntegrated='true';\n document.documentElement.style.setProperty('--site-backdrop',import.meta.env.VITE_SITE_DASHBOARD_BACKGROUND);\n document.documentElement.style.setProperty('--site-ink',import.meta.env.VITE_SITE_DASHBOARD_FOREGROUND);\n}\nconst root = document.getElementById(\"root\");\nif (!root) throw new Error(\"页面入口不存在，请刷新重试。\");\ncreateRoot(root).render(<Dashboard />);\n",
+    "afterSha256": "c18c044afdb5092d307b00ea87ca90a211c2ac5f3a3d2281e90bf32cee9d4f89"
+  },
+  {
+    "path": "integrations/vip-manager/frontend/src/app/site-backdrop.css",
+    "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": ""
+      }
+    ],
+    "replacement": "/* The surrounding canvas follows the integrated spring illustration. Cards retain the selected theme. */\n:root[data-site-integrated]{--background:var(--site-backdrop)}\n:root[data-site-integrated] body,:root[data-site-integrated] .app-shell{background:var(--site-backdrop)}\n:root[data-site-integrated] .brand h1,:root[data-site-integrated] .section-caption,:root[data-site-integrated] .section-caption .muted,:root[data-site-integrated] .page-footer{color:var(--site-ink)}\n",
+    "afterSha256": "37427713e4f3335572911bcae6c0a8afa9f308bca1d4cee9b8b41fb26d117d5e"
+  },
+  {
+    "path": "docs/audits/assets-20261122/usage-current.json",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "["
+      },
+      {
+        "line": 2,
+        "text": "  {"
+      },
+      {
+        "line": 3,
+        "text": "    \"source\": \"冬/列车窗边.jpg\","
+      },
+      {
+        "line": 4,
+        "text": "    \"sourceSha256\": \"83a83f6e12e3c729fefcf7758a68f49fea636044ea5a3ab49d8352b184cacecf\","
+      },
+      {
+        "line": 5,
+        "text": "    \"world\": \"winter\","
+      },
+      {
+        "line": 6,
+        "text": "    \"src\": \"/media/winter/library/83a83f6e12e3c729.webp\","
+      },
+      {
+        "line": 7,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 8,
+        "text": "      \"/winter/archive\""
+      },
+      {
+        "line": 9,
+        "text": "    ],"
+      },
+      {
+        "line": 10,
+        "text": "    \"placement\": \"冬季未命名空间布景\","
+      },
+      {
+        "line": 11,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 12,
+        "text": "  },"
+      },
+      {
+        "line": 13,
+        "text": "  {"
+      },
+      {
+        "line": 14,
+        "text": "    \"source\": \"冬/【哲风壁纸】二次元-冬日.jpg\","
+      },
+      {
+        "line": 15,
+        "text": "    \"sourceSha256\": \"6f08822da52957966201f2bc412593f8eede4a8f2eb0fb4bb7ec3f7c4192057d\","
+      },
+      {
+        "line": 16,
+        "text": "    \"world\": \"winter\","
+      },
+      {
+        "line": 17,
+        "text": "    \"src\": \"/media/winter/image-1.webp\","
+      },
+      {
+        "line": 18,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 19,
+        "text": "      \"/winter\""
+      },
+      {
+        "line": 20,
+        "text": "    ],"
+      },
+      {
+        "line": 21,
+        "text": "    \"placement\": \"原有冬季首页清晰人物图\","
+      },
+      {
+        "line": 22,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 23,
+        "text": "  },"
+      },
+      {
+        "line": 24,
+        "text": "  {"
+      },
+      {
+        "line": 25,
+        "text": "    \"source\": \"冬/【哲风壁纸】傍晚路灯-山脉-水面.png\","
+      },
+      {
+        "line": 26,
+        "text": "    \"sourceSha256\": \"7b4a9a1158e06d13308d3d5061a4b1f11163883c9261a59a9bc49a3f1ced4543\","
+      },
+      {
+        "line": 27,
+        "text": "    \"world\": \"winter\","
+      },
+      {
+        "line": 28,
+        "text": "    \"src\": \"/media/winter/image-3.webp\","
+      },
+      {
+        "line": 29,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 30,
+        "text": "      \"/winter\""
+      },
+      {
+        "line": 31,
+        "text": "    ],"
+      },
+      {
+        "line": 32,
+        "text": "    \"placement\": \"首页下段原夜景横幅与图内叠字\","
+      },
+      {
+        "line": 33,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 34,
+        "text": "  },"
+      },
+      {
+        "line": 35,
+        "text": "  {"
+      },
+      {
+        "line": 36,
+        "text": "    \"source\": \"冬/【哲风壁纸】冬季-居民区-木屋.jpg\","
+      },
+      {
+        "line": 37,
+        "text": "    \"sourceSha256\": \"b68f2da7d742e7fe6b443d442964f86b685d88b14a394a5c5d4cbf8eed90f942\","
+      },
+      {
+        "line": 38,
+        "text": "    \"world\": \"winter\","
+      },
+      {
+        "line": 39,
+        "text": "    \"src\": \"/media/winter/image-4.webp\","
+      },
+      {
+        "line": 40,
+        "text": "    \"routes\": [],"
+      },
+      {
+        "line": 41,
+        "text": "    \"placement\": \"保留原文件；退出已撤条目装饰，不新增正文用途\","
+      },
+      {
+        "line": 42,
+        "text": "    \"status\": \"archived\""
+      },
+      {
+        "line": 43,
+        "text": "  },"
+      },
+      {
+        "line": 44,
+        "text": "  {"
+      },
+      {
+        "line": 45,
+        "text": "    \"source\": \"冬/【哲风壁纸】卡通-小木屋-手绘.png\","
+      },
+      {
+        "line": 46,
+        "text": "    \"sourceSha256\": \"9a442d3d67f31d5541f86d6a57405a8b107f99bb227e186acc74721ca2042021\","
+      },
+      {
+        "line": 47,
+        "text": "    \"world\": \"winter\","
+      },
+      {
+        "line": 48,
+        "text": "    \"src\": \"/media/winter/image-5.webp\","
+      },
+      {
+        "line": 49,
+        "text": "    \"routes\": [],"
+      },
+      {
+        "line": 50,
+        "text": "    \"placement\": \"保留原文件；退出已撤条目装饰，不新增正文用途\","
+      },
+      {
+        "line": 51,
+        "text": "    \"status\": \"archived\""
+      },
+      {
+        "line": 52,
+        "text": "  },"
+      },
+      {
+        "line": 53,
+        "text": "  {"
+      },
+      {
+        "line": 54,
+        "text": "    \"source\": \"夏/专题2/4K 超分图.jpg\","
+      },
+      {
+        "line": 55,
+        "text": "    \"sourceSha256\": \"d4c03733694182b357cdacd24d2633aabfc8e01c2cf5b7cde2d86b6f0e7fc64d\","
+      },
+      {
+        "line": 56,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 57,
+        "text": "    \"src\": \"/media/summer/collections/silver/d4c03733694182b3.webp\","
+      },
+      {
+        "line": 58,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 59,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 60,
+        "text": "    ],"
+      },
+      {
+        "line": 61,
+        "text": "    \"placement\": \"芙琳娜多图氛围布景\","
+      },
+      {
+        "line": 62,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 63,
+        "text": "  },"
+      },
+      {
+        "line": 64,
+        "text": "  {"
+      },
+      {
+        "line": 65,
+        "text": "    \"source\": \"夏/专题2/水下图 4K.jpg\","
+      },
+      {
+        "line": 66,
+        "text": "    \"sourceSha256\": \"9c0150a691eb092fa024888f0c03ccd7807e6da985e92653eb4ffc96c44bbadf\","
+      },
+      {
+        "line": 67,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 68,
+        "text": "    \"src\": \"/media/summer/collections/silver/9c0150a691eb092f.webp\","
+      },
+      {
+        "line": 69,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 70,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 71,
+        "text": "    ],"
+      },
+      {
+        "line": 72,
+        "text": "    \"placement\": \"芙琳娜多图氛围布景\","
+      },
+      {
+        "line": 73,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 74,
+        "text": "  },"
+      },
+      {
+        "line": 75,
+        "text": "  {"
+      },
+      {
+        "line": 76,
+        "text": "    \"source\": \"夏/专题2/水中特写 4K.jpg\","
+      },
+      {
+        "line": 77,
+        "text": "    \"sourceSha256\": \"b166484e1b69f3dd0bd83ddd72d22f2c5a75f555872d37f83dfbd6cc1dd473ff\","
+      },
+      {
+        "line": 78,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 79,
+        "text": "    \"src\": \"/media/summer/collections/silver/b166484e1b69f3dd.webp\","
+      },
+      {
+        "line": 80,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 81,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 82,
+        "text": "    ],"
+      },
+      {
+        "line": 83,
+        "text": "    \"placement\": \"芙琳娜多图氛围布景\","
+      },
+      {
+        "line": 84,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 85,
+        "text": "  },"
+      },
+      {
+        "line": 86,
+        "text": "  {"
+      },
+      {
+        "line": 87,
+        "text": "    \"source\": \"夏/专题2/海边白裙 4K.jpg\","
+      },
+      {
+        "line": 88,
+        "text": "    \"sourceSha256\": \"59eed3b1efcfc592e9dc6de966248b86939bececbf2bc7a432b91b3b280536ac\","
+      },
+      {
+        "line": 89,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 90,
+        "text": "    \"src\": \"/media/summer/collections/silver/59eed3b1efcfc592.webp\","
+      },
+      {
+        "line": 91,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 92,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 93,
+        "text": "    ],"
+      },
+      {
+        "line": 94,
+        "text": "    \"placement\": \"芙琳娜多图氛围布景\","
+      },
+      {
+        "line": 95,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 96,
+        "text": "  },"
+      },
+      {
+        "line": 97,
+        "text": "  {"
+      },
+      {
+        "line": 98,
+        "text": "    \"source\": \"夏/专题2/钢琴图 8K 版.jpg\","
+      },
+      {
+        "line": 99,
+        "text": "    \"sourceSha256\": \"f529234ab38e13335c1957e1c70ab9da650f725dc4eb72f1f5eea2ede0bd1959\","
+      },
+      {
+        "line": 100,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 101,
+        "text": "    \"src\": \"/media/summer/collections/silver/f529234ab38e1333.webp\","
+      },
+      {
+        "line": 102,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 103,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 104,
+        "text": "    ],"
+      },
+      {
+        "line": 105,
+        "text": "    \"placement\": \"芙琳娜多图氛围布景\","
+      },
+      {
+        "line": 106,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 107,
+        "text": "  },"
+      },
+      {
+        "line": 108,
+        "text": "  {"
+      },
+      {
+        "line": 109,
+        "text": "    \"source\": \"夏/画廊专题/jk__-wink.jpg\","
+      },
+      {
+        "line": 110,
+        "text": "    \"sourceSha256\": \"bdea6ad3f4e0de27cea0c9b703a9b729d200c59b0ecd852348599371a4633211\","
+      },
+      {
+        "line": 111,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 112,
+        "text": "    \"src\": \"/media/summer/collections/travel/bdea6ad3f4e0de27.webp\","
+      },
+      {
+        "line": 113,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 114,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 115,
+        "text": "    ],"
+      },
+      {
+        "line": 116,
+        "text": "    \"placement\": \"装饰画廊多图布景\","
+      },
+      {
+        "line": 117,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 118,
+        "text": "  },"
+      },
+      {
+        "line": 119,
+        "text": "  {"
+      },
+      {
+        "line": 120,
+        "text": "    \"source\": \"夏/画廊专题/湖边亭子 4K.jpg\","
+      },
+      {
+        "line": 121,
+        "text": "    \"sourceSha256\": \"ae86250218ad1b75345bb8e7b9aace8dc8e3251e5cbc31cbf839095ad0a93672\","
+      },
+      {
+        "line": 122,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 123,
+        "text": "    \"src\": \"/media/summer/collections/travel/ae86250218ad1b75.webp\","
+      },
+      {
+        "line": 124,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 125,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 126,
+        "text": "    ],"
+      },
+      {
+        "line": 127,
+        "text": "    \"placement\": \"装饰画廊多图布景\","
+      },
+      {
+        "line": 128,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 129,
+        "text": "  },"
+      },
+      {
+        "line": 130,
+        "text": "  {"
+      },
+      {
+        "line": 131,
+        "text": "    \"source\": \"夏/画廊专题/车站走廊 8K.jpg\","
+      },
+      {
+        "line": 132,
+        "text": "    \"sourceSha256\": \"ac05e4c0760e41dc1e83e1c4c05eb722fbebd7d62434e738f727f777f9ff4f1d\","
+      },
+      {
+        "line": 133,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 134,
+        "text": "    \"src\": \"/media/summer/collections/travel/ac05e4c0760e41dc.webp\","
+      },
+      {
+        "line": 135,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 136,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 137,
+        "text": "    ],"
+      },
+      {
+        "line": 138,
+        "text": "    \"placement\": \"装饰画廊多图布景\","
+      },
+      {
+        "line": 139,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 140,
+        "text": "  },"
+      },
+      {
+        "line": 141,
+        "text": "  {"
+      },
+      {
+        "line": 142,
+        "text": "    \"source\": \"夏/画廊专题/雪地 4K.jpg\","
+      },
+      {
+        "line": 143,
+        "text": "    \"sourceSha256\": \"adc183049e70f7c68447b8fd9787e50b8c378639af5ed97a14806bdf0bcb2e0e\","
+      },
+      {
+        "line": 144,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 145,
+        "text": "    \"src\": \"/media/summer/collections/travel/adc183049e70f7c6.webp\","
+      },
+      {
+        "line": 146,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 147,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 148,
+        "text": "    ],"
+      },
+      {
+        "line": 149,
+        "text": "    \"placement\": \"装饰画廊交叠布景\","
+      },
+      {
+        "line": 150,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 151,
+        "text": "  },"
+      },
+      {
+        "line": 152,
+        "text": "  {"
+      },
+      {
+        "line": 153,
+        "text": "    \"source\": \"夏/画廊专题/香港街头 4K.jpg\","
+      },
+      {
+        "line": 154,
+        "text": "    \"sourceSha256\": \"5adc3d8c1002ff6bc6054a521b9d1f0fc8a8315b2b049f44d081a991c3fc7c5a\","
+      },
+      {
+        "line": 155,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 156,
+        "text": "    \"src\": \"/media/summer/collections/travel/5adc3d8c1002ff6b.webp\","
+      },
+      {
+        "line": 157,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 158,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 159,
+        "text": "    ],"
+      },
+      {
+        "line": 160,
+        "text": "    \"placement\": \"装饰画廊交叠布景\","
+      },
+      {
+        "line": 161,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 162,
+        "text": "  },"
+      },
+      {
+        "line": 163,
+        "text": "  {"
+      },
+      {
+        "line": 164,
+        "text": "    \"source\": \"春/月夜花枝.jpg\","
+      },
+      {
+        "line": 165,
+        "text": "    \"sourceSha256\": \"5354a95c73112922a574dfff20c3fe189e541c5aa09c9c6d46906292b80f4f91\","
+      },
+      {
+        "line": 166,
+        "text": "    \"world\": \"spring\","
+      },
+      {
+        "line": 167,
+        "text": "    \"src\": \"/media/spring/library/5354a95c73112922.webp\","
+      },
+      {
+        "line": 168,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 169,
+        "text": "      \"/spring/archive\""
+      },
+      {
+        "line": 170,
+        "text": "    ],"
+      },
+      {
+        "line": 171,
+        "text": "    \"placement\": \"春季未命名空间布景\","
+      },
+      {
+        "line": 172,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 173,
+        "text": "  },"
+      },
+      {
+        "line": 174,
+        "text": "  {"
+      },
+      {
+        "line": 175,
+        "text": "    \"source\": \"春/【哲风壁纸】jk制服-夏日.jpg\","
+      },
+      {
+        "line": 176,
+        "text": "    \"sourceSha256\": \"74070895c33aa6bc5acae9b880fae3697d73632ee88a410900503281a8fa4e4f\","
+      },
+      {
+        "line": 177,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 178,
+        "text": "    \"src\": \"/media/spring/library/74070895c33aa6bc.webp\","
+      },
+      {
+        "line": 179,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 180,
+        "text": "      \"/spring/memberships\""
+      },
+      {
+        "line": 181,
+        "text": "    ],"
+      },
+      {
+        "line": 182,
+        "text": "    \"placement\": \"会员看板顶部，完整静态原图\","
+      },
+      {
+        "line": 183,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 184,
+        "text": "  },"
+      },
+      {
+        "line": 185,
+        "text": "  {"
+      },
+      {
+        "line": 186,
+        "text": "    \"source\": \"秋/wallhaven-1py859_2560x1600.png\","
+      },
+      {
+        "line": 187,
+        "text": "    \"sourceSha256\": \"ad127e3d39af13960711bb727064b2b4414aa87cfa5b224ce276b09c31aef638\","
+      },
+      {
+        "line": 188,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 189,
+        "text": "    \"src\": \"/media/autumn/image-1.webp\","
+      },
+      {
+        "line": 190,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 191,
+        "text": "      \"/autumn/archive\","
+      },
+      {
+        "line": 192,
+        "text": "      \"/autumn/projects\""
+      },
+      {
+        "line": 193,
+        "text": "    ],"
+      },
+      {
+        "line": 194,
+        "text": "    \"placement\": \"秋季未命名空间及项目空间布景\","
+      },
+      {
+        "line": 195,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 196,
+        "text": "  },"
+      },
+      {
+        "line": 197,
+        "text": "  {"
+      },
+      {
+        "line": 198,
+        "text": "    \"source\": \"秋/【哲风壁纸】HH-伦敦-伦敦地标.jpg\","
+      },
+      {
+        "line": 199,
+        "text": "    \"sourceSha256\": \"c26bf4e9a188354e7aecb195550ced7a3fef2f8672368f0e565192fed304bbbc\","
+      },
+      {
+        "line": 200,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 201,
+        "text": "    \"src\": \"/media/autumn/image-2.webp\","
+      },
+      {
+        "line": 202,
+        "text": "    \"routes\": [],"
+      },
+      {
+        "line": 203,
+        "text": "    \"placement\": \"按最新秋季科技肃穆方向移出普通页面；原图保留\","
+      },
+      {
+        "line": 204,
+        "text": "    \"status\": \"archived\""
+      },
+      {
+        "line": 205,
+        "text": "  },"
+      },
+      {
+        "line": 206,
+        "text": "  {"
+      },
+      {
+        "line": 207,
+        "text": "    \"source\": \"秋/【哲风壁纸】中式古建-传统建筑.jpg\","
+      },
+      {
+        "line": 208,
+        "text": "    \"sourceSha256\": \"e3ddd51d270e9166c5fc6e9e219ac6324af8a7d8425e1c8869dd1562af86d037\","
+      },
+      {
+        "line": 209,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 210,
+        "text": "    \"src\": \"/media/autumn/image-3.webp\","
+      },
+      {
+        "line": 211,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 212,
+        "text": "      \"/autumn/articles\""
+      },
+      {
+        "line": 213,
+        "text": "    ],"
+      },
+      {
+        "line": 214,
+        "text": "    \"placement\": \"技术文章栏目开场，非条目装饰\","
+      },
+      {
+        "line": 215,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 216,
+        "text": "  },"
+      },
+      {
+        "line": 217,
+        "text": "  {"
+      },
+      {
+        "line": 218,
+        "text": "    \"source\": \"夏/img12b-bouquet-filled-4k.jpg\","
+      },
+      {
+        "line": 219,
+        "text": "    \"sourceSha256\": \"0d18f7a3628b06fb0e5847d61b06f8bf77faca8c456f75b0f7fd345b478d2778\","
+      },
+      {
+        "line": 220,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 221,
+        "text": "    \"src\": \"/media/summer/opening/0d18f7a3628b06fb.webp\","
+      },
+      {
+        "line": 222,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 223,
+        "text": "      \"/summer\""
+      },
+      {
+        "line": 224,
+        "text": "    ],"
+      },
+      {
+        "line": 225,
+        "text": "    \"placement\": \"夏季首页翻页正面\","
+      },
+      {
+        "line": 226,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 227,
+        "text": "  },"
+      },
+      {
+        "line": 228,
+        "text": "  {"
+      },
+      {
+        "line": 229,
+        "text": "    \"source\": \"夏/img13-polaroid-pool-4k.jpg\","
+      },
+      {
+        "line": 230,
+        "text": "    \"sourceSha256\": \"873533860658922f2ad667fae76c3d29a638bb0a3d9770719b7d506f745ec139\","
+      },
+      {
+        "line": 231,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 232,
+        "text": "    \"src\": \"/media/summer/opening/873533860658922f.webp\","
+      },
+      {
+        "line": 233,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 234,
+        "text": "      \"/summer\","
+      },
+      {
+        "line": 235,
+        "text": "      \"/summer/archive\""
+      },
+      {
+        "line": 236,
+        "text": "    ],"
+      },
+      {
+        "line": 237,
+        "text": "    \"placement\": \"夏季首页翻页背面\","
+      },
+      {
+        "line": 238,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 239,
+        "text": "  },"
+      },
+      {
+        "line": 240,
+        "text": "  {"
+      },
+      {
+        "line": 241,
+        "text": "    \"source\": \"夏/专题2/img20-white-roses-4k.jpg\","
+      },
+      {
+        "line": 242,
+        "text": "    \"sourceSha256\": \"dc39007ef15e7d39d9f160c77636965edfcb3d8fe4cf4b2dcfbdb980ff6ab6ad\","
+      },
+      {
+        "line": 243,
+        "text": "    \"world\": \"summer\","
+      },
+      {
+        "line": 244,
+        "text": "    \"src\": \"/media/summer/collections/silver/dc39007ef15e7d39.webp\","
+      },
+      {
+        "line": 245,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 246,
+        "text": "      \"/summer/photos\""
+      },
+      {
+        "line": 247,
+        "text": "    ],"
+      },
+      {
+        "line": 248,
+        "text": "    \"placement\": \"芙琳娜第六幅多层布景\","
+      },
+      {
+        "line": 249,
+        "text": "    \"status\": \"displayed\""
+      },
+      {
+        "line": 250,
+        "text": "  },"
+      },
+      {
+        "line": 251,
+        "text": "  {"
+      },
+      {
+        "line": 252,
+        "text": "    \"source\": \"秋/秋季彩蛋素材/img14-robot-sunset-selfie-4k.jpg\","
+      },
+      {
+        "line": 253,
+        "text": "    \"sourceSha256\": \"62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e\","
+      },
+      {
+        "line": 254,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 255,
+        "text": "    \"src\": \"/media/autumn/easter-egg/62820a3218ea767d.webp\","
+      },
+      {
+        "line": 256,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 257,
+        "text": "      \"/autumn\""
+      },
+      {
+        "line": 258,
+        "text": "    ],"
+      },
+      {
+        "line": 259,
+        "text": "    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\","
+      },
+      {
+        "line": 260,
+        "text": "    \"status\": \"interactive\""
+      },
+      {
+        "line": 261,
+        "text": "  },"
+      },
+      {
+        "line": 262,
+        "text": "  {"
+      },
+      {
+        "line": 263,
+        "text": "    \"source\": \"秋/秋季彩蛋素材/img17-robot-rooftop-hug-4k.jpg\","
+      },
+      {
+        "line": 264,
+        "text": "    \"sourceSha256\": \"7438b6e9768c4b2f4dd3809bf87d63e2522d7205f5d2d78a903f2072f82d7e3c\","
+      },
+      {
+        "line": 265,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 266,
+        "text": "    \"src\": \"/media/autumn/easter-egg/7438b6e9768c4b2f.webp\","
+      },
+      {
+        "line": 267,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 268,
+        "text": "      \"/autumn\""
+      },
+      {
+        "line": 269,
+        "text": "    ],"
+      },
+      {
+        "line": 270,
+        "text": "    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\","
+      },
+      {
+        "line": 271,
+        "text": "    \"status\": \"interactive\""
+      },
+      {
+        "line": 272,
+        "text": "  },"
+      },
+      {
+        "line": 273,
+        "text": "  {"
+      },
+      {
+        "line": 274,
+        "text": "    \"source\": \"秋/秋季彩蛋素材/img18-robot-night-road-4k.jpg\","
+      },
+      {
+        "line": 275,
+        "text": "    \"sourceSha256\": \"153fc0b64be1a3d3d2d20051c4f35207eb23378cd4bb4689f6480239b67f1810\","
+      },
+      {
+        "line": 276,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 277,
+        "text": "    \"src\": \"/media/autumn/easter-egg/153fc0b64be1a3d3.webp\","
+      },
+      {
+        "line": 278,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 279,
+        "text": "      \"/autumn\""
+      },
+      {
+        "line": 280,
+        "text": "    ],"
+      },
+      {
+        "line": 281,
+        "text": "    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\","
+      },
+      {
+        "line": 282,
+        "text": "    \"status\": \"interactive\""
+      },
+      {
+        "line": 283,
+        "text": "  },"
+      },
+      {
+        "line": 284,
+        "text": "  {"
+      },
+      {
+        "line": 285,
+        "text": "    \"source\": \"秋/秋季彩蛋素材/img19-robot-mcdonalds-4k.jpg\","
+      },
+      {
+        "line": 286,
+        "text": "    \"sourceSha256\": \"c3c7e8944c048b587920a68488f92acd4a2f9c2756cdf423c3cf9f353361a313\","
+      },
+      {
+        "line": 287,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 288,
+        "text": "    \"src\": \"/media/autumn/easter-egg/c3c7e8944c048b58.webp\","
+      },
+      {
+        "line": 289,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 290,
+        "text": "      \"/autumn\""
+      },
+      {
+        "line": 291,
+        "text": "    ],"
+      },
+      {
+        "line": 292,
+        "text": "    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\","
+      },
+      {
+        "line": 293,
+        "text": "    \"status\": \"interactive\""
+      },
+      {
+        "line": 294,
+        "text": "  },"
+      },
+      {
+        "line": 295,
+        "text": "  {"
+      },
+      {
+        "line": 296,
+        "text": "    \"source\": \"秋/秋季彩蛋素材/机器人冰淇淋车日落 4K.jpg\","
+      },
+      {
+        "line": 297,
+        "text": "    \"sourceSha256\": \"64203fecf47d8375d01759b9f92200392492cc0457fb385b07ef06b4d79c7f2b\","
+      },
+      {
+        "line": 298,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 299,
+        "text": "    \"src\": \"/media/autumn/easter-egg/64203fecf47d8375.webp\","
+      },
+      {
+        "line": 300,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 301,
+        "text": "      \"/autumn\""
+      },
+      {
+        "line": 302,
+        "text": "    ],"
+      },
+      {
+        "line": 303,
+        "text": "    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\","
+      },
+      {
+        "line": 304,
+        "text": "    \"status\": \"interactive\""
+      },
+      {
+        "line": 305,
+        "text": "  },"
+      },
+      {
+        "line": 306,
+        "text": "  {"
+      },
+      {
+        "line": 307,
+        "text": "    \"source\": \"秋/秋季彩蛋素材/机器人日落自拍 4K.jpg\","
+      },
+      {
+        "line": 308,
+        "text": "    \"sourceSha256\": \"62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e\","
+      },
+      {
+        "line": 309,
+        "text": "    \"world\": \"autumn\","
+      },
+      {
+        "line": 310,
+        "text": "    \"src\": \"/media/autumn/easter-egg/62820a3218ea767d.webp\","
+      },
+      {
+        "line": 311,
+        "text": "    \"routes\": ["
+      },
+      {
+        "line": 312,
+        "text": "      \"/autumn\""
+      },
+      {
+        "line": 313,
+        "text": "    ],"
+      },
+      {
+        "line": 314,
+        "text": "    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\","
+      },
+      {
+        "line": 315,
+        "text": "    \"status\": \"interactive\""
+      },
+      {
+        "line": 316,
+        "text": "  }"
+      },
+      {
+        "line": 317,
+        "text": "]"
+      },
+      {
+        "line": 318,
+        "text": ""
+      }
+    ],
+    "afterSha256": "566c7aa588c0dc6c37e8b9065f2553913d445bcf2d4601e1219b8a06f0b8f709",
+    "replacement": "[\n  {\n    \"source\": \"冬/列车窗边.jpg\",\n    \"sourceSha256\": \"83a83f6e12e3c729fefcf7758a68f49fea636044ea5a3ab49d8352b184cacecf\",\n    \"world\": \"winter\",\n    \"src\": \"/media/winter/library/83a83f6e12e3c729.webp\",\n    \"routes\": [\n      \"/winter/archive\"\n    ],\n    \"placement\": \"冬季未命名空间布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"冬/【哲风壁纸】二次元-冬日.jpg\",\n    \"sourceSha256\": \"6f08822da52957966201f2bc412593f8eede4a8f2eb0fb4bb7ec3f7c4192057d\",\n    \"world\": \"winter\",\n    \"src\": \"/media/winter/image-1.webp\",\n    \"routes\": [\n      \"/winter\"\n    ],\n    \"placement\": \"原有冬季首页清晰人物图\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"冬/【哲风壁纸】傍晚路灯-山脉-水面.png\",\n    \"sourceSha256\": \"7b4a9a1158e06d13308d3d5061a4b1f11163883c9261a59a9bc49a3f1ced4543\",\n    \"world\": \"winter\",\n    \"src\": \"/media/winter/image-3.webp\",\n    \"routes\": [\n      \"/winter\"\n    ],\n    \"placement\": \"首页下段原夜景横幅与图内叠字\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"冬/【哲风壁纸】冬季-居民区-木屋.jpg\",\n    \"sourceSha256\": \"b68f2da7d742e7fe6b443d442964f86b685d88b14a394a5c5d4cbf8eed90f942\",\n    \"world\": \"winter\",\n    \"src\": \"/media/winter/image-4.webp\",\n    \"routes\": [],\n    \"placement\": \"保留原文件；退出已撤条目装饰，不新增正文用途\",\n    \"status\": \"archived\"\n  },\n  {\n    \"source\": \"冬/【哲风壁纸】卡通-小木屋-手绘.png\",\n    \"sourceSha256\": \"9a442d3d67f31d5541f86d6a57405a8b107f99bb227e186acc74721ca2042021\",\n    \"world\": \"winter\",\n    \"src\": \"/media/winter/image-5.webp\",\n    \"routes\": [\n      \"/winter/notes\"\n    ],\n    \"placement\": \"冬季碎碎念齐宽手绘雪景开场\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/专题2/4K 超分图.jpg\",\n    \"sourceSha256\": \"d4c03733694182b357cdacd24d2633aabfc8e01c2cf5b7cde2d86b6f0e7fc64d\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/silver/d4c03733694182b3.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"芙琳娜多图氛围布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/专题2/水下图 4K.jpg\",\n    \"sourceSha256\": \"9c0150a691eb092fa024888f0c03ccd7807e6da985e92653eb4ffc96c44bbadf\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/silver/9c0150a691eb092f.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"芙琳娜多图氛围布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/专题2/水中特写 4K.jpg\",\n    \"sourceSha256\": \"b166484e1b69f3dd0bd83ddd72d22f2c5a75f555872d37f83dfbd6cc1dd473ff\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/silver/b166484e1b69f3dd.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"芙琳娜多图氛围布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/专题2/海边白裙 4K.jpg\",\n    \"sourceSha256\": \"59eed3b1efcfc592e9dc6de966248b86939bececbf2bc7a432b91b3b280536ac\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/silver/59eed3b1efcfc592.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"芙琳娜多图氛围布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/专题2/钢琴图 8K 版.jpg\",\n    \"sourceSha256\": \"f529234ab38e13335c1957e1c70ab9da650f725dc4eb72f1f5eea2ede0bd1959\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/silver/f529234ab38e1333.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"芙琳娜多图氛围布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/画廊专题/jk__-wink.jpg\",\n    \"sourceSha256\": \"bdea6ad3f4e0de27cea0c9b703a9b729d200c59b0ecd852348599371a4633211\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/travel/bdea6ad3f4e0de27.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"装饰画廊多图布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/画廊专题/湖边亭子 4K.jpg\",\n    \"sourceSha256\": \"ae86250218ad1b75345bb8e7b9aace8dc8e3251e5cbc31cbf839095ad0a93672\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/travel/ae86250218ad1b75.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"装饰画廊多图布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/画廊专题/车站走廊 8K.jpg\",\n    \"sourceSha256\": \"ac05e4c0760e41dc1e83e1c4c05eb722fbebd7d62434e738f727f777f9ff4f1d\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/travel/ac05e4c0760e41dc.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"装饰画廊多图布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/画廊专题/雪地 4K.jpg\",\n    \"sourceSha256\": \"adc183049e70f7c68447b8fd9787e50b8c378639af5ed97a14806bdf0bcb2e0e\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/travel/adc183049e70f7c6.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"装饰画廊交叠布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/画廊专题/香港街头 4K.jpg\",\n    \"sourceSha256\": \"5adc3d8c1002ff6bc6054a521b9d1f0fc8a8315b2b049f44d081a991c3fc7c5a\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/travel/5adc3d8c1002ff6b.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"装饰画廊交叠布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"春/月夜花枝.jpg\",\n    \"sourceSha256\": \"5354a95c73112922a574dfff20c3fe189e541c5aa09c9c6d46906292b80f4f91\",\n    \"world\": \"spring\",\n    \"src\": \"/media/spring/library/5354a95c73112922.webp\",\n    \"routes\": [\n      \"/spring/archive\",\n      \"/spring/monitor\"\n    ],\n    \"placement\": \"春季未命名空间与服务探针齐宽月夜花枝\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"春/【哲风壁纸】jk制服-夏日.jpg\",\n    \"sourceSha256\": \"74070895c33aa6bc5acae9b880fae3697d73632ee88a410900503281a8fa4e4f\",\n    \"world\": \"summer\",\n    \"src\": \"/media/spring/library/74070895c33aa6bc.webp\",\n    \"routes\": [\n      \"/spring/memberships\"\n    ],\n    \"placement\": \"会员看板顶部，完整静态原图\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"秋/wallhaven-1py859_2560x1600.png\",\n    \"sourceSha256\": \"ad127e3d39af13960711bb727064b2b4414aa87cfa5b224ce276b09c31aef638\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/image-1.webp\",\n    \"routes\": [\n      \"/autumn/archive\",\n      \"/autumn/projects\"\n    ],\n    \"placement\": \"秋季未命名空间及项目空间布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"秋/【哲风壁纸】HH-伦敦-伦敦地标.jpg\",\n    \"sourceSha256\": \"c26bf4e9a188354e7aecb195550ced7a3fef2f8672368f0e565192fed304bbbc\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/image-2.webp\",\n    \"routes\": [],\n    \"placement\": \"按最新秋季科技肃穆方向移出普通页面；原图保留\",\n    \"status\": \"archived\"\n  },\n  {\n    \"source\": \"秋/【哲风壁纸】中式古建-传统建筑.jpg\",\n    \"sourceSha256\": \"e3ddd51d270e9166c5fc6e9e219ac6324af8a7d8425e1c8869dd1562af86d037\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/image-3.webp\",\n    \"routes\": [\n      \"/autumn/articles\"\n    ],\n    \"placement\": \"技术文章栏目开场，非条目装饰\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/img12b-bouquet-filled-4k.jpg\",\n    \"sourceSha256\": \"0d18f7a3628b06fb0e5847d61b06f8bf77faca8c456f75b0f7fd345b478d2778\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/opening/0d18f7a3628b06fb.webp\",\n    \"routes\": [\n      \"/summer\"\n    ],\n    \"placement\": \"夏季首页翻页正面\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/img13-polaroid-pool-4k.jpg\",\n    \"sourceSha256\": \"873533860658922f2ad667fae76c3d29a638bb0a3d9770719b7d506f745ec139\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/opening/873533860658922f.webp\",\n    \"routes\": [\n      \"/summer\",\n      \"/summer/archive\"\n    ],\n    \"placement\": \"夏季首页翻页背面\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"夏/专题2/img20-white-roses-4k.jpg\",\n    \"sourceSha256\": \"dc39007ef15e7d39d9f160c77636965edfcb3d8fe4cf4b2dcfbdb980ff6ab6ad\",\n    \"world\": \"summer\",\n    \"src\": \"/media/summer/collections/silver/dc39007ef15e7d39.webp\",\n    \"routes\": [\n      \"/summer/photos\"\n    ],\n    \"placement\": \"芙琳娜第六幅多层布景\",\n    \"status\": \"displayed\"\n  },\n  {\n    \"source\": \"秋/秋季彩蛋素材/img14-robot-sunset-selfie-4k.jpg\",\n    \"sourceSha256\": \"62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/easter-egg/62820a3218ea767d.webp\",\n    \"routes\": [\n      \"/autumn\"\n    ],\n    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\",\n    \"status\": \"interactive\"\n  },\n  {\n    \"source\": \"秋/秋季彩蛋素材/img17-robot-rooftop-hug-4k.jpg\",\n    \"sourceSha256\": \"7438b6e9768c4b2f4dd3809bf87d63e2522d7205f5d2d78a903f2072f82d7e3c\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/easter-egg/7438b6e9768c4b2f.webp\",\n    \"routes\": [\n      \"/autumn\"\n    ],\n    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\",\n    \"status\": \"interactive\"\n  },\n  {\n    \"source\": \"秋/秋季彩蛋素材/img18-robot-night-road-4k.jpg\",\n    \"sourceSha256\": \"153fc0b64be1a3d3d2d20051c4f35207eb23378cd4bb4689f6480239b67f1810\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/easter-egg/153fc0b64be1a3d3.webp\",\n    \"routes\": [\n      \"/autumn\"\n    ],\n    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\",\n    \"status\": \"interactive\"\n  },\n  {\n    \"source\": \"秋/秋季彩蛋素材/img19-robot-mcdonalds-4k.jpg\",\n    \"sourceSha256\": \"c3c7e8944c048b587920a68488f92acd4a2f9c2756cdf423c3cf9f353361a313\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/easter-egg/c3c7e8944c048b58.webp\",\n    \"routes\": [\n      \"/autumn\"\n    ],\n    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\",\n    \"status\": \"interactive\"\n  },\n  {\n    \"source\": \"秋/秋季彩蛋素材/机器人冰淇淋车日落 4K.jpg\",\n    \"sourceSha256\": \"64203fecf47d8375d01759b9f92200392492cc0457fb385b07ef06b4d79c7f2b\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/easter-egg/64203fecf47d8375.webp\",\n    \"routes\": [\n      \"/autumn\"\n    ],\n    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\",\n    \"status\": \"interactive\"\n  },\n  {\n    \"source\": \"秋/秋季彩蛋素材/机器人日落自拍 4K.jpg\",\n    \"sourceSha256\": \"62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e\",\n    \"world\": \"autumn\",\n    \"src\": \"/media/autumn/easter-egg/62820a3218ea767d.webp\",\n    \"routes\": [\n      \"/autumn\"\n    ],\n    \"placement\": \"隐藏彩蛋互动，普通页面不再大幅铺图\",\n    \"status\": \"interactive\"\n  }\n]\n"
+  }
+]

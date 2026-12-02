@@ -1,0 +1,18 @@
+{
+  "totals": {
+    "monthTotal": 322.592992,
+    "yearTotal": 371.392992,
+    "monthCount": 4,
+    "yearCount": 5,
+    "monthMissingRates": 0,
+    "yearMissingRates": 0
+  },
+  "racknerdReferenceRate": {
+    "rate": 6.6704,
+    "date": "2026-11-22"
+  },
+  "subscriptions": 9,
+  "payments": 5,
+  "integrity": "ok",
+  "verifiedAt": "2026-11-23T04:55:06.069Z"
+}

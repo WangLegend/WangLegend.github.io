@@ -1,0 +1,4 @@
+import React from 'react';
+import App from '../worlds-site/src/App.jsx';
+import '../worlds-site/src/style.css';
+export default function WorldApp(){return <App/>;}

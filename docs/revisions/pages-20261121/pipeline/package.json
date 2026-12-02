@@ -1,0 +1,30 @@
+{
+  "name": "luxun-astro-content",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm build:content && node scripts/astro.mjs dev --host 127.0.0.1 --port 4321",
+    "build:content": "node scripts/build-content.mjs",
+    "build": "pnpm build:content && node scripts/astro.mjs build",
+    "preview": "node scripts/astro.mjs preview --host 127.0.0.1 --port 4321",
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "astro": "^7.4.13",
+    "katex": "^0.19.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remark-directive": "^4.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "site.sqlite",
+    "bytes": 12288,
+    "sha256": "dfebd20bea50c64f62cbfe137787ccf099fcfbe32c56f2c82aee8e7b5e56e370"
+  },
+  {
+    "file": "vip-manager-after-payments.sqlite",
+    "bytes": 118784,
+    "sha256": "5237cbfaa43a800db8881f08dc50557013a9b6359e6a4e82ce0a9becf91deb75"
+  },
+  {
+    "file": "vip-manager-after.sqlite",
+    "bytes": 118784,
+    "sha256": "f0058b5340f6e8d32347763e397d7b8e07a944eb1239908001ac584766a4a44c"
+  },
+  {
+    "file": "vip-manager-before-payments.sqlite",
+    "bytes": 118784,
+    "sha256": "f0058b5340f6e8d32347763e397d7b8e07a944eb1239908001ac584766a4a44c"
+  },
+  {
+    "file": "vip-manager.sqlite",
+    "bytes": 114688,
+    "sha256": "5eb93b36b0b70ad8423e91eda196f2729efc96b91afd98369f417b7a8653aa65"
+  }
+]

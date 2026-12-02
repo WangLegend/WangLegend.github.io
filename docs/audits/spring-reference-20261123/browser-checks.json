@@ -1,0 +1,73 @@
+{
+  "states": [
+    {
+      "port": 4313,
+      "animation": "15s ease-in-out infinite alternate lxTitleShimmer",
+      "blend": "difference",
+      "chooser": 0,
+      "fallback": false,
+      "fill": "rgba(0, 0, 0, 0)",
+      "font": "\"Trebuchet MS\", Arial, sans-serif",
+      "gradient": "linear-gradient(115deg, rgb(124, 147, 164) 0%, rgb(189, 209, 220) 30%, rgb(111, 174, 208) 50%, rgb(189, 209, 220) 70%, rgb(124, 147, 164) 100%)",
+      "letterSpacing": "7.8848px",
+      "overflow": false,
+      "pauseButtons": 0,
+      "size": "143.36px",
+      "stroke": "0px",
+      "weight": "700",
+      "width": 1280
+    },
+    {
+      "port": 4321,
+      "animation": "15s ease-in-out infinite alternate lxTitleShimmer",
+      "blend": "difference",
+      "chooser": 0,
+      "fallback": false,
+      "fill": "rgba(0, 0, 0, 0)",
+      "font": "\"Trebuchet MS\", Arial, sans-serif",
+      "gradient": "linear-gradient(115deg, rgb(124, 147, 164) 0%, rgb(189, 209, 220) 30%, rgb(111, 174, 208) 50%, rgb(189, 209, 220) 70%, rgb(124, 147, 164) 100%)",
+      "letterSpacing": "7.8848px",
+      "overflow": false,
+      "pauseButtons": 0,
+      "size": "143.36px",
+      "stroke": "0px",
+      "weight": "700",
+      "width": 1280
+    },
+    {
+      "port": 4313,
+      "animation": "15s ease-in-out infinite alternate lxTitleShimmer",
+      "blend": "difference",
+      "chooser": 0,
+      "fallback": false,
+      "fill": "rgba(0, 0, 0, 0)",
+      "font": "\"Trebuchet MS\", Arial, sans-serif",
+      "gradient": "linear-gradient(115deg, rgb(124, 147, 164) 0%, rgb(189, 209, 220) 30%, rgb(111, 174, 208) 50%, rgb(189, 209, 220) 70%, rgb(124, 147, 164) 100%)",
+      "letterSpacing": "1.755px",
+      "overflow": false,
+      "pauseButtons": 0,
+      "size": "70.2px",
+      "stroke": "0px",
+      "weight": "700",
+      "width": 390
+    },
+    {
+      "port": 4321,
+      "animation": "15s ease-in-out infinite alternate lxTitleShimmer",
+      "blend": "difference",
+      "chooser": 0,
+      "fallback": false,
+      "fill": "rgba(0, 0, 0, 0)",
+      "font": "\"Trebuchet MS\", Arial, sans-serif",
+      "gradient": "linear-gradient(115deg, rgb(124, 147, 164) 0%, rgb(189, 209, 220) 30%, rgb(111, 174, 208) 50%, rgb(189, 209, 220) 70%, rgb(124, 147, 164) 100%)",
+      "letterSpacing": "1.755px",
+      "overflow": false,
+      "pauseButtons": 0,
+      "size": "70.2px",
+      "stroke": "0px",
+      "weight": "700",
+      "width": 390
+    }
+  ],
+  "errors": []
+}

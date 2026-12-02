@@ -1,0 +1,41 @@
+{
+  "elements": [
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "class": "site-shell world-autumn page-friends",
+      "color": "rgb(41, 38, 32)",
+      "display": "block",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "paper": "#f6eddd"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "class": "",
+      "color": "rgb(41, 38, 32)",
+      "display": "block",
+      "font": "KaiTi, STKaiti, SimSun, serif",
+      "paper": "#f6eddd"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "class": "friend-avatar",
+      "color": "rgb(41, 38, 32)",
+      "display": "inline",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "paper": "#f6eddd"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "class": "friend-avatar",
+      "color": "rgb(41, 38, 32)",
+      "display": "inline",
+      "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+      "paper": "#f6eddd"
+    }
+  ],
+  "url": "http://127.0.0.1:4321/autumn/friends/",
+  "viewport": {
+    "height": 844,
+    "width": 390
+  }
+}

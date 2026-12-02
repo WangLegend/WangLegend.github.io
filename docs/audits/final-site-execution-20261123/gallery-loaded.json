@@ -1,0 +1,55 @@
+{
+  "travel": [
+    {
+      "ok": true,
+      "src": "/media/summer/collections/travel/ae86250218ad1b75.webp"
+    },
+    {
+      "ok": true,
+      "src": "/media/summer/collections/travel/ac05e4c0760e41dc.webp"
+    },
+    {
+      "ok": true,
+      "src": "/media/summer/collections/travel/adc183049e70f7c6.webp"
+    },
+    {
+      "ok": true,
+      "src": "/media/summer/collections/travel/5adc3d8c1002ff6b.webp"
+    },
+    {
+      "ok": true,
+      "src": "/media/summer/collections/travel/bdea6ad3f4e0de27.webp"
+    }
+  ],
+  "silver": {
+    "count": 6,
+    "loaded": [
+      {
+        "ok": true,
+        "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+      },
+      {
+        "ok": true,
+        "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+      },
+      {
+        "ok": true,
+        "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+      },
+      {
+        "ok": true,
+        "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+      },
+      {
+        "ok": true,
+        "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+      },
+      {
+        "ok": true,
+        "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+      }
+    ],
+    "overflow": false,
+    "shadeControls": 0
+  }
+}

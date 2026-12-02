@@ -1,0 +1,890 @@
+[
+  {
+    "path": "worlds-site/src/App.jsx",
+    "beforeSha256": "f1ef4f2485dcbee7c68bac3c94bbfad7a12b85ea7e5316b60093a355df62d429",
+    "afterSha256": "2eba70a6abcbcb3484c7e9737b668e776499550c1280f10ed41d9a82c51f08b7",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import {isSpace} from '../../src/route-policy.mjs';"
+      },
+      {
+        "line": 2,
+        "text": "import AutumnSecret from './AutumnSecret.jsx';"
+      },
+      {
+        "line": 3,
+        "text": "import {publicPath,routePath,publicMedia} from './static.mjs';"
+      },
+      {
+        "line": 4,
+        "text": "import {storage as localStorage} from './storage.mjs';"
+      },
+      {
+        "line": 5,
+        "text": "import React,{useCallback,useEffect,useRef,useState,lazy,Suspense} from 'react';"
+      },
+      {
+        "line": 6,
+        "text": "import {chooseWorld,parseRoute} from './domain.mjs';"
+      },
+      {
+        "line": 7,
+        "text": "import {SiteContext,Header,Footer,Music,names} from './ui.jsx';"
+      },
+      {
+        "line": 8,
+        "text": "import Home from './Homes.jsx';"
+      },
+      {
+        "line": 9,
+        "text": "const PublicPage=lazy(()=>import('./Pages.jsx'));"
+      },
+      {
+        "line": 10,
+        "text": "const Admin=lazy(()=>import('./Admin.jsx'));"
+      },
+      {
+        "line": 11,
+        "text": "function initialRoute(){if(routePath(location.pathname)==='/'){let p;try{p=localStorage.getItem('lx-world');}catch{}const w=chooseWorld(p);try{localStorage.setItem('lx-world',w);}catch{}return parseRoute('/'+w+location.search);}return parseRoute(routePath(location.pathname+location.search));}"
+      },
+      {
+        "line": 12,
+        "text": "export default function App(){const [route,setRoute]=useState(initialRoute),[media,setMedia]=useState({}),[lang,setLanguage]=useState(()=>(new URLSearchParams(location.search).get('lang')||localStorage.getItem('lx-language'))==='en'?'en':'zh'),[transition,setTransition]=useState(null),[loading,setLoading]=useState(true);const timer=useRef(),routeRef=useRef(route);routeRef.current=route;const dirty=useRef(false),discardDraft=useRef(null);const [leaveDialog,setLeaveDialog]=useState(null);"
+      },
+      {
+        "line": 13,
+        "text": "  const confirmLeave=useCallback(()=>!dirty.current?Promise.resolve(true):new Promise(resolve=>setLeaveDialog({resolve})),[]);"
+      },
+      {
+        "line": 14,
+        "text": "  function leaveChoice(choice){if(choice==='discard')discardDraft.current?.();if(choice!=='cancel')dirty.current=false;leaveDialog.resolve(choice!=='cancel');setLeaveDialog(null);}"
+      },
+      {
+        "line": 15,
+        "text": "  useEffect(()=>{fetch(publicPath('/media.json'),{cache:'no-cache'}).then(r=>r.json()).then(value=>setMedia(publicMedia(value))).catch(()=>{}).finally(()=>setLoading(false));return()=>clearTimeout(timer.current);},[]);"
+      },
+      {
+        "line": 16,
+        "text": "  useEffect(()=>{document.documentElement.dataset.world=route.world;document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=`${names[route.world]} — 陆循`;},[route,lang]);"
+      },
+      {
+        "line": 17,
+        "text": "  const go=useCallback(async(path,{pop=false}={})=>{if(!await confirmLeave()){if(pop)history.pushState({},'',publicPath(`/${routeRef.current.world}/${routeRef.current.page==='home'?'':routeRef.current.page}${routeRef.current.slug?'/'+routeRef.current.slug:''}`));return;}const u=new URL(routePath(path),location.origin);if(!u.searchParams.has('lang')&&lang==='en')u.searchParams.set('lang','en');const next=parseRoute(u.pathname+u.search);const prev=routeRef.current;if(next.world!==prev.world){setTransition(next.world);try{localStorage.setItem('lx-world',next.world);}catch{}clearTimeout(timer.current);timer.current=setTimeout(()=>setTransition(null),1050);}if(!pop){history.replaceState({...history.state,scrollY:scrollY},'',location.href);history.pushState({},'',publicPath(u.pathname+u.search));}setRoute(next);dirty.current=false;window.scrollTo({top:pop?(history.state?.scrollY||0):0,behavior:'instant'});},[lang,confirmLeave]);"
+      },
+      {
+        "line": 18,
+        "text": "  useEffect(()=>{const pop=()=>go(location.pathname+location.search,{pop:true});addEventListener('popstate',pop);return()=>removeEventListener('popstate',pop);},[go]);"
+      },
+      {
+        "line": 19,
+        "text": "  const setLang=l=>{setLanguage(l);localStorage.setItem('lx-language',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u);setRoute(r=>({...r,lang:l}));};"
+      },
+      {
+        "line": 20,
+        "text": "  useEffect(()=>{const warn=e=>{if(dirty.current){e.preventDefault();e.returnValue='';}};addEventListener('beforeunload',warn);return()=>removeEventListener('beforeunload',warn);},[]);"
+      },
+      {
+        "line": 21,
+        "text": "  const context={route,media,lang,setLang,go,confirmLeave,setDirty:(v,onDiscard)=>{dirty.current=v;discardDraft.current=onDiscard||null;}};"
+      },
+      {
+        "line": 22,
+        "text": "  return <SiteContext.Provider value={context}><a className=\"skip-link\" href=\"#main\">{lang==='en'?'Skip to content':'跳至正文'}</a><div className={`site-shell world-${route.world} page-${route.page}`}><Header minimal={isSpace(route.world,route.page)}/><main id=\"main\" key={`${route.world}/${route.page}/${route.slug||''}`} tabIndex=\"-1\"><Suspense fallback={<div className=\"content-width\" role=\"status\" style={{padding:'80px 0'}}>{lang==='en'?'Opening this page…':'正在打开这一页…'}</div>}>{route.page==='home'?<Home/>:route.page==='admin'?<Admin/>:<PublicPage/>}</Suspense></main>{route.page!=='home'&&!isSpace(route.world,route.page)&&<Footer/>}{!isSpace(route.world,route.page)&&<Music/>}<AutumnSecret/>{leaveDialog&&<div className=\"draft-modal-backdrop\"><section className=\"draft-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"draft-title\"><h2 id=\"draft-title\">{lang==='en'?'Keep your draft before leaving.':'离开前，安放一下草稿。'}</h2><p>{lang==='en'?'Keep leaves this draft in the current browser. Discard removes only the local draft; saved server content stays.':'保留会将未提交的内容留在当前浏览器。放弃将移除本机草稿；服务器已保存的内容不受影响。'}</p><div className=\"form-actions\"><button autoFocus className=\"button primary\" onClick={()=>leaveChoice('keep')}>{lang==='en'?'Keep and leave':'保留并离开'}</button><button className=\"button\" onClick={()=>leaveChoice('discard')}>{lang==='en'?'Discard draft':'放弃草稿'}</button><button className=\"text-button\" onClick={()=>leaveChoice('cancel')}>{lang==='en'?'Keep editing':'继续编辑'}</button></div></section></div>}{(loading||transition)&&<div className={`world-curtain curtain-${transition||route.world} ${loading?'is-loading':''}`} role=\"status\" aria-live=\"polite\"><div className=\"curtain-symbol\"><span/><span/><span/><span/></div><span>{names[transition||route.world]}</span><small>{loading?(lang==='en'?'Opening this world':'正在打开这个世界'):(lang==='en'?'A different world awaits':'世界正在轻轻转换')}</small></div>}</div></SiteContext.Provider>;"
+      },
+      {
+        "line": 23,
+        "text": "}"
+      },
+      {
+        "line": 24,
+        "text": ""
+      }
+    ],
+    "replacement": "import {spaceArtwork} from './space-scenes.mjs';\nimport {artworkStyle} from './Artwork.jsx';\nimport {isSpace} from '../../src/route-policy.mjs';\nimport AutumnSecret from './AutumnSecret.jsx';\nimport {publicPath,routePath,publicMedia} from './static.mjs';\nimport {storage as localStorage} from './storage.mjs';\r\nimport React,{useCallback,useEffect,useRef,useState,lazy,Suspense} from 'react';\r\nimport {chooseWorld,parseRoute} from './domain.mjs';\r\nimport {SiteContext,Header,Footer,Music,names} from './ui.jsx';\r\nimport Home from './Homes.jsx';\r\nconst PublicPage=lazy(()=>import('./Pages.jsx'));\r\nconst Admin=lazy(()=>import('./Admin.jsx'));\r\nfunction initialRoute(){if(routePath(location.pathname)==='/'){let p;try{p=localStorage.getItem('lx-world');}catch{}const w=chooseWorld(p);try{localStorage.setItem('lx-world',w);}catch{}return parseRoute('/'+w+location.search);}return parseRoute(routePath(location.pathname+location.search));}\r\nexport default function App(){const [route,setRoute]=useState(initialRoute),[media,setMedia]=useState({}),[lang,setLanguage]=useState(()=>(new URLSearchParams(location.search).get('lang')||localStorage.getItem('lx-language'))==='en'?'en':'zh'),[transition,setTransition]=useState(null),[loading,setLoading]=useState(true);const timer=useRef(),routeRef=useRef(route);routeRef.current=route;const dirty=useRef(false),discardDraft=useRef(null);const [leaveDialog,setLeaveDialog]=useState(null);\r\n  const confirmLeave=useCallback(()=>!dirty.current?Promise.resolve(true):new Promise(resolve=>setLeaveDialog({resolve})),[]);\r\n  function leaveChoice(choice){if(choice==='discard')discardDraft.current?.();if(choice!=='cancel')dirty.current=false;leaveDialog.resolve(choice!=='cancel');setLeaveDialog(null);}\r\n  useEffect(()=>{fetch(publicPath('/media.json'),{cache:'no-cache'}).then(r=>r.json()).then(value=>setMedia(publicMedia(value))).catch(()=>{}).finally(()=>setLoading(false));return()=>clearTimeout(timer.current);},[]);\r\n  useEffect(()=>{document.documentElement.dataset.world=route.world;document.documentElement.lang=lang==='en'?'en':'zh-CN';document.title=`${names[route.world]} — 陆循`;},[route,lang]);\r\n  const go=useCallback(async(path,{pop=false}={})=>{if(!await confirmLeave()){if(pop)history.pushState({},'',publicPath(`/${routeRef.current.world}/${routeRef.current.page==='home'?'':routeRef.current.page}${routeRef.current.slug?'/'+routeRef.current.slug:''}`));return;}const u=new URL(routePath(path),location.origin);if(!u.searchParams.has('lang')&&lang==='en')u.searchParams.set('lang','en');const next=parseRoute(u.pathname+u.search);const prev=routeRef.current;if(next.world!==prev.world){setTransition(next.world);try{localStorage.setItem('lx-world',next.world);}catch{}clearTimeout(timer.current);timer.current=setTimeout(()=>setTransition(null),1050);}if(!pop){history.replaceState({...history.state,scrollY:scrollY},'',location.href);history.pushState({},'',publicPath(u.pathname+u.search));}setRoute(next);dirty.current=false;window.scrollTo({top:pop?(history.state?.scrollY||0):0,behavior:'instant'});},[lang,confirmLeave]);\r\n  useEffect(()=>{const pop=()=>go(location.pathname+location.search,{pop:true});addEventListener('popstate',pop);return()=>removeEventListener('popstate',pop);},[go]);\r\n  const setLang=l=>{setLanguage(l);localStorage.setItem('lx-language',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u);setRoute(r=>({...r,lang:l}));};\r\n  useEffect(()=>{const warn=e=>{if(dirty.current){e.preventDefault();e.returnValue='';}};addEventListener('beforeunload',warn);return()=>removeEventListener('beforeunload',warn);},[]);\r\n  const space=isSpace(route.world,route.page),spaceImage=spaceArtwork(route.world,media);\n  const context={route,media,lang,setLang,go,confirmLeave,setDirty:(v,onDiscard)=>{dirty.current=v;discardDraft.current=onDiscard||null;}};\r\n  return <SiteContext.Provider value={context}><a className=\"skip-link\" href=\"#main\">{lang==='en'?'Skip to content':'跳至正文'}</a><div className={`site-shell world-${route.world} page-${route.page} ${space?'is-space':''}`} style={space?artworkStyle(spaceImage?.src):undefined}><Header minimal={isSpace(route.world,route.page)}/><main id=\"main\" key={`${route.world}/${route.page}/${route.slug||''}`} tabIndex=\"-1\"><Suspense fallback={<div className=\"content-width\" role=\"status\" style={{padding:'80px 0'}}>{lang==='en'?'Opening this page…':'正在打开这一页…'}</div>}>{route.page==='home'?<Home/>:route.page==='admin'?<Admin/>:<PublicPage/>}</Suspense></main>{route.page!=='home'&&!isSpace(route.world,route.page)&&<Footer/>}{!isSpace(route.world,route.page)&&<Music/>}<AutumnSecret/>{leaveDialog&&<div className=\"draft-modal-backdrop\"><section className=\"draft-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"draft-title\"><h2 id=\"draft-title\">{lang==='en'?'Keep your draft before leaving.':'离开前，安放一下草稿。'}</h2><p>{lang==='en'?'Keep leaves this draft in the current browser. Discard removes only the local draft; saved server content stays.':'保留会将未提交的内容留在当前浏览器。放弃将移除本机草稿；服务器已保存的内容不受影响。'}</p><div className=\"form-actions\"><button autoFocus className=\"button primary\" onClick={()=>leaveChoice('keep')}>{lang==='en'?'Keep and leave':'保留并离开'}</button><button className=\"button\" onClick={()=>leaveChoice('discard')}>{lang==='en'?'Discard draft':'放弃草稿'}</button><button className=\"text-button\" onClick={()=>leaveChoice('cancel')}>{lang==='en'?'Keep editing':'继续编辑'}</button></div></section></div>}{(loading||transition)&&<div className={`world-curtain curtain-${transition||route.world} ${loading?'is-loading':''}`} role=\"status\" aria-live=\"polite\"><div className=\"curtain-symbol\"><span/><span/><span/><span/></div><span>{names[transition||route.world]}</span><small>{loading?(lang==='en'?'Opening this world':'正在打开这个世界'):(lang==='en'?'A different world awaits':'世界正在轻轻转换')}</small></div>}</div></SiteContext.Provider>;\r\n}\r\n"
+  },
+  {
+    "path": "worlds-site/src/Pages.jsx",
+    "beforeSha256": "1231bc7c01e2c75d7ccdcff348323f2d699024e056dc84bd5f54e9c8da2d33c0",
+    "afterSha256": "ead31f2af7ca473187ee909f43a65c282cfb8f72cdc7fc9f4061aa8aca7efaf8",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "import {readingIndex,isSpace} from '../../src/route-policy.mjs';"
+      },
+      {
+        "line": 2,
+        "text": "import Artwork,{artworkStyle} from './Artwork.jsx';"
+      },
+      {
+        "line": 3,
+        "text": "import SummerAtmosphere from './SummerAtmosphere.jsx';"
+      },
+      {
+        "line": 4,
+        "text": "import {randomCover} from './designPolicy.mjs';"
+      },
+      {
+        "line": 5,
+        "text": "import Memberships from './Memberships.jsx';"
+      },
+      {
+        "line": 6,
+        "text": "import {ArticleBody} from '../../src/components/ArticleBody.mjs';"
+      },
+      {
+        "line": 7,
+        "text": "import {publicPath,publicIR,staticMode,staticMessage} from './static.mjs';"
+      },
+      {
+        "line": 8,
+        "text": "import React,{useEffect,useMemo,useRef,useState} from 'react';"
+      },
+      {
+        "line": 9,
+        "text": "import {marked} from 'marked';"
+      },
+      {
+        "line": 10,
+        "text": "import DOMPurify from 'dompurify';"
+      },
+      {
+        "line": 11,
+        "text": "import hljs from 'highlight.js/lib/common';"
+      },
+      {
+        "line": 12,
+        "text": "import katex from 'katex';"
+      },
+      {
+        "line": 13,
+        "text": "import 'katex/dist/katex.min.css';"
+      },
+      {
+        "line": 14,
+        "text": "import {useSite,Link,Icon,PageHead,Empty,Notice,useData,api,names} from './ui.jsx';"
+      },
+      {
+        "line": 15,
+        "text": "import {orderFriends,searchEntries} from './domain.mjs';"
+      },
+      {
+        "line": 16,
+        "text": "import Knowledge from './Knowledge.jsx';"
+      },
+      {
+        "line": 17,
+        "text": "import {storage as localStorage} from './storage.mjs';"
+      },
+      {
+        "line": 18,
+        "text": "const useText=()=>{const {lang}=useSite();return (zh,en)=>lang==='en'?en:zh;};"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "const words={about:['关于陆循','About Lu Xun'],friends:['友链','Links'],guestbook:['留下一点回声','Leave an echo'],notes:['日子，慢慢写','A journal, slowly'],photos:['收藏一些光','A collection of light'],articles:['文字与片刻','Writing & moments'],projects:['做过的东西','Projects'],archive:['时间的索引','Archive'],search:['寻找一段文字','Search this world'],memberships:['订阅备忘录','Membership ledger'],tools:['日常工具箱','Everyday tools'],monitor:['服务探针','Service monitor'],guide:['站点使用说明','Site guide'],updates:['更新记录','Site updates'],credits:['由衷致谢','Credits']};"
+      },
+      {
+        "line": 21,
+        "text": "const date=value=>{if(!value)return '—';const raw=String(value);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw;const parsed=new Date(raw);return Number.isNaN(parsed.getTime())?raw.slice(0,10):[parsed.getFullYear(),String(parsed.getMonth()+1).padStart(2,'0'),String(parsed.getDate()).padStart(2,'0')].join('-');};"
+      },
+      {
+        "line": 22,
+        "text": "const readPath=(w,s)=>`/${w}/read/${s}`;"
+      },
+      {
+        "line": 23,
+        "text": "function Head({page,children}){const {lang}=useSite();return <PageHead label={page.toUpperCase()} title={words[page]?.[lang==='en'?1:0]||page}>{children}</PageHead>;}"
+      },
+      {
+        "line": 24,
+        "text": "function Status({resource}){const t=useText();return <>{resource.loading&&<p className=\"loading-line\" role=\"status\">{t(\"正在读取…\",\"Loading…\")}</p>}<Notice error>{resource.error}</Notice>{resource.error&&<button className=\"button secondary\" onClick={resource.refresh}>{t(\"重试\",\"Try again\")}</button>}</>;}"
+      },
+      {
+        "line": 25,
+        "text": "function Tags({tags=[]}){return <span className=\"tags\">{tags.map(t=><span key={t}>{t}</span>)}</span>;}"
+      },
+      {
+        "line": 26,
+        "text": "function Lightbox({image,onClose}){const t=useText();const close=useRef(null);useEffect(()=>{const previous=document.activeElement;close.current?.focus();const onKey=e=>{if(e.key==='Escape')onClose();if(e.key==='Tab'){e.preventDefault();close.current?.focus();}};document.addEventListener('keydown',onKey);const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=old;previous?.focus?.();};},[]);return <div className=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label={t(\"图片预览\",\"Image preview\")} onClick={onClose}><button ref={close} className=\"lightbox-close icon-button\" aria-label={t(\"关闭图片\",\"Close image\")} onClick={onClose}><Icon name=\"close\"/></button><figure onClick={e=>e.stopPropagation()}><img src={image.src} alt={image.alt||t(\"素材图片预览\",\"Artwork preview\")}/>{image.alt&&<figcaption>{image.alt}</figcaption>}</figure></div>;}"
+      },
+      {
+        "line": 27,
+        "text": ""
+      },
+      {
+        "line": 28,
+        "text": "function About(){"
+      },
+      {
+        "line": 29,
+        "text": "  const {route,media,lang}=useSite(),t=useText(),w=route.world;"
+      },
+      {
+        "line": 30,
+        "text": "  const copy=<div className=\"about-copy\"><span className=\"page-label\">HELLO, I'M</span><h2>{lang==='en'?'Lu Xun':'陆循'}<span>{lang==='en'?'陆循':'Lu Xun'}</span></h2><p>{t('欢迎来到我的一小片网络空间。','Welcome to my little corner of the web.')}</p><p>{t('这里有四个彼此独立的世界，留给文字、影像、相遇，以及日常使用的东西。你可以从右上角的符号，去另一个世界走走。','Four independent worlds hold writing, images, encounters and everyday tools. Follow the symbols in the header into another world.')}</p></div>;"
+      },
+      {
+        "line": 31,
+        "text": "  return <><Head page=\"about\"/><section className=\"about-text-only\">{copy}</section></>;"
+      },
+      {
+        "line": 32,
+        "text": "}"
+      },
+      {
+        "line": 33,
+        "text": "function FriendAvatar({friend}){const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);return <span className=\"friend-avatar\"><span>{friend.name.slice(0,1)}</span>{!failed&&<img src={friend.avatar||new URL('/favicon.ico',friend.url).href} alt=\"\" loading=\"lazy\" referrerPolicy=\"no-referrer\" className={loaded?'is-loaded':''} onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>}</span>;}"
+      },
+      {
+        "line": 34,
+        "text": "function Friends(){const t=useText();const r=useData('/api/friends'),items=useMemo(()=>[...r.data],[r.data]),[open,setOpen]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);async function submit(e){e.preventDefault();setBusy(true);setError('');setMessage('');try{const form=e.currentTarget;await api('/api/friend-requests',{method:'POST',body:Object.fromEntries(new FormData(form))});form.reset();setMessage(t(\"申请已保存，等待站长审核。\",\"Your request was saved for the owner to review.\"));}catch(e){setError(e.message);}finally{setBusy(false);}}return <><Head page=\"friends\">{t(\"怀明亦未寝\",\"Still awake, Huai Ming.\")}</Head><div className=\"section-heading\"><p>{items.length} {t(\"个站点\",\"sites\")} · {t(\"按收录顺序\",\"In order of collection\")}</p><button className=\"button secondary\" onClick={()=>setOpen(!open)}>{open?t(\"收起申请\",\"Close application\"):t(\"申请友链\",\"Apply for a link\")} <Icon name=\"plus\" size={15}/></button></div><Status resource={r}/><div className=\"friend-strip\">{items.map((f,i)=><a className=\"friend-card\" href={f.url} target=\"_blank\" rel=\"noopener noreferrer\" key={f.id}><span className=\"friend-number\">{String(i+1).padStart(2,'0')} ↗</span><FriendAvatar friend={f}/><h2>{f.name}</h2><p>{f.description&&!f.description.startsWith('单向参考')?f.description:new URL(f.url).hostname}</p></a>)}</div><p className=\"muted small\">{t(\"继续向下，发现别处的文字。参考收录不代表双方已互链。\",\"Keep exploring below. Reference links do not imply reciprocal links.\")}</p>{open&&<section className=\"panel application\"><h2>{t(\"交换一个入口\",\"Exchange an entrance\")}</h2><p>{t(\"欢迎有原创内容、可以正常访问、尊重彼此的个人站点。请填写真实站名与简介；审核结果以站点收录为准，暂未配置邮件通知。\",\"Personal sites with original content, working links and mutual respect are welcome. Please enter accurate details. Accepted requests appear in the directory; email notifications are not configured.\")}</p><form onSubmit={submit} className=\"form-grid\"><label>{t(\"站点名称\",\"Site name\")}<input name=\"name\" required maxLength=\"100\"/></label><label>{t(\"站点网址\",\"Site URL\")}<input name=\"url\" type=\"url\" required placeholder=\"https://\"/></label><label className=\"full\">{t(\"站点简介\",\"Description\")}<textarea name=\"description\" maxLength=\"1000\" required/></label><label className=\"full\">{t(\"头像地址（可选）\",\"Avatar URL (optional)\")}<input name=\"avatar\" type=\"url\" placeholder=\"https://\"/></label><div className=\"full\"><button className=\"button\" disabled={busy}>{busy?t(\"正在提交…\",\"Submitting…\"):t(\"提交申请\",\"Submit request\")}</button><Notice>{message}</Notice><Notice error>{error}</Notice></div></form></section>}</>;}"
+      },
+      {
+        "line": 35,
+        "text": ""
+      },
+      {
+        "line": 36,
+        "text": ""
+      },
+      {
+        "line": 37,
+        "text": "export function restoreGuestbookDraft(raw,world,tokenFor=id=>localStorage.getItem('lx-author-'+id)){"
+      },
+      {
+        "line": 38,
+        "text": "  let value;try{value=JSON.parse(raw||'null');}catch{value=raw;}"
+      },
+      {
+        "line": 39,
+        "text": "  if(typeof value==='string')value={body:value};"
+      },
+      {
+        "line": 40,
+        "text": "  if(!value||typeof value!=='object'||Array.isArray(value))value={};"
+      },
+      {
+        "line": 41,
+        "text": "  const text=(v,max)=>typeof v==='string'?v.slice(0,max):'';"
+      },
+      {
+        "line": 42,
+        "text": "  const name=text(value.name,100),original=text(value.body,5000),editBody=text(value.editBody,5000);"
+      },
+      {
+        "line": 43,
+        "text": "  const requestedEdit=typeof value.editing==='string'?value.editing:null;"
+      },
+      {
+        "line": 44,
+        "text": "  const editing=requestedEdit&&tokenFor(requestedEdit)?requestedEdit:null;"
+      },
+      {
+        "line": 45,
+        "text": "  const recoverEdit=Boolean(requestedEdit&&!editing&&editBody);"
+      },
+      {
+        "line": 46,
+        "text": "  const body=recoverEdit?[original,editBody].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\\n\\n'):original;"
+      },
+      {
+        "line": 47,
+        "text": "  const reply=value.reply&&typeof value.reply==='object'&&typeof value.reply.id==='string'&&(!value.reply.world||value.reply.world===world)?{id:value.reply.id,name:text(value.reply.name,100),world}:null;"
+      },
+      {
+        "line": 48,
+        "text": "  return {name,body,reply,editing,editBody:editing?editBody:'',recovered:recoverEdit};"
+      },
+      {
+        "line": 49,
+        "text": "}"
+      },
+      {
+        "line": 50,
+        "text": ""
+      },
+      {
+        "line": 51,
+        "text": "function Guestbook(){const t=useText();const {route,setDirty,confirmLeave}=useSite(),w=route.world,r=useData('/api/comments?world='+w),draftKey='lx-draft-'+w,[restored]=useState(()=>restoreGuestbookDraft(localStorage.getItem(draftKey),w)),[draft,setDraft]=useState(()=>({name:restored.name,body:restored.body})),[reply,setReply]=useState(restored.reply),[editing,setEditing]=useState(restored.editing),[editBody,setEditBody]=useState(()=>restored.editing?(localStorage.getItem('lx-comment-edit-'+w+'-'+restored.editing)??restored.editBody):''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(()=>restored.recovered?t('原留言的编辑凭证已丢失，编辑内容已保留为新留言草稿。','The original author token is unavailable. Your edits were kept as a new message draft.'):''),discarded=useRef(false);"
+      },
+      {
+        "line": 52,
+        "text": "const commentEditKey=id=>'lx-comment-edit-'+w+'-'+id;"
+      },
+      {
+        "line": 53,
+        "text": "useEffect(()=>{"
+      },
+      {
+        "line": 54,
+        "text": "  if(discarded.current){localStorage.removeItem(draftKey);setDirty(false);return;}"
+      },
+      {
+        "line": 55,
+        "text": "  if(editing)localStorage.setItem(commentEditKey(editing),editBody);"
+      },
+      {
+        "line": 56,
+        "text": "  const composite={...draft,reply:reply?{id:reply.id,name:reply.name,world:w}:null,editing,editBody};"
+      },
+      {
+        "line": 57,
+        "text": "  const dirty=Boolean(draft.body.trim()||editing||reply);"
+      },
+      {
+        "line": 58,
+        "text": "  if(dirty||draft.name.trim())localStorage.setItem(draftKey,JSON.stringify(composite));else localStorage.removeItem(draftKey);"
+      },
+      {
+        "line": 59,
+        "text": "  setDirty(dirty,()=>{discarded.current=true;if(editing)localStorage.removeItem(commentEditKey(editing));localStorage.removeItem(draftKey);setDraft({name:'',body:''});setReply(null);setEditing(null);setEditBody('');setDirty(false);});"
+      },
+      {
+        "line": 60,
+        "text": "  return()=>setDirty(false);"
+      },
+      {
+        "line": 61,
+        "text": "},[draft,reply,editing,editBody,w]);"
+      },
+      {
+        "line": 62,
+        "text": "useEffect(()=>{"
+      },
+      {
+        "line": 63,
+        "text": "  if(r.loading||r.error)return;"
+      },
+      {
+        "line": 64,
+        "text": "  if(reply&&!r.data.some(c=>c.id===reply.id&&c.world===w)){setReply(null);setMessage(t('原回复目标已移除，文字仍保存在草稿中。','The reply target was removed. Your message text is still in the draft.'));}"
+      },
+      {
+        "line": 65,
+        "text": "  if(editing&&!r.data.some(c=>c.id===editing&&c.world===w)){setDraft(previous=>({...previous,body:[previous.body,editBody].filter(Boolean).join('\\n\\n')}));setEditing(null);setEditBody('');setMessage(t('原留言已移除，编辑内容已保留为新留言草稿。','The original message was removed. Your edits were kept as a new message draft.'));}"
+      },
+      {
+        "line": 66,
+        "text": "},[r.loading,r.error,r.data]);"
+      },
+      {
+        "line": 67,
+        "text": "async function startEdit(comment){"
+      },
+      {
+        "line": 68,
+        "text": "  if(busy||editing===comment.id)return;"
+      },
+      {
+        "line": 69,
+        "text": "  if(editing){localStorage.setItem(commentEditKey(editing),editBody);if(confirmLeave&&!await confirmLeave())return;}"
+      },
+      {
+        "line": 70,
+        "text": "  discarded.current=false;"
+      },
+      {
+        "line": 71,
+        "text": "  setEditing(comment.id);setEditBody(localStorage.getItem(commentEditKey(comment.id))??comment.body);"
+      },
+      {
+        "line": 72,
+        "text": "}"
+      },
+      {
+        "line": 73,
+        "text": "async function closeEdit(){"
+      },
+      {
+        "line": 74,
+        "text": "  if(busy||!editing)return;localStorage.setItem(commentEditKey(editing),editBody);"
+      },
+      {
+        "line": 75,
+        "text": "  if(confirmLeave&&!await confirmLeave())return;"
+      },
+      {
+        "line": 76,
+        "text": "  discarded.current=false;setEditing(null);setEditBody('');"
+      },
+      {
+        "line": 77,
+        "text": "}"
+      },
+      {
+        "line": 78,
+        "text": "async function submit(e){e.preventDefault();if(busy)return;setError('');setBusy(true);try{const v=await api('/api/comments',{method:'POST',body:{...draft,name:draft.name.trim()||t(\"过客\",\"Visitor\"),world:w,parentId:reply?.id||null}});localStorage.setItem(`lx-author-${v.comment.id}`,v.authorToken);setDraft({name:draft.name,body:''});setReply(null);setMessage(t(\"已经留下你的回声。\",\"Your message has been posted.\"));await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}async function mutate(c,method){if(busy)return;if(method==='DELETE'&&!window.confirm(t(\"删除这条留言及其回复？此操作无法撤销。\",\"Delete this message and all replies? This cannot be undone.\")))return;setBusy(true);setError('');try{await api(`/api/comments/${c.id}`,{method,headers:{'X-Author-Token':localStorage.getItem(`lx-author-${c.id}`)||''},...(method==='PATCH'?{body:{body:editBody}}:{})});localStorage.removeItem(commentEditKey(c.id));if(editing===c.id){setEditing(null);setEditBody('');}await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}function comment(c,depth=0){const owned=Boolean(localStorage.getItem(`lx-author-${c.id}`));return <article className={`comment-card ${depth?'is-reply':''}`} key={c.id}><header><span className=\"comment-avatar\">{c.name.slice(0,1)}</span><strong>{c.name}</strong><time>{date(c.createdAt)}</time></header>{editing===c.id?<div className=\"comment-edit\"><textarea disabled={busy} aria-label={t(\"编辑留言\",\"Edit message\")} value={editBody} onChange={e=>setEditBody(e.target.value)} maxLength=\"5000\"/><button disabled={busy||!editBody.trim()} className=\"button\" onClick={()=>mutate(c,'PATCH')}>{t(\"保存\",\"Save\")}</button><button disabled={busy} className=\"text-button\" onClick={closeEdit}>{t(\"取消\",\"Cancel\")}</button></div>:<p className=\"comment-body\">{c.body}</p>}<div className=\"comment-actions\"><button disabled={busy} onClick={()=>{setReply(c);document.getElementById('guestbook-body')?.focus();}}>{t(\"回复\",\"Reply\")}</button>{owned&&<><button disabled={busy} onClick={()=>startEdit(c)}>{localStorage.getItem(commentEditKey(c.id))!==null?t(\"继续编辑\",\"Continue editing\"):t(\"编辑\",\"Edit\")}</button><button disabled={busy} onClick={()=>mutate(c,'DELETE')}>{t(\"删除\",\"Delete\")}</button></>}</div><div className=\"replies\">{r.data.filter(x=>x.parentId===c.id).map(x=>comment(x,depth+1))}</div></article>;}const writing=<section className=\"guestbook-writing panel\"><span className=\"page-label\">WRITE A LITTLE NOTE</span><h2>{w==='spring'?t(\"风会替你送到\",\"Let the breeze deliver it\"):w==='summer'?t(\"寄一封来信\",\"Send a postcard\"):w==='autumn'?t(\"写在这一页边上\",\"A note in the margin\"):t(\"在雪地留下一行字\",\"A line in the snow\")}</h2><form onSubmit={submit}><label>{t(\"称呼\",\"Your name\")}<input disabled={busy} maxLength=\"100\" value={draft.name} placeholder={t(\"过客\",\"Visitor\")} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>{reply&&<div className=\"reply-banner\">{t(\"回复\",\"Reply\")} {reply.name}<button disabled={busy} type=\"button\" onClick={()=>setReply(null)}>{t(\"取消\",\"Cancel\")}</button></div>}<label>{t(\"想说的话\",\"Your message\")}<textarea disabled={busy} id=\"guestbook-body\" required maxLength=\"5000\" rows=\"6\" value={draft.body} placeholder={t(\"在这里，慢慢写…\",\"Take your time. Write a little…\")} onChange={e=>setDraft({...draft,body:e.target.value})}/></label><div className=\"form-bottom\"><small>{draft.body.length} / 5000</small><button className=\"button\" disabled={busy||!draft.body.trim()}>{busy?t(\"正在投递…\",\"Sending…\"):t(\"投递留言\",\"Post message\")} <Icon name=\"arrow\" size={16}/></button></div></form><Notice>{message}</Notice><p className=\"muted small\">{t(\"草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。\",\"Drafts and author tokens stay in this browser. Clearing browser data removes your ability to edit or delete your messages.\")}</p></section>;const stream=<section className=\"comment-stream\"><div className=\"section-heading\"><h2>{t(\"回声\",\"Echoes\")} <span>{r.data.length}</span></h2><span className=\"page-label\">{names[w]}</span></div><Status resource={r}/><Notice error>{error}</Notice>{!r.loading&&!r.error&&!r.data.length&&<Empty title={t(\"第一句话，留给你\",\"The first word is yours\")}>{t(\"这个世界的信箱还是空的。\",\"This world’s mailbox is still empty.\")}</Empty>}{r.data.filter(c=>!c.parentId||!r.data.some(p=>p.id===c.parentId)).slice().reverse().map(c=>comment(c))}</section>;return <div className={'guestbook-'+w}><Head page=\"guestbook\">{t('这里只保存这个世界的留言。路过也好，久坐也好。','Messages stay in this world. Pass by, or make yourself at home.')}</Head>{w==='spring'?<div className=\"spring-message-garden\"><header className=\"guestbook-world-note\"><Icon name=\"circle\" size={23}/><p>{t('写给风的信，在花间停一停。','Letters to the breeze, resting among flowers.')}</p></header>{writing}{stream}</div>:w==='summer'?<div className=\"summer-post-office\"><div className=\"summer-letter-stack\"><span className=\"page-label\">RECEIVED / LETTER POST</span>{stream}</div><aside className=\"summer-postcard\"><span className=\"postcard-stamp\">POST<br/>LETTERS</span>{writing}<div className=\"postcard-edge\"/></aside></div>:w==='autumn'?<div className=\"autumn-guest-notebook\"><aside className=\"notebook-spine\"><span className=\"page-label\">MARGINALIA</span><h2>{t('这一册的回声','Notes in this volume')}</h2><strong>{r.data.length}</strong><p>{t('条留言，保存在这一册。','messages, kept in this volume.')}</p><a href=\"#autumn-write\">{t('翻到空白页','Turn to a blank page')} ↓</a><a href={publicPath('/rss/'+w+'.xml')}>RSS ↗</a></aside><div className=\"notebook-pages\">{stream}<div id=\"autumn-write\">{writing}</div></div></div>:<div className=\"winter-snow-mail\">{writing}<div className=\"snow-mail-divider\"><Icon name=\"diamond\" size={17}/></div>{stream}</div>}</div>;}"
+      },
+      {
+        "line": 79,
+        "text": ""
+      },
+      {
+        "line": 80,
+        "text": "function readBookmarks(world){try{const saved=JSON.parse(localStorage.getItem('lx-bookmarks-'+world)||'[]');return Array.isArray(saved)?saved.filter(item=>item&&item.world===world&&typeof item.slug==='string'&&typeof item.title==='string'):[];}catch{return [];}}"
+      },
+      {
+        "line": 81,
+        "text": "function ContentIndex({mode}){"
+      },
+      {
+        "line": 82,
+        "text": "  const t=useText(),{route,lang,media}=useSite(),w=route.world,r=useData(`/api/content?world=${w}`),[tag,setTag]=useState(''),[category,setCategory]=useState(()=>new URLSearchParams(location.search).get('category')||''),[series,setSeries]=useState(()=>new URLSearchParams(location.search).get('series')||''),[selected,setSelected]=useState(''),[bookmarks]=useState(()=>readBookmarks(w)),[onlySaved,setOnlySaved]=useState(()=>new URLSearchParams(location.search).get('saved')==='1');"
+      },
+      {
+        "line": 83,
+        "text": "  const published=r.data.filter(x=>x.status==='published').filter(x=>mode==='projects'?x.kind==='project':mode==='articles'?x.kind!=='project':mode==='notes'?x.kind==='note':true),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published;"
+      },
+      {
+        "line": 84,
+        "text": "  const bookmarkSlugs=new Set(bookmarks.map(item=>item.slug)),bookmarkCount=published.filter(item=>bookmarkSlugs.has(item.slug)).length,base=onlySaved?published.filter(item=>bookmarkSlugs.has(item.slug)):source,tags=[...new Set(base.flatMap(x=>x.tags||[]))],categories=[...new Set(base.map(x=>x.category).filter(Boolean))],seriesNames=[...new Set(base.map(x=>x.series).filter(Boolean))],items=base.filter(x=>(!tag||x.tags?.includes(tag))&&(!category||x.category===category)&&(!series||x.series===series)),active=items.find(x=>x.slug===selected)||items[0];"
+      },
+      {
+        "line": 85,
+        "text": "  const thumb=x=>x.cover?<Artwork image={{src:x.cover}} className=\"content-cover\"/>:null;"
+      },
+      {
+        "line": 86,
+        "text": "  const entry=(x,i)=><button key={x.slug} className={active?.slug===x.slug?'entry active':'entry'} onClick={()=>setSelected(x.slug)}>{thumb(x)}<span className=\"entry-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><Tags tags={x.tags}/><Icon name=\"arrow\" size={18}/></button>;"
+      },
+      {
+        "line": 87,
+        "text": "  const preview=active&&<section className=\"entry-preview\" >{thumb(active)}<span className=\"page-label\">{active.kind==='project'?'PROJECT':'SELECTED ENTRY'}</span><h2>{active.title}</h2><p>{active.summary||t('打开全文，继续阅读。','Open the full entry to keep reading.')}</p><Tags tags={active.tags}/>{active.category&&<p className=\"entry-classification\">{t('分类','Category')} / {active.category}</p>}{active.series&&<p className=\"entry-classification\">{t('系列','Series')} / {active.series}</p>}<Link className=\"button\" to={readPath(w,active.slug)}>{t('阅读全文','Read entry')} <Icon name=\"arrow\" size={16}/></Link><div className=\"preview-foot\"><time>{date(active.date)}</time><span>{active.lang.toUpperCase()}</span></div></section>;"
+      },
+      {
+        "line": 88,
+        "text": "  return <>{mode==='articles'&&w==='autumn'&&<Artwork className=\"autumn-article-opening\" image={media.autumn?.images?.find(x=>x.src.endsWith('/image-3.webp'))} alt={t('中式古建与庭院','Traditional architecture and courtyard')} loading=\"eager\"/>}<Head page={mode}/> {mode==='archive'&&<section className=\"local-bookmarks-bar\"><button className={onlySaved?'bookmark-filter active':'bookmark-filter'} aria-pressed={onlySaved} onClick={()=>{setOnlySaved(!onlySaved);setTag('');setCategory('');setSeries('');setSelected('');}}><span aria-hidden=\"true\">{onlySaved?'★':'☆'}</span>{t('本机收藏','Saved on this device')} <strong>{bookmarkCount}</strong></button><p>{onlySaved?t('按原文语言显示，点击按钮返回全部归档。','Shown in the original language. Select again to return to all entries.'):t('仅当前世界 · 收藏保存在这个浏览器。','This world only · bookmarks stay in this browser.')}</p></section>}<Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}<div className=\"filter-row\"><button className={!tag?'active':''} onClick={()=>setTag('')}>{t('全部标签','All tags')} <span>{base.length}</span></button>{tags.map(value=><button className={tag===value?'active':''} key={value} onClick={()=>setTag(value)}>{value}</button>)}{categories.length>0&&<select value={category} aria-label={t('内容分类','Entry category')} onChange={e=>setCategory(e.target.value)}><option value=\"\">{t('全部分类','All categories')}</option>{categories.map(x=><option key={x}>{x}</option>)}</select>}{seriesNames.length>0&&<select value={series} aria-label={t('文章系列','Article series')} onChange={e=>setSeries(e.target.value)}><option value=\"\">{t('全部系列','All series')}</option>{seriesNames.map(x=><option key={x}>{x}</option>)}</select>}{(tag||category||series)&&<button onClick={()=>{setTag('');setCategory('');setSeries('');}}>{t('清除筛选','Clear filters')} ×</button>}<a className=\"rss-link\" href={publicPath(`/rss/${w}.xml`)}><Icon name=\"rss\" size={14}/> RSS</a></div>{!r.loading&&!items.length?<Empty title={onlySaved?t('这里还没有收藏','No saved entries yet'):mode==='projects'?t('项目尚未发布','No projects published yet'):t('这一页还很安静','A quiet page, for now')}>{onlySaved?t('打开一篇文字，点击「收藏到本机」，之后就能在这里找到。','Open an entry and select “Save on this device” to find it here later.'):t('已发布的内容会按照日期出现在这里。','Published entries appear here in date order.')}</Empty>:w==='spring'?<div className=\"spring-entry-garden\"><div className=\"spring-entry-flowers\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<span className=\"page-label\">{String(i+1).padStart(2,'0')} / {date(x.date)}</span><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\" size={19}/></Link>)}</div></div>:w==='summer'?<div className=\"summer-journal-layout\"><div className=\"summer-journal-line\"><span className=\"page-label\">JOURNAL / PAGES</span>{items.map(entry)}</div><aside className=\"summer-journal-selected\">{preview}</aside></div>:w==='winter'?<div className=\"winter-entry-ledger\"><header><span>{t('日期','DATE')}</span><span>{t('条目','ENTRY')}</span><span>{t('标签','TAGS')}</span></header>{items.map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<time>{date(x.date)}</time><div><h2>{x.title}</h2><p>{x.summary}</p></div><Tags tags={x.tags}/><Icon name=\"arrow\" size={17}/></Link>)}</div>:<div className=\"archive-split\"><div className=\"entry-list\">{items.map(entry)}</div>{preview}</div>}</>;"
+      },
+      {
+        "line": 89,
+        "text": "}"
+      },
+      {
+        "line": 90,
+        "text": "function Photos(){return <SummerAtmosphere/>;}"
+      },
+      {
+        "line": 91,
+        "text": ""
+      },
+      {
+        "line": 92,
+        "text": "function Reader(){const t=useText();const {route,lang}=useSite(),w=route.world,r=useData(`/api/content/${w}/${route.slug}`,null),all=useData(`/api/content?world=${w}`),body=useRef(null),[toc,setToc]=useState([]),[image,setImage]=useState(null),[progress,setProgress]=useState(0),[saved,setSaved]=useState(()=>Number(localStorage.getItem(`lx-read-${w}-${route.slug}`)||0)),[copyNotice,setCopyNotice]=useState(''),[bookmarks,setBookmarks]=useState(()=>readBookmarks(w));useEffect(()=>{if(r.data?.title)document.title=`${r.data.title} — 陆循`;},[r.data?.title]);const rendered=useMemo(()=>{if(r.data?.ir||!r.data?.body||!['published','draft'].includes(r.data.status))return '';let text=r.data.body;const code=[];text=text.replace(/```[\\s\\S]*?```|~~~[\\s\\S]*?~~~|`[^`\\n]+`/g,value=>{const key=`LXCODEPLACEHOLDER${code.length}END`;code.push(value);return key;});const maths=[];text=text.replace(/\\$\\$([\\s\\S]+?)\\$\\$|(?<!\\\\)\\$([^\\n$]+?)\\$/g,(_,block,inline)=>{const key=`LXMATHPLACEHOLDER${maths.length}END`;maths.push(katex.renderToString(block||inline,{throwOnError:false,displayMode:Boolean(block),trust:false}));return key;});const notes=[];text=text.replace(/^\\[\\^([^\\]]+)\\]:\\s*(.+)$/gm,(_,key,value)=>{notes.push({key,value});return '';}).replace(/\\[\\^([^\\]]+)\\]/g,(_,key)=>`<sup><a href=\"#fn-${key.replace(/[^\\w-]/g,'')}\">[${key}]</a></sup>`);if(notes.length)text+='\\n\\n---\\n\\n'+notes.map(n=>`<p id=\"fn-${n.key.replace(/[^\\w-]/g,'')}\"><strong>[${n.key}]</strong> ${n.value}</p>`).join('\\n');text=text.replace(/LXCODEPLACEHOLDER(\\d+)END/g,(_,n)=>code[Number(n)]);let html=marked.parse(text);html=html.replace(/LXMATHPLACEHOLDER(\\d+)END/g,(_,n)=>maths[Number(n)]);return DOMPurify.sanitize(html,{ADD_ATTR:['target'],ADD_TAGS:['annotation']});},[r.data?.body,r.data?.ir]);useEffect(()=>{if(!body.current||(!rendered&&!r.data?.ir))return;body.current.querySelectorAll('img').forEach(img=>Object.entries(artworkStyle(img.getAttribute('src'))).forEach(([key,value])=>img.style.setProperty(key,value)));const headings=[...body.current.querySelectorAll('h1,h2,h3')].map((e,i)=>{if(!e.id)e.id=`section-${i}`;return {id:e.id,text:e.textContent,level:e.tagName};});setToc(headings);body.current.querySelectorAll('.copy-code').forEach(button=>button.remove());body.current.querySelectorAll('pre code').forEach(el=>{hljs.highlightElement(el);const button=document.createElement('button');button.className='copy-code';button.textContent=t(\"复制\",\"Copy\");button.onclick=async()=>{try{await navigator.clipboard.writeText(el.textContent);button.textContent=t(\"已复制\",\"Copied\");setTimeout(()=>{button.textContent=t(\"复制\",\"Copy\");},1800);}catch{setCopyNotice(t(\"复制失败，请手动选择代码。\",\"Copy failed. Please select and copy the code manually.\"));}};el.parentElement.appendChild(button);});const tick=()=>{const e=body.current;if(!e)return;const rect=e.getBoundingClientRect(),v=Math.max(0,Math.min(100,(-rect.top+window.innerHeight*.25)/Math.max(1,e.offsetHeight-window.innerHeight*.5)*100));setProgress(v);if(v>0)localStorage.setItem(`lx-read-${w}-${route.slug}`,String(Math.round(v)));};window.addEventListener('scroll',tick,{passive:true});return()=>window.removeEventListener('scroll',tick);},[rendered,r.data?.ir,lang]);const item=r.data,published=item?.status==='published',readable=Boolean(item&&['published','draft'].includes(item.status)),others=all.data.filter(x=>x.status==='published'&&x.slug!==route.slug),seriesItems=published&&item.series?all.data.filter(x=>x.status==='published'&&x.series===item.series&&x.lang===item.lang).sort((a,b)=>a.date.localeCompare(b.date)):[],seriesPosition=seriesItems.findIndex(x=>x.slug===route.slug),seriesPrevious=seriesItems[seriesPosition-1],seriesNext=seriesItems[seriesPosition+1];"
+      },
+      {
+        "line": 93,
+        "text": "const bookmarked=Boolean(item&&bookmarks.some(entry=>entry.slug===item.slug));"
+      },
+      {
+        "line": 94,
+        "text": "function toggleBookmark(){if(!published)return;const next=bookmarked?bookmarks.filter(entry=>entry.slug!==item.slug):[...bookmarks,{world:w,slug:item.slug,title:item.title}];localStorage.setItem('lx-bookmarks-'+w,JSON.stringify(next));setBookmarks(next);}"
+      },
+      {
+        "line": 95,
+        "text": "const metadata=readable&&<div className=\"reader-metadata\"><span className=\"publication-status\"><Icon name=\"check\" size={12}/>{published?t('已发布','Published'):t('草稿预览 · 仅管理员可见','Draft preview · administrators only')}</span><span>{published?t('发布','Published'):t('内容日期','Entry date')} <time>{date(item.date)}</time></span>{item.updatedAt&&<span>{t('修订','Revised')} <time>{date(item.updatedAt)}</time></span>}{item.revisionStatus&&<span>{t('修订状态','Revision status')} / {item.revisionStatus}</span>}</div>;"
+      },
+      {
+        "line": 96,
+        "text": "const classification=readable&&<div className=\"reader-classification\">{item.category&&<Link to={`${readingIndex(w)}?category=${encodeURIComponent(item.category)}`}>{t('分类','Category')} / {item.category} ↗</Link>}{item.series&&<Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('系列','Series')} / {item.series} ↗</Link>}<Tags tags={item.tags}/></div>;"
+      },
+      {
+        "line": 97,
+        "text": "const heading=readable&&<header className=\"reader-head\"><Link className=\"text-link\" to={readingIndex(w)}><Icon name=\"back\" size={15}/> {t('返回文字','Back to writing')}</Link>{metadata}<h1>{item.title}</h1><p>{item.summary}</p>{classification}{item.lang!==lang&&<Notice>{t('本篇正文以原文语言显示。','This entry is shown in its original language.')}</Notice>}{item.revisionNote&&<p className=\"revision-note\">{t('修订说明','Revision note')} · {item.revisionNote}</p>}{saved>2&&saved<98&&<button className=\"text-button\" onClick={()=>{const e=body.current;window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top+e.offsetHeight*saved/100-window.innerHeight*.25,behavior:'smooth'});setSaved(0);}}>{t('继续上次阅读','Resume reading')} · {saved}%</button>}</header>;"
+      },
+      {
+        "line": 98,
+        "text": "const article=<article ref={body} className=\"article-body\" {...(r.data?.ir?{}:{dangerouslySetInnerHTML:{__html:rendered}})} onClick={e=>{if(e.target.tagName==='IMG')setImage({src:e.target.src,alt:e.target.alt});}}>{r.data?.ir&&<ArticleBody blocks={publicIR(r.data.ir.blocks)}/>}</article>;"
+      },
+      {
+        "line": 99,
+        "text": "const contents=<aside className=\"reader-toc\"><span className=\"page-label\">{t('本篇目录','ON THIS PAGE')}</span><nav aria-label={t('文章目录','Table of contents')}>{toc.map(x=><a className={x.level==='H3'?'toc-sub':''} href={`#${x.id}`} key={x.id}>{x.text}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>{t('订阅这个世界 ↗','Subscribe to this world ↗')}</a></aside>;"
+      },
+      {
+        "line": 100,
+        "text": "const afterword=readable&&<><Notice>{copyNotice}</Notice>{item.series&&<nav className=\"series-navigation\" aria-label={t('系列导航','Series navigation')}><div><span className=\"page-label\">{t('同一系列','IN THIS SERIES')}</span><h2>{item.series}</h2><Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('查看系列目录','Browse this series')} ↗</Link></div><div>{seriesPrevious&&<Link to={readPath(w,seriesPrevious.slug)}>← {t('上一篇','Previous')}<strong>{seriesPrevious.title}</strong></Link>}{seriesNext&&<Link to={readPath(w,seriesNext.slug)}>{t('下一篇','Next')} →<strong>{seriesNext.title}</strong></Link>}</div></nav>}<section className=\"related\"><h2>{t('继续走走','Keep exploring')}</h2>{others.filter(x=>x.lang===item.lang).slice(0,3).map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{x.title}<Icon name=\"arrow\" size={16}/></Link>)}<Link to={readingIndex(w)}>{t('查看全部文字','Browse all entries')} <Icon name=\"arrow\" size={16}/></Link></section></>;"
+      },
+      {
+        "line": 101,
+        "text": "return <><div className=\"reading-progress\" style={{width:`${progress}%`}}/><Status resource={r}/>{r.error||item&&!readable?<><Notice error>{!r.error&&t('这篇内容尚未公开发布。','This entry has not been published.')}</Notice><Link className=\"button\" to={readingIndex(w)}>{t('返回文字','Back to writing')}</Link></>:readable&&<div className={`reader-${w}`}>{w==='summer'?<>{heading}<div className=\"summer-reading-sheet\"><div className=\"summer-reading-dateline\"><span>JOURNAL / LONG READ</span><span>{date(item.date)}</span></div>{contents}{article}<footer className=\"summer-reading-signoff\">— {t('读到这里，谢谢你。','Thank you for reading.')}</footer></div>{afterword}</>:w==='autumn'?<div className=\"autumn-reading-notebook\"><aside className=\"autumn-reading-rail\"><span className=\"page-label\">WRITING / NOTEBOOK</span>{contents}</aside><div className=\"autumn-reading-page\">{heading}{article}{afterword}</div></div>:w==='spring'?<><div className=\"spring-reading-heading\"><Icon name=\"circle\" size={30}/>{heading}</div><div className=\"spring-reading-body\">{article}{contents}</div>{afterword}</>:<>{heading}<div className=\"winter-reading-workspace\">{contents}<div className=\"winter-reading-document\">{article}</div></div>{afterword}</>}</div>}{image&&<Lightbox image={image} onClose={()=>setImage(null)}/>}</>;}"
+      },
+      {
+        "line": 102,
+        "text": "function Search(){"
+      },
+      {
+        "line": 103,
+        "text": "  const {route,lang,media}=useSite(),t=useText(),w=route.world,r=useData(`/api/content?world=${w}`),[query,setQuery]=useState('');"
+      },
+      {
+        "line": 104,
+        "text": "  const published=r.data.filter(x=>x.status==='published'),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published,items=searchEntries(source,query,w),tags=[...new Set(source.flatMap(x=>x.tags||[]))];"
+      },
+      {
+        "line": 105,
+        "text": "  const field=<div className=\"search-field\"><Icon name=\"search\"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('输入标题、标签或摘要…','Search titles, tags or summaries…')} aria-label={t('搜索当前世界','Search this world')}/>{query&&<button className=\"icon-button\" aria-label={t('清空搜索','Clear search')} onClick={()=>setQuery('')}><Icon name=\"close\"/></button>}</div>;"
+      },
+      {
+        "line": 106,
+        "text": "  const results=<><Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}{query&&<p className=\"search-count\">{t('找到','Found')} <strong>{items.length}</strong> {t('个结果','results')} · {names[w]}</p>}<div className=\"search-results\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}><span className=\"search-result-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\"/></Link>)}</div>{query&&!r.loading&&!items.length&&<Empty title={t('还没有找到','No matches yet')}>{t('换一个词试试。','Try another word, or browse the archive.')}</Empty>}{!query&&<div className=\"search-suggestions\"><span className=\"page-label\">{t('从标签开始','START WITH A TAG')}</span>{tags.map(tag=><button key={tag} onClick={()=>setQuery(tag)}>{tag} ↗</button>)}{!tags.length&&<p className=\"muted\">{t('输入一个词，开始寻找。','Enter a word to start looking.')}</p>}</div>}</>;"
+      },
+      {
+        "line": 107,
+        "text": "  return <><Head page=\"search\">{t('只寻找这个世界里已经发布的文字。','Search published entries in this world only.')}</Head>{w==='spring'?<section className=\"search-spring\"><div className=\"spring-search-prompt\"><Icon name=\"circle\" size={33}/><span className=\"page-label\">A WORD, A LITTLE ENCOUNTER</span>{field}</div><div className=\"spring-search-garden\">{results}</div></section>:w==='summer'?<section className=\"search-summer\"><aside className=\"summer-search-cover\">{media[w]?.images?.[0]&&<img src={media[w].images[0].src} alt={t('夏日重现世界配图','World artwork')}/>}<div><span>LITTLE<br/>FINDINGS</span><p>{t('在日子的夹页里，找一束光。','Find a little light between the pages.')}</p></div></aside><div className=\"summer-search-paper\">{field}{results}</div></section>:w==='autumn'?<section className=\"search-autumn\"><aside className=\"catalog-rail\"><span>CATALOGUE / 03</span><h2>{t('文字检索','The catalogue')}</h2><p>{t('标题、摘要与标签，依相关性排列。','Titles, summaries and tags, ranked by relevance.')}</p><Link to=\"/autumn/articles\">{t('浏览技术文章','Browse the writing')} →</Link></aside><div className=\"catalog-results\">{field}{results}</div></section>:<section className=\"search-winter\"><header className=\"winter-search-command\"><span className=\"page-label\">FIRST LOVE / LOCAL INDEX</span><span>{source.length} {t('篇已发布','published entries')}</span></header>{field}<div className=\"winter-search-body\">{results}</div><footer><Icon name=\"diamond\" size={13}/>{t('仅检索当前世界，不跨世界混合结果。','This index never mixes results from other worlds.')}</footer></section>}</>;"
+      },
+      {
+        "line": 108,
+        "text": "}"
+      },
+      {
+        "line": 109,
+        "text": ""
+      },
+      {
+        "line": 110,
+        "text": "function Monitor(){const t=useText();const {route}=useSite(),session=useData('/api/session',null),[data,setData]=useState(null),[error,setError]=useState('');useEffect(()=>{if(session.data?.admin)api('/api/admin/monitoring').then(setData).catch(e=>setError(e.message));},[session.data?.admin]);return <><Head page=\"monitor\">{t(\"服务器的私人状态入口。\",\"Your private server status.\")}</Head><Status resource={session}/><Notice error>{error}</Notice>{session.data&&!session.data.admin?<section className=\"panel private-panel\"><Icon name=\"diamond\" size={38}/><h2>{t(\"这是站长的私人面板\",\"The owner’s private panel\")}</h2><p>{t(\"监测配置与主机信息仅在登录后读取。\",\"Monitoring settings and host information are fetched only after login.\")}</p><Link className=\"button\" to=\"/autumn/admin\">{t(\"管理员登录\",\"Administrator login\")} <Icon name=\"arrow\" size={16}/></Link></section>:data?<><Notice>{data.collectorConfigured?t(\"已配置采集器\",\"Collector configured\"):t(\"尚未连接实时采集器；下方仅展示手动维护的信息。\",\"No live collector is connected. Only manually maintained information appears below.\")}</Notice>{!data.configured?<Empty title={t(\"探针尚未配置\",\"Monitoring is not configured\")}>{t(\"进入管理面板添加主机。当前没有实时运行指标。\",\"Add hosts in administration. No live metrics are available.\")}</Empty>:<div className=\"subscription-grid\">{data.hosts.map(x=><article className=\"subscription-card\" key={x.id}><span className=\"pill\">{t(\"手动状态\",\"Manual status\")} · {x.status||'unknown'}</span><h2>{x.name}</h2><p>{x.note}</p>{x.url&&<a href={x.url} target=\"_blank\" rel=\"noopener noreferrer\">{t(\"访问服务 ↗\",\"Open service ↗\")}</a>}</article>)}</div>}<Link className=\"text-link\" to=\"/autumn/admin\">{t(\"管理探针配置\",\"Manage monitoring\")} <Icon name=\"arrow\" size={16}/></Link></>:session.data?.admin&&!error?<p role=\"status\">{t(\"正在读取私人配置…\",\"Loading private settings…\")}</p>:null}</>;}"
+      },
+      {
+        "line": 111,
+        "text": "function Tools(){const t=useText();const {route}=useSite();return <><Head page=\"tools\">{t(\"一些实用的入口，安静地放在这里。\",\"Useful entrances, quietly kept here.\")}</Head><div className=\"tool-grid\"><Link to={'/spring/memberships'}><span>01 / MEMBERSHIPS</span><Icon name=\"diamond\" size={34}/><h2>{t(\"订阅备忘录\",\"Membership ledger\")}</h2><p>{t(\"查找分类、预算与到期时间。\",\"Browse categories, recorded budgets and expiry dates.\")}</p><Icon name=\"arrow\"/></Link><Link to={'/spring/monitor'}><span>02 / MONITOR</span><Icon name=\"wave\" size={34}/><h2>{t(\"服务探针\",\"Service monitor\")}</h2><p>{t(\"管理员专属的服务信息入口。\",\"A private service information panel for the owner.\")}</p><Icon name=\"arrow\"/></Link></div></>;}"
+      },
+      {
+        "line": 112,
+        "text": "function Information({page}){"
+      },
+      {
+        "line": 113,
+        "text": "  const {route,media}=useSite(),t=useText(),w=route.world;"
+      },
+      {
+        "line": 114,
+        "text": "  const source=(href,label)=><a href={href} target=\"_blank\" rel=\"noopener noreferrer\">{label} ↗</a>;"
+      },
+      {
+        "line": 115,
+        "text": "  const sections=page==='guide'?["
+      },
+      {
+        "line": 116,
+        "text": "    {title:t('入口','Entrances'),body:<><p>{t('右上角的符号连接四个世界，可以随意走走。','The header symbols connect four worlds. Feel free to explore.')}</p><nav>{Object.entries(names).map(([key,name])=><Link key={key} to={'/'+key}>{name} ↗ </Link>)}</nav></>},"
+      },
+      {
+        "line": 117,
+        "text": "    {title:t('阅读','Reading'),body:<p>{t('文章支持目录、阅读进度、代码复制和正文图片预览。','Articles offer a table of contents, reading progress, code copying and image previews.')}</p>},"
+      },
+      {
+        "line": 118,
+        "text": "    {title:t('留言','Guestbooks'),body:<p>{t('每个世界有独立留言。回复和编辑凭证留在当前浏览器，清理浏览器数据后可能无法再修改原留言。','Each world has its own guestbook. Reply and editing credentials stay in this browser; clearing browser data may remove your ability to edit a message.')}</p>},"
+      },
+      {
+        "line": 119,
+        "text": "    {title:t('声音','Sound'),body:<p>{t('有配乐时可以播放、暂停、静音和调整音量。浏览器可能需要先点击页面才能播放。','When a soundtrack is available, use play, pause, mute and volume controls. Your browser may require a click before playback.')}</p>}"
+      },
+      {
+        "line": 120,
+        "text": "  ]:["
+      },
+      {
+        "line": 121,
+        "text": "    {title:t('建造这个小站的工具','Tools behind this site'),body:<p className=\"credit-links\">{source('https://react.dev/','React')}{source('https://vite.dev/','Vite')}{source('https://marked.js.org/','Marked')}{source('https://github.com/cure53/DOMPurify','DOMPurify')}{source('https://highlightjs.org/','highlight.js')}{source('https://katex.org/','KaTeX')}</p>},"
+      },
+      {
+        "line": 122,
+        "text": "    {title:t('视觉实验与许可','Visual experiments and licensing'),body:<><p>{t('流体交互参考 PavelDoGreat 的 WebGL Fluid Simulation（MIT）。原始来源与许可随项目保留。','The fluid interaction references PavelDoGreat’s WebGL Fluid Simulation (MIT). Its source attribution and license are preserved with the project.')}</p><p>{source('https://github.com/PavelDoGreat/WebGL-Fluid-Simulation','WebGL Fluid Simulation')} · <a href={publicPath(\"/vendor/fluid-LICENSE.txt\")}>{t('查看保留的 MIT 许可','Read the preserved MIT license')}</a></p></>},"
+      },
+      {
+        "line": 123,
+        "text": "    {title:t('字体','Typography'),body:<p>{source('https://github.com/googlefonts/googlesans-code','Google Sans Code')} {t('用于等宽标签，正文采用系统字体回退；字体加载以实际运行环境为准。','is used for monospaced labels. Body text uses system font fallbacks. Availability depends on the browser environment.')}</p>},"
+      },
+      {
+        "line": 124,
+        "text": "    {title:t('配图与音乐','Artwork and audio'),body:<><p>{t('配图和音乐来自站长本次提供的素材。文件名称保留在清单中；原作者与授权信息尚未完整提供，不将这些素材声明为本站原创。','Artwork and audio were supplied for this site. Original filenames remain in the manifest. Complete creator and permission details have not been supplied; these assets are not claimed as original work by this site.')}</p><a href={publicPath(\"/media.json\")}>{t('查看素材清单','View the asset manifest')} ↗</a></>}"
+      },
+      {
+        "line": 125,
+        "text": "  ];"
+      },
+      {
+        "line": 126,
+        "text": "  const heading=<Head page={page}/>;"
+      },
+      {
+        "line": 127,
+        "text": "  const section=(item,i)=><section className=\"information-section\" id={`info-${i}`} key={item.title}><span className=\"info-number\">{String(i+1).padStart(2,'0')}</span><h2>{item.title}</h2>{item.body}</section>;"
+      },
+      {
+        "line": 128,
+        "text": "  return <div className={`information-${w} information-${page}`}>{w==='spring'?<>{heading}<div className=\"spring-information-intro\"><Icon name=\"circle\" size={35}/><span>{t('把小站的来处与使用方式，轻轻放在这里。','A little space for how this site works and where it came from.')}</span></div><div className=\"spring-information-cards\">{sections.map(section)}</div></>:w==='summer'?<><div className=\"summer-information-cover\"><span className=\"page-label\">JOURNAL / FIELD NOTES</span>{heading}<nav>{sections.map((x,i)=><a key={x.title} href={`#info-${i}`}>{String(i+1).padStart(2,'0')} — {x.title}</a>)}</nav></div><article className=\"summer-information-letter\"><span className=\"letter-stamp\">READ ME<br/>夏日重现</span>{sections.map(section)}<span className=\"information-end\">— {t('陆循的小站','Lu Xun’s little site')}</span></article></>:w==='autumn'?<><aside className=\"autumn-information-index\">{heading}<span className=\"page-label\">CONTENTS</span><nav>{sections.map((x,i)=><a href={`#info-${i}`} key={x.title}>{String(i+1).padStart(2,'0')} / {x.title}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>RSS ↗</a></aside><article className=\"autumn-information-pages\">{sections.map(section)}</article></>:<>{heading}<div className=\"winter-information-summary\"><Icon name=\"diamond\" size={28}/><p>{t('站点档案','SITE DOCUMENTATION')}</p><span>{sections.length} {t('个章节 · 点击展开','sections · select to expand')}</span></div><div className=\"winter-information-panels\">{sections.map((x,i)=><details open={i===0} key={x.title}><summary><span>{String(i+1).padStart(2,'0')}</span><h2>{x.title}</h2><Icon name=\"plus\" size={17}/></summary><div>{x.body}</div></details>)}</div></>}</div>;"
+      },
+      {
+        "line": 129,
+        "text": "}"
+      },
+      {
+        "line": 130,
+        "text": "function Space(){const {route,media,lang}=useSite(),w=route.world;const image=w==='summer'?media.summer?.openingBack:w==='winter'?{src:'/media/winter/library/83a83f6e12e3c729.webp'}:w==='spring'?media.spring?.editorialCover:media.autumn?.images?.[0];return <section className={'quiet-space quiet-space-'+w}><Artwork image={image} alt={lang==='en'?'Seasonal landscape':'季节风景'} loading=\"eager\"/><Link className=\"space-return\" to={'/'+w}><Icon name=\"back\"/>{lang==='en'?'Return home':'返回首页'}</Link></section>;}"
+      },
+      {
+        "line": 131,
+        "text": "export default function PublicPage(){const t=useText();const {route,media}=useSite();const page=route.page;let content;if(page==='knowledge')content=<Knowledge/>;else if(page==='about')content=<About/>;else if(page==='friends')content=<Friends/>;else if(page==='guestbook')content=<Guestbook key={route.world}/>;else if(isSpace(route.world,page))content=<Space/>;else if(['notes','articles'].includes(page))content=<ContentIndex key={`${route.world}-${page}`} mode={page}/>;else if(page==='photos')content=<Photos/>;else if(page==='read')content=<Reader key={`${route.world}-${route.slug}`}/>;else if(page==='search')content=<Search key={route.world}/>;else if(page==='memberships')content=<Memberships/>;else if(page==='monitor')content=<Monitor/>;else if(page==='tools')content=<Tools/>;else if(['guide','updates','credits'].includes(page))content=<Information page={page}/>;else content=<div className=\"not-found\"><span>404</span><h1>{t(\"这一页，走散了\",\"This page wandered away\")}</h1><p>{t(\"沿着原路，回到这个世界。\",\"Follow the path back to this world.\")}</p><Link className=\"button\" to={`/${route.world}`}>{t(\"返回首页\",\"Return home\")} <Icon name=\"arrow\" size={16}/></Link></div>;return <div className={`page-shell page-${page}`}>{staticMode()&&['guestbook','friends','memberships','monitor'].includes(page)&&<Notice>{staticMessage}</Notice>}{content}</div>;}"
+      },
+      {
+        "line": 132,
+        "text": ""
+      },
+      {
+        "line": 133,
+        "text": ""
+      },
+      {
+        "line": 134,
+        "text": ""
+      },
+      {
+        "line": 135,
+        "text": ""
+      },
+      {
+        "line": 136,
+        "text": ""
+      },
+      {
+        "line": 137,
+        "text": ""
+      },
+      {
+        "line": 138,
+        "text": ""
+      },
+      {
+        "line": 139,
+        "text": ""
+      }
+    ],
+    "replacement": "import {spaceArtwork} from './space-scenes.mjs';\nimport {readingIndex,isSpace} from '../../src/route-policy.mjs';\nimport Artwork,{artworkStyle} from './Artwork.jsx';\nimport SummerAtmosphere from './SummerAtmosphere.jsx';\nimport {randomCover} from './designPolicy.mjs';\r\nimport Memberships from './Memberships.jsx';\r\nimport {ArticleBody} from '../../src/components/ArticleBody.mjs';\r\nimport {publicPath,publicIR,staticMode,staticMessage} from './static.mjs';\r\nimport React,{useEffect,useMemo,useRef,useState} from 'react';\r\nimport {marked} from 'marked';\r\nimport DOMPurify from 'dompurify';\r\nimport hljs from 'highlight.js/lib/common';\r\nimport katex from 'katex';\r\nimport 'katex/dist/katex.min.css';\r\nimport {useSite,Link,Icon,PageHead,Empty,Notice,useData,api,names} from './ui.jsx';\r\nimport {orderFriends,searchEntries} from './domain.mjs';\r\nimport Knowledge from './Knowledge.jsx';\r\nimport {storage as localStorage} from './storage.mjs';\r\nconst useText=()=>{const {lang}=useSite();return (zh,en)=>lang==='en'?en:zh;};\r\n\r\nconst words={about:['关于陆循','About Lu Xun'],friends:['友链','Links'],guestbook:['留下一点回声','Leave an echo'],notes:['日子，慢慢写','A journal, slowly'],photos:['收藏一些光','A collection of light'],articles:['文字与片刻','Writing & moments'],projects:['做过的东西','Projects'],archive:['时间的索引','Archive'],search:['寻找一段文字','Search this world'],memberships:['订阅备忘录','Membership ledger'],tools:['日常工具箱','Everyday tools'],monitor:['服务探针','Service monitor'],guide:['站点使用说明','Site guide'],updates:['更新记录','Site updates'],credits:['由衷致谢','Credits']};\r\nconst date=value=>{if(!value)return '—';const raw=String(value);if(/^\\d{4}-\\d{2}-\\d{2}$/.test(raw))return raw;const parsed=new Date(raw);return Number.isNaN(parsed.getTime())?raw.slice(0,10):[parsed.getFullYear(),String(parsed.getMonth()+1).padStart(2,'0'),String(parsed.getDate()).padStart(2,'0')].join('-');};\r\nconst readPath=(w,s)=>`/${w}/read/${s}`;\r\nfunction Head({page,children}){const {lang}=useSite();return <PageHead label={page.toUpperCase()} title={words[page]?.[lang==='en'?1:0]||page}>{children}</PageHead>;}\r\nfunction Status({resource}){const t=useText();return <>{resource.loading&&<p className=\"loading-line\" role=\"status\">{t(\"正在读取…\",\"Loading…\")}</p>}<Notice error>{resource.error}</Notice>{resource.error&&<button className=\"button secondary\" onClick={resource.refresh}>{t(\"重试\",\"Try again\")}</button>}</>;}\r\nfunction Tags({tags=[]}){return <span className=\"tags\">{tags.map(t=><span key={t}>{t}</span>)}</span>;}\r\nfunction Lightbox({image,onClose}){const t=useText();const close=useRef(null);useEffect(()=>{const previous=document.activeElement;close.current?.focus();const onKey=e=>{if(e.key==='Escape')onClose();if(e.key==='Tab'){e.preventDefault();close.current?.focus();}};document.addEventListener('keydown',onKey);const old=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=old;previous?.focus?.();};},[]);return <div className=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label={t(\"图片预览\",\"Image preview\")} onClick={onClose}><button ref={close} className=\"lightbox-close icon-button\" aria-label={t(\"关闭图片\",\"Close image\")} onClick={onClose}><Icon name=\"close\"/></button><figure onClick={e=>e.stopPropagation()}><img src={image.src} alt={image.alt||t(\"素材图片预览\",\"Artwork preview\")}/>{image.alt&&<figcaption>{image.alt}</figcaption>}</figure></div>;}\r\n\r\nfunction About(){\r\n  const {route,media,lang}=useSite(),t=useText(),w=route.world;\r\n  const copy=<div className=\"about-copy\"><span className=\"page-label\">HELLO, I'M</span><h2>{lang==='en'?'Lu Xun':'陆循'}<span>{lang==='en'?'陆循':'Lu Xun'}</span></h2><p>{t('欢迎来到我的一小片网络空间。','Welcome to my little corner of the web.')}</p><p>{t('这里有四个彼此独立的世界，留给文字、影像、相遇，以及日常使用的东西。你可以从右上角的符号，去另一个世界走走。','Four independent worlds hold writing, images, encounters and everyday tools. Follow the symbols in the header into another world.')}</p></div>;\r\n  return <><Head page=\"about\"/><section className=\"about-text-only\">{copy}</section></>;\n}\r\nfunction FriendAvatar({friend}){const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);return <span className=\"friend-avatar\"><span>{friend.name.slice(0,1)}</span>{!failed&&<img src={friend.avatar||new URL('/favicon.ico',friend.url).href} alt=\"\" loading=\"lazy\" referrerPolicy=\"no-referrer\" className={loaded?'is-loaded':''} onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>}</span>;}\nfunction Friends(){const t=useText();const r=useData('/api/friends'),items=useMemo(()=>[...r.data],[r.data]),[open,setOpen]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);async function submit(e){e.preventDefault();setBusy(true);setError('');setMessage('');try{const form=e.currentTarget;await api('/api/friend-requests',{method:'POST',body:Object.fromEntries(new FormData(form))});form.reset();setMessage(t(\"申请已保存，等待站长审核。\",\"Your request was saved for the owner to review.\"));}catch(e){setError(e.message);}finally{setBusy(false);}}return <><Head page=\"friends\">{t(\"怀明亦未寝\",\"Still awake, Huai Ming.\")}</Head><div className=\"section-heading\"><p>{items.length} {t(\"个站点\",\"sites\")} · {t(\"按收录顺序\",\"In order of collection\")}</p><button className=\"button secondary\" onClick={()=>setOpen(!open)}>{open?t(\"收起申请\",\"Close application\"):t(\"申请友链\",\"Apply for a link\")} <Icon name=\"plus\" size={15}/></button></div><Status resource={r}/><div className=\"friend-strip\">{items.map((f,i)=><a className=\"friend-card\" href={f.url} target=\"_blank\" rel=\"noopener noreferrer\" key={f.id}><span className=\"friend-number\">{String(i+1).padStart(2,'0')} ↗</span><FriendAvatar friend={f}/><h2>{f.name}</h2><p>{f.description&&!f.description.startsWith('单向参考')?f.description:new URL(f.url).hostname}</p></a>)}</div><p className=\"muted small\">{t(\"继续向下，发现别处的文字。参考收录不代表双方已互链。\",\"Keep exploring below. Reference links do not imply reciprocal links.\")}</p>{open&&<section className=\"panel application\"><h2>{t(\"交换一个入口\",\"Exchange an entrance\")}</h2><p>{t(\"欢迎有原创内容、可以正常访问、尊重彼此的个人站点。请填写真实站名与简介；审核结果以站点收录为准，暂未配置邮件通知。\",\"Personal sites with original content, working links and mutual respect are welcome. Please enter accurate details. Accepted requests appear in the directory; email notifications are not configured.\")}</p><form onSubmit={submit} className=\"form-grid\"><label>{t(\"站点名称\",\"Site name\")}<input name=\"name\" required maxLength=\"100\"/></label><label>{t(\"站点网址\",\"Site URL\")}<input name=\"url\" type=\"url\" required placeholder=\"https://\"/></label><label className=\"full\">{t(\"站点简介\",\"Description\")}<textarea name=\"description\" maxLength=\"1000\" required/></label><label className=\"full\">{t(\"头像地址（可选）\",\"Avatar URL (optional)\")}<input name=\"avatar\" type=\"url\" placeholder=\"https://\"/></label><div className=\"full\"><button className=\"button\" disabled={busy}>{busy?t(\"正在提交…\",\"Submitting…\"):t(\"提交申请\",\"Submit request\")}</button><Notice>{message}</Notice><Notice error>{error}</Notice></div></form></section>}</>;}\r\n\r\n\r\nexport function restoreGuestbookDraft(raw,world,tokenFor=id=>localStorage.getItem('lx-author-'+id)){\r\n  let value;try{value=JSON.parse(raw||'null');}catch{value=raw;}\r\n  if(typeof value==='string')value={body:value};\r\n  if(!value||typeof value!=='object'||Array.isArray(value))value={};\r\n  const text=(v,max)=>typeof v==='string'?v.slice(0,max):'';\r\n  const name=text(value.name,100),original=text(value.body,5000),editBody=text(value.editBody,5000);\r\n  const requestedEdit=typeof value.editing==='string'?value.editing:null;\r\n  const editing=requestedEdit&&tokenFor(requestedEdit)?requestedEdit:null;\r\n  const recoverEdit=Boolean(requestedEdit&&!editing&&editBody);\r\n  const body=recoverEdit?[original,editBody].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join('\\n\\n'):original;\r\n  const reply=value.reply&&typeof value.reply==='object'&&typeof value.reply.id==='string'&&(!value.reply.world||value.reply.world===world)?{id:value.reply.id,name:text(value.reply.name,100),world}:null;\r\n  return {name,body,reply,editing,editBody:editing?editBody:'',recovered:recoverEdit};\r\n}\r\n\r\nfunction Guestbook(){const t=useText();const {route,setDirty,confirmLeave}=useSite(),w=route.world,r=useData('/api/comments?world='+w),draftKey='lx-draft-'+w,[restored]=useState(()=>restoreGuestbookDraft(localStorage.getItem(draftKey),w)),[draft,setDraft]=useState(()=>({name:restored.name,body:restored.body})),[reply,setReply]=useState(restored.reply),[editing,setEditing]=useState(restored.editing),[editBody,setEditBody]=useState(()=>restored.editing?(localStorage.getItem('lx-comment-edit-'+w+'-'+restored.editing)??restored.editBody):''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(()=>restored.recovered?t('原留言的编辑凭证已丢失，编辑内容已保留为新留言草稿。','The original author token is unavailable. Your edits were kept as a new message draft.'):''),discarded=useRef(false);\r\nconst commentEditKey=id=>'lx-comment-edit-'+w+'-'+id;\r\nuseEffect(()=>{\r\n  if(discarded.current){localStorage.removeItem(draftKey);setDirty(false);return;}\r\n  if(editing)localStorage.setItem(commentEditKey(editing),editBody);\r\n  const composite={...draft,reply:reply?{id:reply.id,name:reply.name,world:w}:null,editing,editBody};\r\n  const dirty=Boolean(draft.body.trim()||editing||reply);\r\n  if(dirty||draft.name.trim())localStorage.setItem(draftKey,JSON.stringify(composite));else localStorage.removeItem(draftKey);\r\n  setDirty(dirty,()=>{discarded.current=true;if(editing)localStorage.removeItem(commentEditKey(editing));localStorage.removeItem(draftKey);setDraft({name:'',body:''});setReply(null);setEditing(null);setEditBody('');setDirty(false);});\r\n  return()=>setDirty(false);\r\n},[draft,reply,editing,editBody,w]);\r\nuseEffect(()=>{\r\n  if(r.loading||r.error)return;\r\n  if(reply&&!r.data.some(c=>c.id===reply.id&&c.world===w)){setReply(null);setMessage(t('原回复目标已移除，文字仍保存在草稿中。','The reply target was removed. Your message text is still in the draft.'));}\r\n  if(editing&&!r.data.some(c=>c.id===editing&&c.world===w)){setDraft(previous=>({...previous,body:[previous.body,editBody].filter(Boolean).join('\\n\\n')}));setEditing(null);setEditBody('');setMessage(t('原留言已移除，编辑内容已保留为新留言草稿。','The original message was removed. Your edits were kept as a new message draft.'));}\r\n},[r.loading,r.error,r.data]);\r\nasync function startEdit(comment){\r\n  if(busy||editing===comment.id)return;\r\n  if(editing){localStorage.setItem(commentEditKey(editing),editBody);if(confirmLeave&&!await confirmLeave())return;}\r\n  discarded.current=false;\r\n  setEditing(comment.id);setEditBody(localStorage.getItem(commentEditKey(comment.id))??comment.body);\r\n}\r\nasync function closeEdit(){\r\n  if(busy||!editing)return;localStorage.setItem(commentEditKey(editing),editBody);\r\n  if(confirmLeave&&!await confirmLeave())return;\r\n  discarded.current=false;setEditing(null);setEditBody('');\r\n}\r\nasync function submit(e){e.preventDefault();if(busy)return;setError('');setBusy(true);try{const v=await api('/api/comments',{method:'POST',body:{...draft,name:draft.name.trim()||t(\"过客\",\"Visitor\"),world:w,parentId:reply?.id||null}});localStorage.setItem(`lx-author-${v.comment.id}`,v.authorToken);setDraft({name:draft.name,body:''});setReply(null);setMessage(t(\"已经留下你的回声。\",\"Your message has been posted.\"));await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}async function mutate(c,method){if(busy)return;if(method==='DELETE'&&!window.confirm(t(\"删除这条留言及其回复？此操作无法撤销。\",\"Delete this message and all replies? This cannot be undone.\")))return;setBusy(true);setError('');try{await api(`/api/comments/${c.id}`,{method,headers:{'X-Author-Token':localStorage.getItem(`lx-author-${c.id}`)||''},...(method==='PATCH'?{body:{body:editBody}}:{})});localStorage.removeItem(commentEditKey(c.id));if(editing===c.id){setEditing(null);setEditBody('');}await r.refresh();}catch(e){setError(e.message);}finally{setBusy(false);}}function comment(c,depth=0){const owned=Boolean(localStorage.getItem(`lx-author-${c.id}`));return <article className={`comment-card ${depth?'is-reply':''}`} key={c.id}><header><span className=\"comment-avatar\">{c.name.slice(0,1)}</span><strong>{c.name}</strong><time>{date(c.createdAt)}</time></header>{editing===c.id?<div className=\"comment-edit\"><textarea disabled={busy} aria-label={t(\"编辑留言\",\"Edit message\")} value={editBody} onChange={e=>setEditBody(e.target.value)} maxLength=\"5000\"/><button disabled={busy||!editBody.trim()} className=\"button\" onClick={()=>mutate(c,'PATCH')}>{t(\"保存\",\"Save\")}</button><button disabled={busy} className=\"text-button\" onClick={closeEdit}>{t(\"取消\",\"Cancel\")}</button></div>:<p className=\"comment-body\">{c.body}</p>}<div className=\"comment-actions\"><button disabled={busy} onClick={()=>{setReply(c);document.getElementById('guestbook-body')?.focus();}}>{t(\"回复\",\"Reply\")}</button>{owned&&<><button disabled={busy} onClick={()=>startEdit(c)}>{localStorage.getItem(commentEditKey(c.id))!==null?t(\"继续编辑\",\"Continue editing\"):t(\"编辑\",\"Edit\")}</button><button disabled={busy} onClick={()=>mutate(c,'DELETE')}>{t(\"删除\",\"Delete\")}</button></>}</div><div className=\"replies\">{r.data.filter(x=>x.parentId===c.id).map(x=>comment(x,depth+1))}</div></article>;}const writing=<section className=\"guestbook-writing panel\"><span className=\"page-label\">WRITE A LITTLE NOTE</span><h2>{w==='spring'?t(\"风会替你送到\",\"Let the breeze deliver it\"):w==='summer'?t(\"寄一封来信\",\"Send a postcard\"):w==='autumn'?t(\"写在这一页边上\",\"A note in the margin\"):t(\"在雪地留下一行字\",\"A line in the snow\")}</h2><form onSubmit={submit}><label>{t(\"称呼\",\"Your name\")}<input disabled={busy} maxLength=\"100\" value={draft.name} placeholder={t(\"过客\",\"Visitor\")} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>{reply&&<div className=\"reply-banner\">{t(\"回复\",\"Reply\")} {reply.name}<button disabled={busy} type=\"button\" onClick={()=>setReply(null)}>{t(\"取消\",\"Cancel\")}</button></div>}<label>{t(\"想说的话\",\"Your message\")}<textarea disabled={busy} id=\"guestbook-body\" required maxLength=\"5000\" rows=\"6\" value={draft.body} placeholder={t(\"在这里，慢慢写…\",\"Take your time. Write a little…\")} onChange={e=>setDraft({...draft,body:e.target.value})}/></label><div className=\"form-bottom\"><small>{draft.body.length} / 5000</small><button className=\"button\" disabled={busy||!draft.body.trim()}>{busy?t(\"正在投递…\",\"Sending…\"):t(\"投递留言\",\"Post message\")} <Icon name=\"arrow\" size={16}/></button></div></form><Notice>{message}</Notice><p className=\"muted small\">{t(\"草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。\",\"Drafts and author tokens stay in this browser. Clearing browser data removes your ability to edit or delete your messages.\")}</p></section>;const stream=<section className=\"comment-stream\"><div className=\"section-heading\"><h2>{t(\"回声\",\"Echoes\")} <span>{r.data.length}</span></h2><span className=\"page-label\">{names[w]}</span></div><Status resource={r}/><Notice error>{error}</Notice>{!r.loading&&!r.error&&!r.data.length&&<Empty title={t(\"第一句话，留给你\",\"The first word is yours\")}>{t(\"这个世界的信箱还是空的。\",\"This world’s mailbox is still empty.\")}</Empty>}{r.data.filter(c=>!c.parentId||!r.data.some(p=>p.id===c.parentId)).slice().reverse().map(c=>comment(c))}</section>;return <div className={'guestbook-'+w}><Head page=\"guestbook\">{t('这里只保存这个世界的留言。路过也好，久坐也好。','Messages stay in this world. Pass by, or make yourself at home.')}</Head>{w==='spring'?<div className=\"spring-message-garden\"><header className=\"guestbook-world-note\"><Icon name=\"circle\" size={23}/><p>{t('写给风的信，在花间停一停。','Letters to the breeze, resting among flowers.')}</p></header>{writing}{stream}</div>:w==='summer'?<div className=\"summer-post-office\"><div className=\"summer-letter-stack\"><span className=\"page-label\">RECEIVED / LETTER POST</span>{stream}</div><aside className=\"summer-postcard\"><span className=\"postcard-stamp\">POST<br/>LETTERS</span>{writing}<div className=\"postcard-edge\"/></aside></div>:w==='autumn'?<div className=\"autumn-guest-notebook\"><aside className=\"notebook-spine\"><span className=\"page-label\">MARGINALIA</span><h2>{t('这一册的回声','Notes in this volume')}</h2><strong>{r.data.length}</strong><p>{t('条留言，保存在这一册。','messages, kept in this volume.')}</p><a href=\"#autumn-write\">{t('翻到空白页','Turn to a blank page')} ↓</a><a href={publicPath('/rss/'+w+'.xml')}>RSS ↗</a></aside><div className=\"notebook-pages\">{stream}<div id=\"autumn-write\">{writing}</div></div></div>:<div className=\"winter-snow-mail\">{writing}<div className=\"snow-mail-divider\"><Icon name=\"diamond\" size={17}/></div>{stream}</div>}</div>;}\r\n\r\nfunction readBookmarks(world){try{const saved=JSON.parse(localStorage.getItem('lx-bookmarks-'+world)||'[]');return Array.isArray(saved)?saved.filter(item=>item&&item.world===world&&typeof item.slug==='string'&&typeof item.title==='string'):[];}catch{return [];}}\r\nfunction ContentIndex({mode}){\r\n  const t=useText(),{route,lang,media}=useSite(),w=route.world,r=useData(`/api/content?world=${w}`),[tag,setTag]=useState(''),[category,setCategory]=useState(()=>new URLSearchParams(location.search).get('category')||''),[series,setSeries]=useState(()=>new URLSearchParams(location.search).get('series')||''),[selected,setSelected]=useState(''),[bookmarks]=useState(()=>readBookmarks(w)),[onlySaved,setOnlySaved]=useState(()=>new URLSearchParams(location.search).get('saved')==='1');\r\n  const published=r.data.filter(x=>x.status==='published').filter(x=>mode==='projects'?x.kind==='project':mode==='articles'?x.kind!=='project':mode==='notes'?x.kind==='note':true),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published;\r\n  const bookmarkSlugs=new Set(bookmarks.map(item=>item.slug)),bookmarkCount=published.filter(item=>bookmarkSlugs.has(item.slug)).length,base=onlySaved?published.filter(item=>bookmarkSlugs.has(item.slug)):source,tags=[...new Set(base.flatMap(x=>x.tags||[]))],categories=[...new Set(base.map(x=>x.category).filter(Boolean))],seriesNames=[...new Set(base.map(x=>x.series).filter(Boolean))],items=base.filter(x=>(!tag||x.tags?.includes(tag))&&(!category||x.category===category)&&(!series||x.series===series)),active=items.find(x=>x.slug===selected)||items[0];\r\n  const thumb=x=>x.cover?<Artwork image={{src:x.cover}} className=\"content-cover\"/>:null;\n  const entry=(x,i)=><button key={x.slug} className={active?.slug===x.slug?'entry active':'entry'} onClick={()=>setSelected(x.slug)}>{thumb(x)}<span className=\"entry-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><Tags tags={x.tags}/><Icon name=\"arrow\" size={18}/></button>;\r\n  const preview=active&&<section className=\"entry-preview\" >{thumb(active)}<span className=\"page-label\">{active.kind==='project'?'PROJECT':'SELECTED ENTRY'}</span><h2>{active.title}</h2><p>{active.summary||t('打开全文，继续阅读。','Open the full entry to keep reading.')}</p><Tags tags={active.tags}/>{active.category&&<p className=\"entry-classification\">{t('分类','Category')} / {active.category}</p>}{active.series&&<p className=\"entry-classification\">{t('系列','Series')} / {active.series}</p>}<Link className=\"button\" to={readPath(w,active.slug)}>{t('阅读全文','Read entry')} <Icon name=\"arrow\" size={16}/></Link><div className=\"preview-foot\"><time>{date(active.date)}</time><span>{active.lang.toUpperCase()}</span></div></section>;\r\n  return <>{mode==='articles'&&w==='autumn'&&<Artwork className=\"autumn-article-opening\" image={media.autumn?.images?.find(x=>x.src.endsWith('/image-3.webp'))} alt={t('中式古建与庭院','Traditional architecture and courtyard')} loading=\"eager\"/>}<Head page={mode}/> {mode==='archive'&&<section className=\"local-bookmarks-bar\"><button className={onlySaved?'bookmark-filter active':'bookmark-filter'} aria-pressed={onlySaved} onClick={()=>{setOnlySaved(!onlySaved);setTag('');setCategory('');setSeries('');setSelected('');}}><span aria-hidden=\"true\">{onlySaved?'★':'☆'}</span>{t('本机收藏','Saved on this device')} <strong>{bookmarkCount}</strong></button><p>{onlySaved?t('按原文语言显示，点击按钮返回全部归档。','Shown in the original language. Select again to return to all entries.'):t('仅当前世界 · 收藏保存在这个浏览器。','This world only · bookmarks stay in this browser.')}</p></section>}<Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}<div className=\"filter-row\"><button className={!tag?'active':''} onClick={()=>setTag('')}>{t('全部标签','All tags')} <span>{base.length}</span></button>{tags.map(value=><button className={tag===value?'active':''} key={value} onClick={()=>setTag(value)}>{value}</button>)}{categories.length>0&&<select value={category} aria-label={t('内容分类','Entry category')} onChange={e=>setCategory(e.target.value)}><option value=\"\">{t('全部分类','All categories')}</option>{categories.map(x=><option key={x}>{x}</option>)}</select>}{seriesNames.length>0&&<select value={series} aria-label={t('文章系列','Article series')} onChange={e=>setSeries(e.target.value)}><option value=\"\">{t('全部系列','All series')}</option>{seriesNames.map(x=><option key={x}>{x}</option>)}</select>}{(tag||category||series)&&<button onClick={()=>{setTag('');setCategory('');setSeries('');}}>{t('清除筛选','Clear filters')} ×</button>}<a className=\"rss-link\" href={publicPath(`/rss/${w}.xml`)}><Icon name=\"rss\" size={14}/> RSS</a></div>{!r.loading&&!items.length?<Empty title={onlySaved?t('这里还没有收藏','No saved entries yet'):mode==='projects'?t('项目尚未发布','No projects published yet'):t('这一页还很安静','A quiet page, for now')}>{onlySaved?t('打开一篇文字，点击「收藏到本机」，之后就能在这里找到。','Open an entry and select “Save on this device” to find it here later.'):t('已发布的内容会按照日期出现在这里。','Published entries appear here in date order.')}</Empty>:w==='spring'?<div className=\"spring-entry-garden\"><div className=\"spring-entry-flowers\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<span className=\"page-label\">{String(i+1).padStart(2,'0')} / {date(x.date)}</span><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\" size={19}/></Link>)}</div></div>:w==='summer'?<div className=\"summer-journal-layout\"><div className=\"summer-journal-line\"><span className=\"page-label\">JOURNAL / PAGES</span>{items.map(entry)}</div><aside className=\"summer-journal-selected\">{preview}</aside></div>:w==='winter'?<div className=\"winter-entry-ledger\"><header><span>{t('日期','DATE')}</span><span>{t('条目','ENTRY')}</span><span>{t('标签','TAGS')}</span></header>{items.map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{thumb(x)}<time>{date(x.date)}</time><div><h2>{x.title}</h2><p>{x.summary}</p></div><Tags tags={x.tags}/><Icon name=\"arrow\" size={17}/></Link>)}</div>:<div className=\"archive-split\"><div className=\"entry-list\">{items.map(entry)}</div>{preview}</div>}</>;\r\n}\r\nfunction Photos(){return <SummerAtmosphere/>;}\n\nfunction Reader(){const t=useText();const {route,lang}=useSite(),w=route.world,r=useData(`/api/content/${w}/${route.slug}`,null),all=useData(`/api/content?world=${w}`),body=useRef(null),[toc,setToc]=useState([]),[image,setImage]=useState(null),[progress,setProgress]=useState(0),[saved,setSaved]=useState(()=>Number(localStorage.getItem(`lx-read-${w}-${route.slug}`)||0)),[copyNotice,setCopyNotice]=useState(''),[bookmarks,setBookmarks]=useState(()=>readBookmarks(w));useEffect(()=>{if(r.data?.title)document.title=`${r.data.title} — 陆循`;},[r.data?.title]);const rendered=useMemo(()=>{if(r.data?.ir||!r.data?.body||!['published','draft'].includes(r.data.status))return '';let text=r.data.body;const code=[];text=text.replace(/```[\\s\\S]*?```|~~~[\\s\\S]*?~~~|`[^`\\n]+`/g,value=>{const key=`LXCODEPLACEHOLDER${code.length}END`;code.push(value);return key;});const maths=[];text=text.replace(/\\$\\$([\\s\\S]+?)\\$\\$|(?<!\\\\)\\$([^\\n$]+?)\\$/g,(_,block,inline)=>{const key=`LXMATHPLACEHOLDER${maths.length}END`;maths.push(katex.renderToString(block||inline,{throwOnError:false,displayMode:Boolean(block),trust:false}));return key;});const notes=[];text=text.replace(/^\\[\\^([^\\]]+)\\]:\\s*(.+)$/gm,(_,key,value)=>{notes.push({key,value});return '';}).replace(/\\[\\^([^\\]]+)\\]/g,(_,key)=>`<sup><a href=\"#fn-${key.replace(/[^\\w-]/g,'')}\">[${key}]</a></sup>`);if(notes.length)text+='\\n\\n---\\n\\n'+notes.map(n=>`<p id=\"fn-${n.key.replace(/[^\\w-]/g,'')}\"><strong>[${n.key}]</strong> ${n.value}</p>`).join('\\n');text=text.replace(/LXCODEPLACEHOLDER(\\d+)END/g,(_,n)=>code[Number(n)]);let html=marked.parse(text);html=html.replace(/LXMATHPLACEHOLDER(\\d+)END/g,(_,n)=>maths[Number(n)]);return DOMPurify.sanitize(html,{ADD_ATTR:['target'],ADD_TAGS:['annotation']});},[r.data?.body,r.data?.ir]);useEffect(()=>{if(!body.current||(!rendered&&!r.data?.ir))return;body.current.querySelectorAll('img').forEach(img=>Object.entries(artworkStyle(img.getAttribute('src'))).forEach(([key,value])=>img.style.setProperty(key,value)));const headings=[...body.current.querySelectorAll('h1,h2,h3')].map((e,i)=>{if(!e.id)e.id=`section-${i}`;return {id:e.id,text:e.textContent,level:e.tagName};});setToc(headings);body.current.querySelectorAll('.copy-code').forEach(button=>button.remove());body.current.querySelectorAll('pre code').forEach(el=>{hljs.highlightElement(el);const button=document.createElement('button');button.className='copy-code';button.textContent=t(\"复制\",\"Copy\");button.onclick=async()=>{try{await navigator.clipboard.writeText(el.textContent);button.textContent=t(\"已复制\",\"Copied\");setTimeout(()=>{button.textContent=t(\"复制\",\"Copy\");},1800);}catch{setCopyNotice(t(\"复制失败，请手动选择代码。\",\"Copy failed. Please select and copy the code manually.\"));}};el.parentElement.appendChild(button);});const tick=()=>{const e=body.current;if(!e)return;const rect=e.getBoundingClientRect(),v=Math.max(0,Math.min(100,(-rect.top+window.innerHeight*.25)/Math.max(1,e.offsetHeight-window.innerHeight*.5)*100));setProgress(v);if(v>0)localStorage.setItem(`lx-read-${w}-${route.slug}`,String(Math.round(v)));};window.addEventListener('scroll',tick,{passive:true});return()=>window.removeEventListener('scroll',tick);},[rendered,r.data?.ir,lang]);const item=r.data,published=item?.status==='published',readable=Boolean(item&&['published','draft'].includes(item.status)),others=all.data.filter(x=>x.status==='published'&&x.slug!==route.slug),seriesItems=published&&item.series?all.data.filter(x=>x.status==='published'&&x.series===item.series&&x.lang===item.lang).sort((a,b)=>a.date.localeCompare(b.date)):[],seriesPosition=seriesItems.findIndex(x=>x.slug===route.slug),seriesPrevious=seriesItems[seriesPosition-1],seriesNext=seriesItems[seriesPosition+1];\r\nconst bookmarked=Boolean(item&&bookmarks.some(entry=>entry.slug===item.slug));\r\nfunction toggleBookmark(){if(!published)return;const next=bookmarked?bookmarks.filter(entry=>entry.slug!==item.slug):[...bookmarks,{world:w,slug:item.slug,title:item.title}];localStorage.setItem('lx-bookmarks-'+w,JSON.stringify(next));setBookmarks(next);}\r\nconst metadata=readable&&<div className=\"reader-metadata\"><span className=\"publication-status\"><Icon name=\"check\" size={12}/>{published?t('已发布','Published'):t('草稿预览 · 仅管理员可见','Draft preview · administrators only')}</span><span>{published?t('发布','Published'):t('内容日期','Entry date')} <time>{date(item.date)}</time></span>{item.updatedAt&&<span>{t('修订','Revised')} <time>{date(item.updatedAt)}</time></span>}{item.revisionStatus&&<span>{t('修订状态','Revision status')} / {item.revisionStatus}</span>}</div>;\r\nconst classification=readable&&<div className=\"reader-classification\">{item.category&&<Link to={`${readingIndex(w)}?category=${encodeURIComponent(item.category)}`}>{t('分类','Category')} / {item.category} ↗</Link>}{item.series&&<Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('系列','Series')} / {item.series} ↗</Link>}<Tags tags={item.tags}/></div>;\r\nconst heading=readable&&<header className=\"reader-head\"><Link className=\"text-link\" to={readingIndex(w)}><Icon name=\"back\" size={15}/> {t('返回文字','Back to writing')}</Link>{metadata}<h1>{item.title}</h1><p>{item.summary}</p>{classification}{item.lang!==lang&&<Notice>{t('本篇正文以原文语言显示。','This entry is shown in its original language.')}</Notice>}{item.revisionNote&&<p className=\"revision-note\">{t('修订说明','Revision note')} · {item.revisionNote}</p>}{saved>2&&saved<98&&<button className=\"text-button\" onClick={()=>{const e=body.current;window.scrollTo({top:window.scrollY+e.getBoundingClientRect().top+e.offsetHeight*saved/100-window.innerHeight*.25,behavior:'smooth'});setSaved(0);}}>{t('继续上次阅读','Resume reading')} · {saved}%</button>}</header>;\r\nconst article=<article ref={body} className=\"article-body\" {...(r.data?.ir?{}:{dangerouslySetInnerHTML:{__html:rendered}})} onClick={e=>{if(e.target.tagName==='IMG')setImage({src:e.target.src,alt:e.target.alt});}}>{r.data?.ir&&<ArticleBody blocks={publicIR(r.data.ir.blocks)}/>}</article>;\r\nconst contents=<aside className=\"reader-toc\"><span className=\"page-label\">{t('本篇目录','ON THIS PAGE')}</span><nav aria-label={t('文章目录','Table of contents')}>{toc.map(x=><a className={x.level==='H3'?'toc-sub':''} href={`#${x.id}`} key={x.id}>{x.text}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>{t('订阅这个世界 ↗','Subscribe to this world ↗')}</a></aside>;\r\nconst afterword=readable&&<><Notice>{copyNotice}</Notice>{item.series&&<nav className=\"series-navigation\" aria-label={t('系列导航','Series navigation')}><div><span className=\"page-label\">{t('同一系列','IN THIS SERIES')}</span><h2>{item.series}</h2><Link to={`${readingIndex(w)}?series=${encodeURIComponent(item.series)}`}>{t('查看系列目录','Browse this series')} ↗</Link></div><div>{seriesPrevious&&<Link to={readPath(w,seriesPrevious.slug)}>← {t('上一篇','Previous')}<strong>{seriesPrevious.title}</strong></Link>}{seriesNext&&<Link to={readPath(w,seriesNext.slug)}>{t('下一篇','Next')} →<strong>{seriesNext.title}</strong></Link>}</div></nav>}<section className=\"related\"><h2>{t('继续走走','Keep exploring')}</h2>{others.filter(x=>x.lang===item.lang).slice(0,3).map(x=><Link key={x.slug} to={readPath(w,x.slug)}>{x.title}<Icon name=\"arrow\" size={16}/></Link>)}<Link to={readingIndex(w)}>{t('查看全部文字','Browse all entries')} <Icon name=\"arrow\" size={16}/></Link></section></>;\r\nreturn <><div className=\"reading-progress\" style={{width:`${progress}%`}}/><Status resource={r}/>{r.error||item&&!readable?<><Notice error>{!r.error&&t('这篇内容尚未公开发布。','This entry has not been published.')}</Notice><Link className=\"button\" to={readingIndex(w)}>{t('返回文字','Back to writing')}</Link></>:readable&&<div className={`reader-${w}`}>{w==='summer'?<>{heading}<div className=\"summer-reading-sheet\"><div className=\"summer-reading-dateline\"><span>JOURNAL / LONG READ</span><span>{date(item.date)}</span></div>{contents}{article}<footer className=\"summer-reading-signoff\">— {t('读到这里，谢谢你。','Thank you for reading.')}</footer></div>{afterword}</>:w==='autumn'?<div className=\"autumn-reading-notebook\"><aside className=\"autumn-reading-rail\"><span className=\"page-label\">WRITING / NOTEBOOK</span>{contents}</aside><div className=\"autumn-reading-page\">{heading}{article}{afterword}</div></div>:w==='spring'?<><div className=\"spring-reading-heading\"><Icon name=\"circle\" size={30}/>{heading}</div><div className=\"spring-reading-body\">{article}{contents}</div>{afterword}</>:<>{heading}<div className=\"winter-reading-workspace\">{contents}<div className=\"winter-reading-document\">{article}</div></div>{afterword}</>}</div>}{image&&<Lightbox image={image} onClose={()=>setImage(null)}/>}</>;}\r\nfunction Search(){\r\n  const {route,lang,media}=useSite(),t=useText(),w=route.world,r=useData(`/api/content?world=${w}`),[query,setQuery]=useState('');\r\n  const published=r.data.filter(x=>x.status==='published'),translated=published.filter(x=>x.lang===lang),fallback=!r.loading&&!translated.length&&published.length>0,source=translated.length?translated:published,items=searchEntries(source,query,w),tags=[...new Set(source.flatMap(x=>x.tags||[]))];\r\n  const field=<div className=\"search-field\"><Icon name=\"search\"/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('输入标题、标签或摘要…','Search titles, tags or summaries…')} aria-label={t('搜索当前世界','Search this world')}/>{query&&<button className=\"icon-button\" aria-label={t('清空搜索','Clear search')} onClick={()=>setQuery('')}><Icon name=\"close\"/></button>}</div>;\r\n  const results=<><Status resource={r}/>{fallback&&<Notice>{t('当前语言暂未提供内容，以下显示原文。','No entries are available in this language yet. Original-language entries are shown.')}</Notice>}{query&&<p className=\"search-count\">{t('找到','Found')} <strong>{items.length}</strong> {t('个结果','results')} · {names[w]}</p>}<div className=\"search-results\">{items.map((x,i)=><Link key={x.slug} to={readPath(w,x.slug)}><span className=\"search-result-number\">{String(i+1).padStart(2,'0')}</span><time>{date(x.date)}</time><h2>{x.title}</h2><p>{x.summary}</p><Tags tags={x.tags}/><Icon name=\"arrow\"/></Link>)}</div>{query&&!r.loading&&!items.length&&<Empty title={t('还没有找到','No matches yet')}>{t('换一个词试试。','Try another word, or browse the archive.')}</Empty>}{!query&&<div className=\"search-suggestions\"><span className=\"page-label\">{t('从标签开始','START WITH A TAG')}</span>{tags.map(tag=><button key={tag} onClick={()=>setQuery(tag)}>{tag} ↗</button>)}{!tags.length&&<p className=\"muted\">{t('输入一个词，开始寻找。','Enter a word to start looking.')}</p>}</div>}</>;\r\n  return <><Head page=\"search\">{t('只寻找这个世界里已经发布的文字。','Search published entries in this world only.')}</Head>{w==='spring'?<section className=\"search-spring\"><div className=\"spring-search-prompt\"><Icon name=\"circle\" size={33}/><span className=\"page-label\">A WORD, A LITTLE ENCOUNTER</span>{field}</div><div className=\"spring-search-garden\">{results}</div></section>:w==='summer'?<section className=\"search-summer\"><aside className=\"summer-search-cover\">{media[w]?.images?.[0]&&<img src={media[w].images[0].src} alt={t('夏日重现世界配图','World artwork')}/>}<div><span>LITTLE<br/>FINDINGS</span><p>{t('在日子的夹页里，找一束光。','Find a little light between the pages.')}</p></div></aside><div className=\"summer-search-paper\">{field}{results}</div></section>:w==='autumn'?<section className=\"search-autumn\"><aside className=\"catalog-rail\"><span>CATALOGUE / 03</span><h2>{t('文字检索','The catalogue')}</h2><p>{t('标题、摘要与标签，依相关性排列。','Titles, summaries and tags, ranked by relevance.')}</p><Link to=\"/autumn/articles\">{t('浏览技术文章','Browse the writing')} →</Link></aside><div className=\"catalog-results\">{field}{results}</div></section>:<section className=\"search-winter\"><header className=\"winter-search-command\"><span className=\"page-label\">FIRST LOVE / LOCAL INDEX</span><span>{source.length} {t('篇已发布','published entries')}</span></header>{field}<div className=\"winter-search-body\">{results}</div><footer><Icon name=\"diamond\" size={13}/>{t('仅检索当前世界，不跨世界混合结果。','This index never mixes results from other worlds.')}</footer></section>}</>;\r\n}\r\n\r\nfunction Monitor(){const t=useText();const {route}=useSite(),session=useData('/api/session',null),[data,setData]=useState(null),[error,setError]=useState('');useEffect(()=>{if(session.data?.admin)api('/api/admin/monitoring').then(setData).catch(e=>setError(e.message));},[session.data?.admin]);return <><Head page=\"monitor\">{t(\"服务器的私人状态入口。\",\"Your private server status.\")}</Head><Status resource={session}/><Notice error>{error}</Notice>{session.data&&!session.data.admin?<section className=\"panel private-panel\"><Icon name=\"diamond\" size={38}/><h2>{t(\"这是站长的私人面板\",\"The owner’s private panel\")}</h2><p>{t(\"监测配置与主机信息仅在登录后读取。\",\"Monitoring settings and host information are fetched only after login.\")}</p><Link className=\"button\" to=\"/autumn/admin\">{t(\"管理员登录\",\"Administrator login\")} <Icon name=\"arrow\" size={16}/></Link></section>:data?<><Notice>{data.collectorConfigured?t(\"已配置采集器\",\"Collector configured\"):t(\"尚未连接实时采集器；下方仅展示手动维护的信息。\",\"No live collector is connected. Only manually maintained information appears below.\")}</Notice>{!data.configured?<Empty title={t(\"探针尚未配置\",\"Monitoring is not configured\")}>{t(\"进入管理面板添加主机。当前没有实时运行指标。\",\"Add hosts in administration. No live metrics are available.\")}</Empty>:<div className=\"subscription-grid\">{data.hosts.map(x=><article className=\"subscription-card\" key={x.id}><span className=\"pill\">{t(\"手动状态\",\"Manual status\")} · {x.status||'unknown'}</span><h2>{x.name}</h2><p>{x.note}</p>{x.url&&<a href={x.url} target=\"_blank\" rel=\"noopener noreferrer\">{t(\"访问服务 ↗\",\"Open service ↗\")}</a>}</article>)}</div>}<Link className=\"text-link\" to=\"/autumn/admin\">{t(\"管理探针配置\",\"Manage monitoring\")} <Icon name=\"arrow\" size={16}/></Link></>:session.data?.admin&&!error?<p role=\"status\">{t(\"正在读取私人配置…\",\"Loading private settings…\")}</p>:null}</>;}\r\nfunction Tools(){const t=useText();const {route}=useSite();return <><Head page=\"tools\">{t(\"一些实用的入口，安静地放在这里。\",\"Useful entrances, quietly kept here.\")}</Head><div className=\"tool-grid\"><Link to={'/spring/memberships'}><span>01 / MEMBERSHIPS</span><Icon name=\"diamond\" size={34}/><h2>{t(\"订阅备忘录\",\"Membership ledger\")}</h2><p>{t(\"查找分类、预算与到期时间。\",\"Browse categories, recorded budgets and expiry dates.\")}</p><Icon name=\"arrow\"/></Link><Link to={'/spring/monitor'}><span>02 / MONITOR</span><Icon name=\"wave\" size={34}/><h2>{t(\"服务探针\",\"Service monitor\")}</h2><p>{t(\"管理员专属的服务信息入口。\",\"A private service information panel for the owner.\")}</p><Icon name=\"arrow\"/></Link></div></>;}\r\nfunction Information({page}){\r\n  const {route,media}=useSite(),t=useText(),w=route.world;\r\n  const source=(href,label)=><a href={href} target=\"_blank\" rel=\"noopener noreferrer\">{label} ↗</a>;\r\n  const sections=page==='guide'?[\n    {title:t('入口','Entrances'),body:<><p>{t('右上角的符号连接四个世界，可以随意走走。','The header symbols connect four worlds. Feel free to explore.')}</p><nav>{Object.entries(names).map(([key,name])=><Link key={key} to={'/'+key}>{name} ↗ </Link>)}</nav></>},\n    {title:t('阅读','Reading'),body:<p>{t('文章支持目录、阅读进度、代码复制和正文图片预览。','Articles offer a table of contents, reading progress, code copying and image previews.')}</p>},\n    {title:t('留言','Guestbooks'),body:<p>{t('每个世界有独立留言。回复和编辑凭证留在当前浏览器，清理浏览器数据后可能无法再修改原留言。','Each world has its own guestbook. Reply and editing credentials stay in this browser; clearing browser data may remove your ability to edit a message.')}</p>},\n    {title:t('声音','Sound'),body:<p>{t('有配乐时可以播放、暂停、静音和调整音量。浏览器可能需要先点击页面才能播放。','When a soundtrack is available, use play, pause, mute and volume controls. Your browser may require a click before playback.')}</p>}\n  ]:[\r\n    {title:t('建造这个小站的工具','Tools behind this site'),body:<p className=\"credit-links\">{source('https://react.dev/','React')}{source('https://vite.dev/','Vite')}{source('https://marked.js.org/','Marked')}{source('https://github.com/cure53/DOMPurify','DOMPurify')}{source('https://highlightjs.org/','highlight.js')}{source('https://katex.org/','KaTeX')}</p>},\r\n    {title:t('视觉实验与许可','Visual experiments and licensing'),body:<><p>{t('流体交互参考 PavelDoGreat 的 WebGL Fluid Simulation（MIT）。原始来源与许可随项目保留。','The fluid interaction references PavelDoGreat’s WebGL Fluid Simulation (MIT). Its source attribution and license are preserved with the project.')}</p><p>{source('https://github.com/PavelDoGreat/WebGL-Fluid-Simulation','WebGL Fluid Simulation')} · <a href={publicPath(\"/vendor/fluid-LICENSE.txt\")}>{t('查看保留的 MIT 许可','Read the preserved MIT license')}</a></p></>},\r\n    {title:t('字体','Typography'),body:<p>{source('https://github.com/googlefonts/googlesans-code','Google Sans Code')} {t('用于等宽标签，正文采用系统字体回退；字体加载以实际运行环境为准。','is used for monospaced labels. Body text uses system font fallbacks. Availability depends on the browser environment.')}</p>},\r\n    {title:t('配图与音乐','Artwork and audio'),body:<><p>{t('配图和音乐来自站长本次提供的素材。文件名称保留在清单中；原作者与授权信息尚未完整提供，不将这些素材声明为本站原创。','Artwork and audio were supplied for this site. Original filenames remain in the manifest. Complete creator and permission details have not been supplied; these assets are not claimed as original work by this site.')}</p><a href={publicPath(\"/media.json\")}>{t('查看素材清单','View the asset manifest')} ↗</a></>}\r\n  ];\r\n  const heading=<Head page={page}/>;\r\n  const section=(item,i)=><section className=\"information-section\" id={`info-${i}`} key={item.title}><span className=\"info-number\">{String(i+1).padStart(2,'0')}</span><h2>{item.title}</h2>{item.body}</section>;\r\n  return <div className={`information-${w} information-${page}`}>{w==='spring'?<>{heading}<div className=\"spring-information-intro\"><Icon name=\"circle\" size={35}/><span>{t('把小站的来处与使用方式，轻轻放在这里。','A little space for how this site works and where it came from.')}</span></div><div className=\"spring-information-cards\">{sections.map(section)}</div></>:w==='summer'?<><div className=\"summer-information-cover\"><span className=\"page-label\">JOURNAL / FIELD NOTES</span>{heading}<nav>{sections.map((x,i)=><a key={x.title} href={`#info-${i}`}>{String(i+1).padStart(2,'0')} — {x.title}</a>)}</nav></div><article className=\"summer-information-letter\"><span className=\"letter-stamp\">READ ME<br/>夏日重现</span>{sections.map(section)}<span className=\"information-end\">— {t('陆循的小站','Lu Xun’s little site')}</span></article></>:w==='autumn'?<><aside className=\"autumn-information-index\">{heading}<span className=\"page-label\">CONTENTS</span><nav>{sections.map((x,i)=><a href={`#info-${i}`} key={x.title}>{String(i+1).padStart(2,'0')} / {x.title}</a>)}</nav><a href={publicPath(`/rss/${w}.xml`)}>RSS ↗</a></aside><article className=\"autumn-information-pages\">{sections.map(section)}</article></>:<>{heading}<div className=\"winter-information-summary\"><Icon name=\"diamond\" size={28}/><p>{t('站点档案','SITE DOCUMENTATION')}</p><span>{sections.length} {t('个章节 · 点击展开','sections · select to expand')}</span></div><div className=\"winter-information-panels\">{sections.map((x,i)=><details open={i===0} key={x.title}><summary><span>{String(i+1).padStart(2,'0')}</span><h2>{x.title}</h2><Icon name=\"plus\" size={17}/></summary><div>{x.body}</div></details>)}</div></>}</div>;\r\n}\r\nfunction Space(){const {route,media,lang}=useSite(),w=route.world;const image=spaceArtwork(w,media);return <section className={'quiet-space quiet-space-'+w}><Artwork image={image} alt={lang==='en'?'Seasonal landscape':'季节风景'} loading=\"eager\"/><Link className=\"space-return\" to={'/'+w}><Icon name=\"back\"/>{lang==='en'?'Return home':'返回首页'}</Link></section>;}\nexport default function PublicPage(){const t=useText();const {route,media}=useSite();const page=route.page;let content;if(page==='knowledge')content=<Knowledge/>;else if(page==='about')content=<About/>;else if(page==='friends')content=<Friends/>;else if(page==='guestbook')content=<Guestbook key={route.world}/>;else if(isSpace(route.world,page))content=<Space/>;else if(['notes','articles'].includes(page))content=<ContentIndex key={`${route.world}-${page}`} mode={page}/>;else if(page==='photos')content=<Photos/>;else if(page==='read')content=<Reader key={`${route.world}-${route.slug}`}/>;else if(page==='search')content=<Search key={route.world}/>;else if(page==='memberships')content=<Memberships/>;else if(page==='monitor')content=<Monitor/>;else if(page==='tools')content=<Tools/>;else if(['guide','updates','credits'].includes(page))content=<Information page={page}/>;else content=<div className=\"not-found\"><span>404</span><h1>{t(\"这一页，走散了\",\"This page wandered away\")}</h1><p>{t(\"沿着原路，回到这个世界。\",\"Follow the path back to this world.\")}</p><Link className=\"button\" to={`/${route.world}`}>{t(\"返回首页\",\"Return home\")} <Icon name=\"arrow\" size={16}/></Link></div>;return <div className={`page-shell page-${page}`}>{staticMode()&&['guestbook','friends','memberships','monitor'].includes(page)&&<Notice>{staticMessage}</Notice>}{content}</div>;}\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+  },
+  {
+    "path": "worlds-site/src/artwork-direction.css",
+    "beforeSha256": "d686625c57834c2c09f976bbb40dd7569b4abd8a99db54afbbb449be7e0b35f4",
+    "afterSha256": "76f0783121a0111d76d2ada0917b357a89d67a7ceee4d05cf9f3086928de45c7",
+    "originalLines": [
+      {
+        "line": 1,
+        "text": "/* Shared image treatments and the four approved seasonal directions. */"
+      },
+      {
+        "line": 2,
+        "text": ".site-shell.world-spring{--paper:#fbf4f6;--panel:#f6e9ee;--ink:#493740;--muted:#886d79;--line:#ddc5cf;--accent:#a45c7d;--accent-soft:#f0dbe5;--radius:14px}"
+      },
+      {
+        "line": 3,
+        "text": ".site-shell.world-summer{--paper:#eef6f1;--panel:#e0eee7;--ink:#24453d;--muted:#617e73;--line:#c0d8cc;--accent:#39836d;--accent-soft:#d2e8dc;--radius:6px}"
+      },
+      {
+        "line": 4,
+        "text": ".site-shell.world-autumn{--paper:#0b171c;--panel:#12252b;--ink:#d9e9e7;--muted:#8da9aa;--line:#29454a;--accent:#6dc6ba;--accent-soft:#183a3c;--title:var(--sans);--radius:2px;--shadow:0 16px 45px #030a0d55}"
+      },
+      {
+        "line": 5,
+        "text": ".site-shell.world-winter{--paper:#eef3f7;--panel:#e2eaf2;--ink:#304555;--muted:#6d8394;--line:#c2d0df;--accent:#668da8;--accent-soft:#dce8f3;--radius:9px}"
+      },
+      {
+        "line": 6,
+        "text": ".site-shell{background:var(--paper);color:var(--ink);min-height:100svh}"
+      },
+      {
+        "line": 7,
+        "text": ".site-shell.world-autumn .site-header,.site-shell.world-autumn .site-footer{color:var(--ink);border-color:var(--line)}"
+      },
+      {
+        "line": 8,
+        "text": ".site-shell.world-autumn:not(.page-home) .site-header{background:var(--paper)}"
+      },
+      {
+        "line": 9,
+        "text": ".site-shell.world-autumn .page-shell{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 160px;background-position:0 100px}"
+      },
+      {
+        "line": 10,
+        "text": ".site-shell.world-autumn :is(.panel,.entry-preview,.autumn-reading-page,.knowledge-locked,.knowledge-entries>button,.knowledge-search input,.form-grid input,.form-grid textarea){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:2px}"
+      },
+      {
+        "line": 11,
+        "text": ".site-shell.world-autumn :is(.knowledge-header p,.knowledge-locked p,.knowledge-directory button,.knowledge-related button){color:var(--muted)}"
+      },
+      {
+        "line": 12,
+        "text": ".site-shell.world-autumn .page-head h1{font-family:var(--sans);letter-spacing:.025em;font-weight:500}"
+      },
+      {
+        "line": 13,
+        "text": ".site-shell.world-autumn .entry.active{background:var(--accent-soft)}"
+      },
+      {
+        "line": 14,
+        "text": ".site-shell.world-autumn .knowledge-directory nav button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}"
+      },
+      {
+        "line": 15,
+        "text": ".site-shell.world-autumn .site-footer{background:var(--paper)}"
+      },
+      {
+        "line": 16,
+        "text": ""
+      },
+      {
+        "line": 17,
+        "text": ".artwork{--art-back:var(--panel);--art-edge:var(--line);--art-line:var(--line);--art-shadow:#10282b;--art-ink:var(--ink);margin:0;min-width:0;color:var(--art-ink)}"
+      },
+      {
+        "line": 18,
+        "text": ".artwork .artwork-surface{position:relative;isolation:isolate;padding:clamp(5px,.65vw,9px);overflow:hidden;border:1px solid var(--art-line);border-radius:6px;background:var(--art-back);box-shadow:0 14px 35px -22px color-mix(in srgb,var(--art-shadow) 65%,transparent)}"
+      },
+      {
+        "line": 19,
+        "text": ".artwork .artwork-surface:before{content:\"\";position:absolute;inset:-25px;z-index:-1;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(24px);opacity:.24;transform:scale(1.08)}"
+      },
+      {
+        "line": 20,
+        "text": ".artwork .artwork-surface img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;opacity:1;border:0;border-radius:2px}"
+      },
+      {
+        "line": 21,
+        "text": ".artwork figcaption{margin-top:9px;font:11px/1.6 var(--sans);color:var(--muted)}"
+      },
+      {
+        "line": 22,
+        "text": ".artwork-fade .artwork-surface{padding:0;border:0;box-shadow:none;border-radius:0;mask-image:linear-gradient(#000 75%,transparent);background:none}"
+      },
+      {
+        "line": 23,
+        "text": ".about-text-only{max-width:720px;padding:20px 0 70px}"
+      },
+      {
+        "line": 24,
+        "text": ".about-text-only .about-copy{padding:0;background:none;border:0;max-width:650px}"
+      },
+      {
+        "line": 25,
+        "text": ".about-text-only .about-copy h2{margin:0 0 35px}"
+      },
+      {
+        "line": 26,
+        "text": ".about-text-only .about-copy p{line-height:2.2}"
+      },
+      {
+        "line": 27,
+        "text": ".world-spring .spring-home.pigment{background:radial-gradient(ellipse at 70% 30%,#f1dbe8a0,transparent 52%),#fbf2f6;color:#634858}"
+      },
+      {
+        "line": 28,
+        "text": ".world-spring .spring-home.pigment .spring-function-list a{color:#634858;background:#f7e6ee80;border-color:#b984a34d}"
+      },
+      {
+        "line": 29,
+        "text": ".world-spring .spring-home.pigment .welcome-script,.world-spring .spring-home.pigment .spring-motto{color:#865d75}"
+      },
+      {
+        "line": 30,
+        "text": ""
+      },
+      {
+        "line": 31,
+        "text": ".friend-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 18px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:23px;overflow:hidden}"
+      },
+      {
+        "line": 32,
+        "text": ".friend-avatar>img{position:absolute;inset:8px;width:28px;height:28px;object-fit:contain;border-radius:3px}"
+      },
+      {
+        "line": 33,
+        "text": ".friend-avatar>span{line-height:1}"
+      },
+      {
+        "line": 34,
+        "text": ".friend-avatar:has(img.is-loaded)>span{opacity:0}"
+      },
+      {
+        "line": 35,
+        "text": ".world-autumn .friend-card .friend-avatar{display:grid;border-radius:2px}"
+      },
+      {
+        "line": 36,
+        "text": ".article-body img{height:auto;max-width:100%;background:var(--art-back,var(--panel));padding:8px;border:1px solid var(--art-line,var(--line));box-shadow:0 15px 30px -23px var(--art-shadow,var(--ink));border-radius:4px}"
+      },
+      {
+        "line": 37,
+        "text": ".friend-avatar>img{opacity:0}.friend-avatar>img.is-loaded{opacity:1}"
+      },
+      {
+        "line": 38,
+        "text": ".site-shell .winter-entry-ledger>header{display:none}"
+      },
+      {
+        "line": 39,
+        "text": ".site-shell.world-autumn .page-label,.site-shell.world-autumn .filter-row button,.site-shell.world-autumn .friend-number{color:var(--muted)}"
+      },
+      {
+        "line": 40,
+        "text": ""
+      },
+      {
+        "line": 41,
+        "text": ".space-header{justify-content:flex-end}"
+      },
+      {
+        "line": 42,
+        "text": ".quiet-space{position:relative;min-height:calc(100svh - 140px);display:grid;place-items:center;padding:40px 0 80px}"
+      },
+      {
+        "line": 43,
+        "text": ".quiet-space>.artwork{width:min(100%,1000px)}"
+      },
+      {
+        "line": 44,
+        "text": ".space-return{display:flex;align-items:center;gap:12px;position:absolute;bottom:20px;left:0}"
+      },
+      {
+        "line": 45,
+        "text": ".membership-portrait{width:min(900px,90%);margin:25px auto 35px}"
+      },
+      {
+        "line": 46,
+        "text": ".membership-title{display:flex;gap:12px;align-items:center;font-size:28px}"
+      },
+      {
+        "line": 47,
+        "text": ".autumn-article-opening{max-width:1000px;margin:35px auto 20px;mask-image:linear-gradient(#000 85%,transparent)}"
+      },
+      {
+        "line": 48,
+        "text": ".autumn-article-opening .artwork-surface{background:var(--panel);border-radius:2px}"
+      },
+      {
+        "line": 49,
+        "text": ".world-winter .winter-scene{position:relative;height:auto;overflow:hidden;border-radius:12px;background:#1f2746}"
+      },
+      {
+        "line": 50,
+        "text": ".world-winter .winter-scene>img{display:block;width:100%;height:auto;object-fit:contain;opacity:1}"
+      },
+      {
+        "line": 51,
+        "text": ".world-winter .winter-scene>div{position:absolute;left:5%;bottom:5%;color:#fff;text-shadow:0 2px 8px #000,0 0 28px #000}"
+      },
+      {
+        "line": 52,
+        "text": "@media(max-width:760px){.membership-portrait{width:88%;max-width:430px;margin:18px auto}.world-winter .winter-scene h2{font-size:25px}.world-winter .winter-scene p{font-size:10px}.world-winter .winter-scene>div{bottom:3%}.quiet-space{min-height:70svh}}"
+      },
+      {
+        "line": 53,
+        "text": ""
+      }
+    ],
+    "replacement": "/* Shared image treatments and the four approved seasonal directions. */\n.site-shell.world-spring{--paper:#fbf4f6;--panel:#f6e9ee;--ink:#493740;--muted:#886d79;--line:#ddc5cf;--accent:#a45c7d;--accent-soft:#f0dbe5;--radius:14px}\n.site-shell.world-summer{--paper:#eef6f1;--panel:#e0eee7;--ink:#24453d;--muted:#617e73;--line:#c0d8cc;--accent:#39836d;--accent-soft:#d2e8dc;--radius:6px}\n.site-shell.world-autumn{--paper:#0b171c;--panel:#12252b;--ink:#d9e9e7;--muted:#8da9aa;--line:#29454a;--accent:#6dc6ba;--accent-soft:#183a3c;--title:var(--sans);--radius:2px;--shadow:0 16px 45px #030a0d55}\n.site-shell.world-winter{--paper:#eef3f7;--panel:#e2eaf2;--ink:#304555;--muted:#6d8394;--line:#c2d0df;--accent:#668da8;--accent-soft:#dce8f3;--radius:9px}\n.site-shell{background:var(--paper);color:var(--ink);min-height:100svh}\n.site-shell.world-autumn .site-header,.site-shell.world-autumn .site-footer{color:var(--ink);border-color:var(--line)}\n.site-shell.world-autumn:not(.page-home) .site-header{background:var(--paper)}\n.site-shell.world-autumn .page-shell{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 160px;background-position:0 100px}\n.site-shell.world-autumn :is(.panel,.entry-preview,.autumn-reading-page,.knowledge-locked,.knowledge-entries>button,.knowledge-search input,.form-grid input,.form-grid textarea){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:2px}\n.site-shell.world-autumn :is(.knowledge-header p,.knowledge-locked p,.knowledge-directory button,.knowledge-related button){color:var(--muted)}\n.site-shell.world-autumn .page-head h1{font-family:var(--sans);letter-spacing:.025em;font-weight:500}\n.site-shell.world-autumn .entry.active{background:var(--accent-soft)}\n.site-shell.world-autumn .knowledge-directory nav button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}\n.site-shell.world-autumn .site-footer{background:var(--paper)}\n\n.artwork{--art-back:var(--panel);--art-edge:var(--line);--art-line:var(--line);--art-shadow:#10282b;--art-ink:var(--ink);margin:0;min-width:0;color:var(--art-ink)}\n.artwork .artwork-surface{position:relative;isolation:isolate;padding:clamp(5px,.65vw,9px);overflow:hidden;border:1px solid var(--art-line);border-radius:6px;background:var(--art-back);box-shadow:0 14px 35px -22px color-mix(in srgb,var(--art-shadow) 65%,transparent)}\n.artwork .artwork-surface:before{content:\"\";position:absolute;inset:-25px;z-index:-1;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(24px);opacity:.24;transform:scale(1.08)}\n.artwork .artwork-surface img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;opacity:1;border:0;border-radius:2px}\n.artwork figcaption{margin-top:9px;font:11px/1.6 var(--sans);color:var(--muted)}\n.artwork-fade .artwork-surface{padding:0;border:0;box-shadow:none;border-radius:0;mask-image:linear-gradient(#000 75%,transparent);background:none}\n.about-text-only{max-width:720px;padding:20px 0 70px}\n.about-text-only .about-copy{padding:0;background:none;border:0;max-width:650px}\n.about-text-only .about-copy h2{margin:0 0 35px}\n.about-text-only .about-copy p{line-height:2.2}\n.world-spring .spring-home.pigment{background:radial-gradient(ellipse at 70% 30%,#f1dbe8a0,transparent 52%),#fbf2f6;color:#634858}\n.world-spring .spring-home.pigment .spring-function-list a{color:#634858;background:#f7e6ee80;border-color:#b984a34d}\n.world-spring .spring-home.pigment .welcome-script,.world-spring .spring-home.pigment .spring-motto{color:#865d75}\n\n.friend-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 18px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:23px;overflow:hidden}\n.friend-avatar>img{position:absolute;inset:8px;width:28px;height:28px;object-fit:contain;border-radius:3px}\n.friend-avatar>span{line-height:1}\n.friend-avatar:has(img.is-loaded)>span{opacity:0}\n.world-autumn .friend-card .friend-avatar{display:grid;border-radius:2px}\n.article-body img{height:auto;max-width:100%;background:var(--art-back,var(--panel));padding:8px;border:1px solid var(--art-line,var(--line));box-shadow:0 15px 30px -23px var(--art-shadow,var(--ink));border-radius:4px}\n.friend-avatar>img{opacity:0}.friend-avatar>img.is-loaded{opacity:1}\n.site-shell .winter-entry-ledger>header{display:none}\n.site-shell.world-autumn .page-label,.site-shell.world-autumn .filter-row button,.site-shell.world-autumn .friend-number{color:var(--muted)}\n\n/* These five spaces inherit the sampled colours of their own illustration. */\n.site-shell.is-space{--paper:var(--art-back);--panel:var(--art-back);--ink:var(--art-ink);--accent:var(--art-ink);--accent-soft:color-mix(in srgb,var(--art-ink) 12%,var(--art-back));--line:color-mix(in srgb,var(--art-line) 30%,var(--art-back));background:var(--art-back);color:var(--art-ink)}\n.site-shell.is-space .site-header.space-header{justify-content:flex-end;background:transparent;border-color:transparent}\n.site-shell.is-space .page-shell{width:100%;max-width:none;margin:0;padding:0;background-image:none}\n.quiet-space{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--header));display:grid;place-items:center;padding:44px 12px 92px}\n.quiet-space:before{content:\"\";position:absolute;inset:-12%;z-index:-1;pointer-events:none;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(85px);opacity:.18;mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}\n.quiet-space>.artwork{width:min(96vw,1180px)}\n.quiet-space .artwork-surface{padding:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}\n.quiet-space .artwork-surface:before{display:none}\n.quiet-space .artwork-surface img{border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 9%,#000 88%,transparent);mask-composite:intersect}\n.space-return{display:flex;align-items:center;gap:12px;position:absolute;bottom:28px;left:clamp(24px,6vw,80px);color:var(--art-ink)}\n.space-return:focus-visible{outline:2px solid currentColor;outline-offset:8px}\n@media(max-width:760px){.quiet-space{padding-top:24px;padding-bottom:90px}.quiet-space:before{filter:blur(48px)}.quiet-space .artwork-surface img{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 8%,#000 91%,transparent)}}\n\n.membership-portrait{width:min(900px,90%);margin:25px auto 35px}\n.membership-title{display:flex;gap:12px;align-items:center;font-size:28px}\n.autumn-article-opening{max-width:1000px;margin:35px auto 20px;mask-image:linear-gradient(#000 85%,transparent)}\n.autumn-article-opening .artwork-surface{background:var(--panel);border-radius:2px}\n.world-winter .winter-scene{position:relative;height:auto;overflow:hidden;border-radius:12px;background:#1f2746}\n.world-winter .winter-scene>img{display:block;width:100%;height:auto;object-fit:contain;opacity:1}\n.world-winter .winter-scene>div{position:absolute;left:5%;bottom:5%;color:#fff;text-shadow:0 2px 8px #000,0 0 28px #000}\n@media(max-width:760px){.membership-portrait{width:88%;max-width:430px;margin:18px auto}.world-winter .winter-scene h2{font-size:25px}.world-winter .winter-scene p{font-size:10px}.world-winter .winter-scene>div{bottom:3%}}\n"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "filesChecked": 174,
+  "changed": [],
+  "historicalCopyInventoryTime": "2026-11-22T04:34:32.663Z",
+  "differencesFromHistoricalInventory": [
+    "worlds-site/src/Admin.jsx",
+    "worlds-site/src/Homes.jsx",
+    "worlds-site/src/main.jsx",
+    "worlds-site/src/Memberships.jsx",
+    "worlds-site/src/Pages.jsx",
+    "worlds-site/src/SummerAtmosphere.jsx",
+    "worlds-site/server/index.mjs"
+  ]
+}

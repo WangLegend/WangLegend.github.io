@@ -1,0 +1,14 @@
+---
+import Reading from '../../layouts/Reading.astro';
+import {ArticleBody} from '../../components/ArticleBody.mjs';
+import documents from '../../generated/content.json';
+import {pathFor} from '../../site.mjs';
+export function getStaticPaths() {
+  return documents.filter(doc => doc.frontmatter.status === 'published' && doc.documentId.startsWith('posts/')).map(doc => ({params: {slug: doc.documentId.slice(6)}, props: {doc}}));
+}
+const {doc} = Astro.props;
+---
+<Reading title={doc.frontmatter.title} description={doc.frontmatter.description}>
+  <nav><a href={pathFor('')}>← 四个世界</a></nav>
+  <article class="prose"><header class="article-header"><p class="eyebrow">构建记录 / 01</p><h1>{doc.frontmatter.title}</h1><p class="lede">{doc.frontmatter.description}</p><div class="meta"><time>{doc.frontmatter.date}</time></div><ul class="tags">{doc.frontmatter.tags.map(tag => <li>{tag}</li>)}</ul></header><ArticleBody blocks={doc.blocks} /></article>
+</Reading>

@@ -1,0 +1,55 @@
+{
+  "url": "https://gx404.com/",
+  "computed": {
+    "ancestors": [
+      {
+        "blend": "difference",
+        "class": "hero-content",
+        "opacity": "1",
+        "tag": "DIV"
+      },
+      {
+        "blend": "normal",
+        "class": "hero",
+        "opacity": "1",
+        "tag": "MAIN"
+      }
+    ],
+    "styles": [
+      "https://gx404.com/styles.css?v=20261116-restore"
+    ],
+    "title": {
+      "-webkit-text-fill-color": "rgba(0, 0, 0, 0)",
+      "-webkit-text-stroke-width": "0px",
+      "animation": "15s ease-in-out infinite alternate title-shimmer",
+      "background-clip": "text",
+      "background-image": "linear-gradient(115deg, rgba(255, 255, 255, 0.8) 0%, rgb(255, 255, 255) 30%, rgba(150, 220, 255, 0.9) 50%, rgb(255, 255, 255) 70%, rgba(255, 255, 255, 0.8) 100%)",
+      "background-size": "230% 100%",
+      "color": "rgb(238, 245, 248)",
+      "filter": "drop-shadow(rgba(113, 196, 229, 0.1) 0px 0px 34px)",
+      "font-family": "\"Trebuchet MS\", Arial, sans-serif",
+      "font-size": "143.36px",
+      "font-weight": "700",
+      "letter-spacing": "7.8848px",
+      "line-height": "163.43px",
+      "mix-blend-mode": "normal",
+      "text-shadow": "none"
+    }
+  },
+  "mobile": {
+    "blend": "difference",
+    "font": "\"Trebuchet MS\", Arial, sans-serif",
+    "fontSize": "70.2px",
+    "letterSpacing": "1.755px",
+    "lineHeight": "80.028px",
+    "top": "auto",
+    "transform": "matrix(1, 0, 0, 1, 0, -8.44)",
+    "weight": "700"
+  },
+  "rules": [
+    "* { box-sizing: border-box; }",
+    "h1 { margin: 0px; padding-left: 0.055em; font-family: \"Trebuchet MS\", Arial, sans-serif; font-size: clamp(76px, 11.2vw, 168px); font-weight: 700; line-height: 1.14; letter-spacing: 0.055em; color: rgb(238, 245, 248); background: linear-gradient(115deg, rgba(255, 255, 255, 0.8) 0%, rgb(255, 255, 255) 30%, rgba(150, 220, 255, 0.9) 50%, rgb(255, 255, 255) 70%, rgba(255, 255, 255, 0.8) 100%) 0% 0% / 230% 100% text; -webkit-text-fill-color: transparent; filter: drop-shadow(rgba(113, 196, 229, 0.1) 0px 0px 34px); animation: 15s ease-in-out 0s infinite alternate none running title-shimmer; }",
+    "@keyframes title-shimmer { \n  0% { background-position: 0% 50%; }\n  100% { background-position: 100% 50%; }\n}",
+    "h1 { font-size: clamp(66px, 18vw, 108px); letter-spacing: 0.025em; padding-left: 0.025em; }"
+  ]
+}

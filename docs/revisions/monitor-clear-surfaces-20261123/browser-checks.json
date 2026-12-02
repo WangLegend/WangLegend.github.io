@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "background": "rgba(0, 0, 0, 0)",
+    "clientHeight": 1529,
+    "navPadding": "20px",
+    "navWidth": 950,
+    "panelPadding": "20px",
+    "panelWidth": 950,
+    "scrollHeight": 1529,
+    "text": "rgb(241, 245, 251)"
+  },
+  "mobile": {
+    "background": "rgba(0, 0, 0, 0)",
+    "clientHeight": 1612,
+    "navWidth": 337,
+    "panelWidth": 337,
+    "scrollHeight": 1612,
+    "text": "rgb(241, 245, 251)"
+  }
+}

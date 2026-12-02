@@ -1,0 +1,25 @@
+{
+  "sourceImages": 19,
+  "jfif": 11,
+  "siteImages": 14,
+  "sourceAudio": 2,
+  "removedFromSourceButKeptOnSite": [
+    {
+      "world": "春",
+      "original": "【哲风壁纸】jk制服-wink.jpg",
+      "siteFile": "/media/spring/image-1.webp"
+    },
+    {
+      "world": "冬",
+      "original": "【哲风壁纸】人像-冬季-冬日.jpg",
+      "siteFile": "/media/winter/image-2.webp"
+    }
+  ],
+  "movedInSource": [
+    {
+      "original": "【哲风壁纸】jk制服-夏日.jpg",
+      "from": "夏",
+      "to": "春"
+    }
+  ]
+}

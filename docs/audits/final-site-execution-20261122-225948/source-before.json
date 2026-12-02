@@ -1,0 +1,1050 @@
+{
+  "createdAt": "2026-11-22T15:00:33.330Z",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2978,
+      "modifiedAt": "2026-11-21T16:53:32.484Z",
+      "sha256": "56c393460e268e2d1c32478cb97ced886b35162c414530bd5d7488cd7eb78d9a"
+    },
+    {
+      "path": "assets/image-library/manifest.json",
+      "bytes": 8400,
+      "modifiedAt": "2026-11-21T18:10:13.810Z",
+      "sha256": "4fd555724373923d12fe070e45c576ad6c8d7284edc057236369e1e0d139791f"
+    },
+    {
+      "path": "astro.config.mjs",
+      "bytes": 345,
+      "modifiedAt": "2026-11-21T04:31:42.090Z",
+      "sha256": "ff4768d5da51a6ca25e4ec67a824e01facfd02859ef0b2d39d6854fa31d6dad6"
+    },
+    {
+      "path": "compiler/index.mjs",
+      "bytes": 13689,
+      "modifiedAt": "2026-11-21T04:33:57.225Z",
+      "sha256": "9c7763812c68e41f1cf86651021a86af072c3d276a8ed570a78f824fd8586e7f"
+    },
+    {
+      "path": "compiler/schema.mjs",
+      "bytes": 5805,
+      "modifiedAt": "2026-11-21T02:17:20.521Z",
+      "sha256": "1c19507eec1a7c35a143c372413ef08c88b9ca1af883ca711a8cb28a600ab042"
+    },
+    {
+      "path": "content/posts/one-manuscript.md",
+      "bytes": 3279,
+      "modifiedAt": "2026-11-21T18:04:55.196Z",
+      "sha256": "94090cdbe6d8c8274fb667b1894f0bf3809234de037f87b67a7ad53a1e851252"
+    },
+    {
+      "path": "docs/audits/assets-20261122/usage-current.json",
+      "bytes": 10607,
+      "modifiedAt": "2026-11-22T13:23:40.249Z",
+      "sha256": "f0b72b10282bade1c0d0eed0651645fdd75859d5d69ca14ed4aa2b1be0c7c4a7"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-22-final-site-execution.md",
+      "bytes": 36564,
+      "modifiedAt": "2026-11-22T14:36:54.243Z",
+      "sha256": "6975e0a7e4495e0ef65b26f27fbf634727f281f46c2ce742bed70659714df026"
+    },
+    {
+      "path": "docs/个站页面文案总表_20261122.md",
+      "bytes": 272765,
+      "modifiedAt": "2026-11-22T13:32:12.820Z",
+      "sha256": "be7c4407d25df1075d7b357413b980474031e04f89cc4bb60129e9147d94a232"
+    },
+    {
+      "path": "docs/发布与维护.md",
+      "bytes": 7480,
+      "modifiedAt": "2026-11-21T16:53:32.503Z",
+      "sha256": "6669e0bbfb800883d98df2a85410cb2451528b2e148a54e8fb99497e235d6e18"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/package.json",
+      "bytes": 759,
+      "modifiedAt": "2026-11-22T09:57:08.364Z",
+      "sha256": "0cec91315bdbc1e6d66395fd6c38e3bb524ece62d03c8bf5432e36cf5e28dd1a"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/app/dashboard-polish.css",
+      "bytes": 21061,
+      "modifiedAt": "2026-11-22T09:57:08.399Z",
+      "sha256": "7774a4700f6cd633f78b8a5c5307c54ac4efc28df41f58e65f7f4b52f02e186a"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/app/dashboard.tsx",
+      "bytes": 42696,
+      "modifiedAt": "2026-11-22T09:57:08.400Z",
+      "sha256": "00e71b7fa2bb16b4e1860a1fc7ed9aaea2c2ad73e7d7bccbc8c5fda5f61d6ba8"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/app/globals.css",
+      "bytes": 28387,
+      "modifiedAt": "2026-11-22T09:57:08.401Z",
+      "sha256": "4be6a5da3ecb6fdbaf7c82ff4fc4d7bec44b1308f6924d3b5668cd0d981e91c4"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/app/readability.css",
+      "bytes": 4164,
+      "modifiedAt": "2026-11-22T09:57:08.401Z",
+      "sha256": "87ba557ce116baeb505e459af935a97edc9dab5f26f210594670dc387339aa40"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/app/vps-dashboard.css",
+      "bytes": 30813,
+      "modifiedAt": "2026-11-22T09:57:08.402Z",
+      "sha256": "ac7adf9b73a9f00c8c7e214e86ca22fc75c055c98acca156773a639ebae7cedd"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ambient-rain.tsx",
+      "bytes": 4506,
+      "modifiedAt": "2026-11-22T09:57:08.402Z",
+      "sha256": "6af24172c2c8881631ece0af17b08cf16acae5d77dbb183756ed03dbf9753be7"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/backup-dialog.tsx",
+      "bytes": 7433,
+      "modifiedAt": "2026-11-22T09:57:08.403Z",
+      "sha256": "b97c2e747628342fb4b8c18f738055c4792bfedbb5dab6a24f354598e3062e07"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/context-help.tsx",
+      "bytes": 1894,
+      "modifiedAt": "2026-11-22T09:57:08.403Z",
+      "sha256": "b642e219b30f58dd3ae923a9abaf4f90d153c53610f174ecc9e3ae17a723e1e2"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/currency-amount.tsx",
+      "bytes": 597,
+      "modifiedAt": "2026-11-22T09:57:08.403Z",
+      "sha256": "8e97296c088d4ca7e3449a7eede0fa31153118ba6120d165cdf605832f801dce"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/currency-fields.tsx",
+      "bytes": 2813,
+      "modifiedAt": "2026-11-22T09:57:08.404Z",
+      "sha256": "9c58e760cdbd743bfbb1ec411ad29c1979c83ba3e2ca985fe25e374c984e05ad"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/dashboard-overview.tsx",
+      "bytes": 3476,
+      "modifiedAt": "2026-11-22T09:57:08.404Z",
+      "sha256": "61857cf773ecfcbec0e2a1b9edc3f2f9b1b6dbef7396d2fc02e383fb7ec0499c"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/email-reminders.tsx",
+      "bytes": 4934,
+      "modifiedAt": "2026-11-22T09:57:08.405Z",
+      "sha256": "676b3fe1db66d0ab7dd22f2d7639c1326dff1f2ff30bc6729dbd2f1f87ae875c"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/email-settings-form.tsx",
+      "bytes": 8776,
+      "modifiedAt": "2026-11-22T09:57:08.405Z",
+      "sha256": "88da5b7556f75530e4cfae368318593bd78a23736506f84668f461e29751ac4c"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/email-settings.css",
+      "bytes": 2287,
+      "modifiedAt": "2026-11-22T09:57:08.405Z",
+      "sha256": "181c76d813b3cb34a12dabd0802fd2fe0058afaee304ac32eba758420be82d89"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/history-dialog.tsx",
+      "bytes": 10089,
+      "modifiedAt": "2026-11-22T09:57:08.406Z",
+      "sha256": "79d6f4050676c4254893edff5fd347aa169fa6fa0d81ef16f2b1b56e8ca63999"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/login-dialog.tsx",
+      "bytes": 2568,
+      "modifiedAt": "2026-11-22T10:06:38.949Z",
+      "sha256": "59e1a6a28d82e574ee3ddda4e37a512aa84df29dc9a2548c76d5497cca6602b2"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/payment-form.tsx",
+      "bytes": 1762,
+      "modifiedAt": "2026-11-22T09:57:08.407Z",
+      "sha256": "1ca331bd4fde5d47d228a61db915bd7a4ef7611b00fb92b3d97c96477fe1c8e9"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/reconciliation-dialog.tsx",
+      "bytes": 6548,
+      "modifiedAt": "2026-11-22T09:57:08.407Z",
+      "sha256": "ec042d09fde28ebd37d23153a85ad3474545d69fa002b450e493c9163dfef272"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/renewal-dialog.tsx",
+      "bytes": 3003,
+      "modifiedAt": "2026-11-22T09:57:08.408Z",
+      "sha256": "4eb3cb842eb177cfdf87d25edc99ff6f7531464f1be3306c9d9363efe3a2ed90"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/renewal-payment-fields.tsx",
+      "bytes": 3945,
+      "modifiedAt": "2026-11-22T09:57:08.408Z",
+      "sha256": "af8368328b882da79f53ee25cdd72ff435b02bf1194e0fef532e3fbc72bc6e60"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/report-page.tsx",
+      "bytes": 7725,
+      "modifiedAt": "2026-11-22T09:57:08.408Z",
+      "sha256": "11e07be4136b3b60c489d2b1f52b14caa32f1d26a2fad9558c06be4da62b7535"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/service-logo.tsx",
+      "bytes": 1249,
+      "modifiedAt": "2026-11-22T10:06:38.950Z",
+      "sha256": "a7c83439fdb1dbc319e5a921eef9994c13c330ea3277070d5a72943dd4f2502b"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/subscription-card.tsx",
+      "bytes": 3433,
+      "modifiedAt": "2026-11-22T09:57:08.409Z",
+      "sha256": "6c7f5734471f41a628485098cd1f20a630aa064cba52d3b6bb58125f8996b147"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/subscription-row.tsx",
+      "bytes": 1765,
+      "modifiedAt": "2026-11-22T09:57:08.410Z",
+      "sha256": "f28fb57a6b759b479f609bd0e484fe0f3b64c2d42c3661bf89e69b298074393d"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/theme-toggle.tsx",
+      "bytes": 1078,
+      "modifiedAt": "2026-11-22T09:57:08.410Z",
+      "sha256": "856fbe84b8fe688a35ea65e3f80cefb33693b06aa5d894b8e9678297ca0616cd"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/alert-dialog.tsx",
+      "bytes": 5439,
+      "modifiedAt": "2026-11-22T09:57:08.411Z",
+      "sha256": "9a8d950f2b9b4352d5ebb762fb44d5c28c2d353aa29712071973656a8736e311"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/button.tsx",
+      "bytes": 2392,
+      "modifiedAt": "2026-11-22T09:57:08.412Z",
+      "sha256": "cc36af0f8b5019c33cc039fbf03bb952a513072b15b55b53c592b78af3e5f4c4"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/dialog.tsx",
+      "bytes": 4303,
+      "modifiedAt": "2026-11-22T09:57:08.412Z",
+      "sha256": "dce39c6adc47d997bd2567f8b7a72f466b0134715105cd42f9194007b8ecdb14"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/progress.tsx",
+      "bytes": 847,
+      "modifiedAt": "2026-11-22T09:57:08.413Z",
+      "sha256": "6bbcd1bc0e3c9fb116d32b02092238568fc48a8e29650693bf9cac9faabb5374"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/select.tsx",
+      "bytes": 6353,
+      "modifiedAt": "2026-11-22T09:57:08.413Z",
+      "sha256": "0b796a108a4eb5ba52d9ad938b7aea36dc56ae66c703a6d0a23dbc24f96daff3"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/sonner.tsx",
+      "bytes": 1034,
+      "modifiedAt": "2026-11-22T09:57:08.413Z",
+      "sha256": "13ccc9b0fe4248e622f83a1d3b2f0566b72b5e04162d7d0c8db8945ecc71b55f"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/switch.tsx",
+      "bytes": 1408,
+      "modifiedAt": "2026-11-22T09:57:08.470Z",
+      "sha256": "386d4d4deb39f34126f9700fe9bf5393d238485dd94018bba9d154dda84c62ae"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/components/ui/tabs.tsx",
+      "bytes": 3782,
+      "modifiedAt": "2026-11-22T09:57:08.471Z",
+      "sha256": "865d0194331b9b2be36723fa79d3575dc83078b4cb941cafee87cb72fc2cff46"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/lib/api.ts",
+      "bytes": 1494,
+      "modifiedAt": "2026-11-22T09:57:08.473Z",
+      "sha256": "4e1ac0367678a8aab58e88dd7a5f45889947bd5080a4e75500350d9a0835130f"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/lib/dashboard-helpers.ts",
+      "bytes": 3713,
+      "modifiedAt": "2026-11-22T09:57:08.474Z",
+      "sha256": "44dd4b81d01ea7c81ebd2f4e57b9c5fc6ab543ae780d8bf27c4027845944f3fb"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/lib/subscriptions.ts",
+      "bytes": 99,
+      "modifiedAt": "2026-11-22T09:57:08.475Z",
+      "sha256": "569670658f177fa63358faef248eec6e0525abb02df0d43276c08a74996c4c9c"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/lib/utils.ts",
+      "bytes": 177,
+      "modifiedAt": "2026-11-22T09:57:08.476Z",
+      "sha256": "53f3d3d070f0a9082934da25b875f9499855c2b0693868dd28be8c23d8730f68"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/main.tsx",
+      "bytes": 379,
+      "modifiedAt": "2026-11-22T10:20:23.978Z",
+      "sha256": "5eee84784c189186d391b5bf9ec17ef62c004411605f728cded846bfbbe8cc14"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/vendor/shadcn-tailwind-4.13.0.LICENSE.md",
+      "bytes": 1063,
+      "modifiedAt": "2026-11-22T09:57:08.479Z",
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    {
+      "path": "integrations/vip-manager/frontend/src/vendor/shadcn-tailwind-4.13.0.css",
+      "bytes": 16041,
+      "modifiedAt": "2026-11-22T09:57:08.480Z",
+      "sha256": "bc7d83425702955b4cb67cb14ede9d603f9d912376d57a2d81d661094d2a782a"
+    },
+    {
+      "path": "integrations/vip-manager/package.json",
+      "bytes": 803,
+      "modifiedAt": "2026-11-22T09:57:08.485Z",
+      "sha256": "57e4fa56143462f005fa2a394eb705590c206f41cefd51c49aeed055e6b33c86"
+    },
+    {
+      "path": "maintenance/app.js",
+      "bytes": 5587,
+      "modifiedAt": "2026-11-21T18:07:17.352Z",
+      "sha256": "8ed51faa99cb53ba99225f0b46c988149daa7d4aa5488d9443d2907617fd72a2"
+    },
+    {
+      "path": "maintenance/archive.ps1",
+      "bytes": 407,
+      "modifiedAt": "2026-11-21T18:01:28.567Z",
+      "sha256": "734139cbfde521fb2854ea7c32b2f469e3f1237609d8bfb10cd115f7f23c9eb6"
+    },
+    {
+      "path": "maintenance/cli.mjs",
+      "bytes": 4841,
+      "modifiedAt": "2026-11-22T10:08:35.268Z",
+      "sha256": "1a1068543b7c62d4b84121d218e53f7a59d1382157222d03d52b1211e3ea34c1"
+    },
+    {
+      "path": "maintenance/index.html",
+      "bytes": 4029,
+      "modifiedAt": "2026-11-21T17:59:56.908Z",
+      "sha256": "1cbb8d7ad7dff05f813ff98a015bd360e25efe5977d367577808a6c11f08b44f"
+    },
+    {
+      "path": "maintenance/launch.ps1",
+      "bytes": 1029,
+      "modifiedAt": "2026-11-21T18:15:04.182Z",
+      "sha256": "267d54a1f14429c61a03cbe313d8414fe8663a4430286340d14cf8e02713220b"
+    },
+    {
+      "path": "maintenance/package.mjs",
+      "bytes": 4428,
+      "modifiedAt": "2026-11-21T18:15:04.535Z",
+      "sha256": "8714868a8cd7935603e626fb526944c2abf97382a857f8a4cb58aae367719cdf"
+    },
+    {
+      "path": "maintenance/posts.mjs",
+      "bytes": 5457,
+      "modifiedAt": "2026-11-21T17:55:49.643Z",
+      "sha256": "b49c9ac82117d1b4cdb518c2828559c7e651a10476023c6f3fac58243a584623"
+    },
+    {
+      "path": "maintenance/preview.mjs",
+      "bytes": 1954,
+      "modifiedAt": "2026-11-21T18:08:32.336Z",
+      "sha256": "97d6f464e9a469d75d53fee87590e131c47a2ad5daa5194e84f817cfc1c418af"
+    },
+    {
+      "path": "maintenance/server.mjs",
+      "bytes": 12735,
+      "modifiedAt": "2026-11-22T10:07:47.426Z",
+      "sha256": "3899cc86ba5200d71b0bee98837c9f7c97bfd8155c8d79bb50db442f1db0b564"
+    },
+    {
+      "path": "maintenance/style.css",
+      "bytes": 2998,
+      "modifiedAt": "2026-11-21T17:59:57.286Z",
+      "sha256": "81568bf28edf9da451feab16076cbf798e1fa9240aa7974e7933a227ec8aa9e8"
+    },
+    {
+      "path": "maintenance/task-lock.mjs",
+      "bytes": 1046,
+      "modifiedAt": "2026-11-21T18:06:18.042Z",
+      "sha256": "b068f21fdfa33cfcd6d5901cbea220935f934dbf9ee8a683234c1d4e50e0fb1b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1235,
+      "modifiedAt": "2026-11-21T18:08:32.030Z",
+      "sha256": "bbf2fbc345c394c641e914bdf6d7ac1dbccf4c06d11aa2d8018212ea6b6eaa60"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "bytes": 113960,
+      "modifiedAt": "2026-11-20T19:32:27.451Z",
+      "sha256": "0d91648f5d1b52328dc94471c79e5e4e5c76568a7c4be01c1a27927344144f98"
+    },
+    {
+      "path": "publication/knowledge.json",
+      "bytes": 334,
+      "modifiedAt": "2026-11-22T13:32:29.288Z",
+      "sha256": "59130ec09dc42d8d2ac13f1385e79c9a7ee09dcd84bc3d29255efd9052ddc129"
+    },
+    {
+      "path": "publication/public-data.json",
+      "bytes": 2810,
+      "modifiedAt": "2026-11-21T04:31:10.264Z",
+      "sha256": "a07fc677d1f5171d72a3eb62b4cd7da08421ab5b3c645102b0c2d0bf883c0285"
+    },
+    {
+      "path": "publication/subscriptions.json",
+      "bytes": 3,
+      "modifiedAt": "2026-11-22T13:32:29.286Z",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "scripts/astro.mjs",
+      "bytes": 214,
+      "modifiedAt": "2026-11-20T23:19:22.248Z",
+      "sha256": "93df7f51292e3f82853d9e0e8519624716228b15940f619ac4f09cd58edf6308"
+    },
+    {
+      "path": "scripts/audit-page-copy.mjs",
+      "bytes": 18154,
+      "modifiedAt": "2026-11-22T04:34:31.083Z",
+      "sha256": "56e05491a64686f5941332967c02da37a3ab89f1949ba6ec171e66228fdc3cec"
+    },
+    {
+      "path": "scripts/backup-site.mjs",
+      "bytes": 5022,
+      "modifiedAt": "2026-11-21T18:01:28.250Z",
+      "sha256": "451c705409b1cac75614da9b4302baaed24f575f54415aea96c24ff68626fa06"
+    },
+    {
+      "path": "scripts/build-content.mjs",
+      "bytes": 2473,
+      "modifiedAt": "2026-11-21T04:33:57.494Z",
+      "sha256": "0380a55a1c78d7862a94086a335d9c66636b52c7b70fde07b37827559b86a1ee"
+    },
+    {
+      "path": "scripts/build-site.mjs",
+      "bytes": 1312,
+      "modifiedAt": "2026-11-21T04:30:32.821Z",
+      "sha256": "e3f601ba66da5d4b6725d1da881b4a29388a50484cab55fec9e27180ec101420"
+    },
+    {
+      "path": "scripts/build-vip-manager.mjs",
+      "bytes": 1524,
+      "modifiedAt": "2026-11-22T10:20:23.978Z",
+      "sha256": "d56525594d74e1c7350069de30e2e1088feec685a53ea7f22786c99cbdd95858"
+    },
+    {
+      "path": "scripts/check-dist.mjs",
+      "bytes": 6898,
+      "modifiedAt": "2026-11-21T16:45:47.701Z",
+      "sha256": "5c3a52dc8db97ad23d9b16eb8ff60909e4c6c55db6793030af9778b1cc604e74"
+    },
+    {
+      "path": "scripts/dev-site.mjs",
+      "bytes": 1039,
+      "modifiedAt": "2026-11-21T04:30:33.120Z",
+      "sha256": "2e0a27561ca458e816d25d05f70955e8d212dcf5194e1229967c5b906301397b"
+    },
+    {
+      "path": "scripts/open-local-notes.mjs",
+      "bytes": 1717,
+      "modifiedAt": "2026-11-22T10:10:30.237Z",
+      "sha256": "915bed9d5ce3f11ae900023b92f215beaeb6eab6b99a3dd3acdce2e1ef1271a1"
+    },
+    {
+      "path": "scripts/prepare-site.mjs",
+      "bytes": 5490,
+      "modifiedAt": "2026-11-22T10:08:34.926Z",
+      "sha256": "22250f11ebaa0ee37384afc72ee80544cfb5a1993ce1d3c9949158508c11a6c3"
+    },
+    {
+      "path": "scripts/sample-artwork-palettes.py",
+      "bytes": 1529,
+      "modifiedAt": "2026-11-22T13:31:24.970Z",
+      "sha256": "923a202d5fd6c3bc52f8d5308a571170333eeb1ffcc30bb2f920cd66de21543e"
+    },
+    {
+      "path": "scripts/verify-copy-delivery.mjs",
+      "bytes": 2879,
+      "modifiedAt": "2026-11-22T02:34:45.143Z",
+      "sha256": "0c18ddeefcf2a831f6f2307b5d076f60acb5f1764ead14b20fab85948920c493"
+    },
+    {
+      "path": "src/WorldApp.jsx",
+      "bytes": 163,
+      "modifiedAt": "2026-11-21T02:17:56.042Z",
+      "sha256": "874c062fde08229ac7bb1a25135409bb243956da8dd45e3915778f0a2d71a441"
+    },
+    {
+      "path": "src/components/ArticleBody.mjs",
+      "bytes": 3183,
+      "modifiedAt": "2026-11-21T02:17:20.853Z",
+      "sha256": "06e18774838759a0f39f121fd0a47fcf58e2cd1f08cc7c9b7d2d96c493ea1893"
+    },
+    {
+      "path": "src/feed.mjs",
+      "bytes": 825,
+      "modifiedAt": "2026-11-21T02:18:35.257Z",
+      "sha256": "0cd96e301cb566857e1152788cd3ed797cfb3c85e8b4504af8474cff25ee42d6"
+    },
+    {
+      "path": "src/generated/content.json",
+      "bytes": 339927,
+      "modifiedAt": "2026-11-22T13:32:29.276Z",
+      "sha256": "360b7b75269e30ef050d63dc03e0f287a626195957d73cdffbbde1a6db888748"
+    },
+    {
+      "path": "src/generated/site-data.json",
+      "bytes": 268174,
+      "modifiedAt": "2026-11-22T13:32:29.389Z",
+      "sha256": "4f2d5e0dc86da0c861a826a90295c608de16615d64f947f7ad41452242a9e4dd"
+    },
+    {
+      "path": "src/layouts/Reading.astro",
+      "bytes": 710,
+      "modifiedAt": "2026-11-21T02:18:37.624Z",
+      "sha256": "bd26d94505a4569aad9c70a81ba6eae9ef07b3888a3ac2c14aa83b60f917316a"
+    },
+    {
+      "path": "src/layouts/World.astro",
+      "bytes": 2388,
+      "modifiedAt": "2026-11-21T04:31:13.748Z",
+      "sha256": "af8df46b2d3328a017c20dc19ebe6fd25c50ae22a74305ecfe577c17d0fad973"
+    },
+    {
+      "path": "src/pages/404.astro",
+      "bytes": 536,
+      "modifiedAt": "2026-11-21T02:18:37.316Z",
+      "sha256": "97b04a96a05154f1c239a876d1f36f14ad2b616abdf40dfabf1440b5e8cab3b3"
+    },
+    {
+      "path": "src/pages/[...path].astro",
+      "bytes": 1740,
+      "modifiedAt": "2026-11-21T16:20:21.846Z",
+      "sha256": "5c3f000dc4710ca1f18243eca80d297dc024ba3bbf717d7e076bd78631be2e8d"
+    },
+    {
+      "path": "src/pages/content.json.ts",
+      "bytes": 198,
+      "modifiedAt": "2026-11-20T23:17:08.901Z",
+      "sha256": "1fd6ee3dcee91514f8ece00e03ffa74f8e6cb66011a529765ceddd28f1e972fd"
+    },
+    {
+      "path": "src/pages/index.astro",
+      "bytes": 77,
+      "modifiedAt": "2026-11-21T02:17:57.559Z",
+      "sha256": "8b6cc8bb470a3ab95e7041ba1c3954081c3da42f547e9c381174068b93424b49"
+    },
+    {
+      "path": "src/pages/posts/[...slug].astro",
+      "bytes": 973,
+      "modifiedAt": "2026-11-21T02:18:37.953Z",
+      "sha256": "09c14e0c32a882909600c5e48ad3ac805d1fad69ecee20680891f5a390bab992"
+    },
+    {
+      "path": "src/pages/robots.txt.ts",
+      "bytes": 286,
+      "modifiedAt": "2026-11-21T02:18:37.014Z",
+      "sha256": "174bc32ae6df39993053d8ceec4734800fe5a143eacb7ff349610767e6b4617f"
+    },
+    {
+      "path": "src/pages/rss.xml.ts",
+      "bytes": 150,
+      "modifiedAt": "2026-11-21T02:18:35.525Z",
+      "sha256": "b63bd7581643fa64b92e3ef3e95d1520e14719d68a81750b71f0b0ac7bea4039"
+    },
+    {
+      "path": "src/pages/rss/[world].xml.ts",
+      "bytes": 292,
+      "modifiedAt": "2026-11-21T02:18:36.396Z",
+      "sha256": "4cc868169dfb43ff3338d8b91a7f59c5183d5b49e137bd450648d9e730aa19aa"
+    },
+    {
+      "path": "src/pages/sitemap.xml.ts",
+      "bytes": 559,
+      "modifiedAt": "2026-11-21T02:18:36.698Z",
+      "sha256": "adeca8aee7b8d6e1f11e7de29bc6decb2e6c961af404a45540e8376ee6d64cc3"
+    },
+    {
+      "path": "src/site.mjs",
+      "bytes": 723,
+      "modifiedAt": "2026-11-21T02:17:55.746Z",
+      "sha256": "d36220c783e4bd704bdd588b613c7bc150485afb3adad97e148b197854f440dc"
+    },
+    {
+      "path": "src/styles/reading.css",
+      "bytes": 2850,
+      "modifiedAt": "2026-11-20T23:17:09.825Z",
+      "sha256": "b9956b96a503385db1a1e837d3524eb7c42c980813bf2dfc3622c003b338a1c3"
+    },
+    {
+      "path": "tests/artwork-direction.test.mjs",
+      "bytes": 1557,
+      "modifiedAt": "2026-11-22T13:25:41.784Z",
+      "sha256": "84050b8a3d2d3224f96c39534bc586488bab8b3edbb6216306fefd863f19371f"
+    },
+    {
+      "path": "tests/assets-use.test.mjs",
+      "bytes": 1477,
+      "modifiedAt": "2026-11-22T13:23:40.249Z",
+      "sha256": "69f92754b7bb028a8dd127054defa3e7589f610d983feb960d706db9fc4a7e27"
+    },
+    {
+      "path": "tests/compiler-readiness.test.mjs",
+      "bytes": 5464,
+      "modifiedAt": "2026-11-21T16:23:48.462Z",
+      "sha256": "c9c911b4dc347156af8210fadecf19ae3f57311d11e2dbf38495ac7dfc0d8764"
+    },
+    {
+      "path": "tests/compiler.test.mjs",
+      "bytes": 5499,
+      "modifiedAt": "2026-11-20T23:18:48.595Z",
+      "sha256": "7136fd29bdaaff95419ca275900e612827475faa43624a07db7c3ba126d5b970"
+    },
+    {
+      "path": "tests/fixtures/one-manuscript.json",
+      "bytes": 20353,
+      "modifiedAt": "2026-11-21T04:30:04.693Z",
+      "sha256": "a54221bb19eecfb95ee0449beeca2c325acf9b32bff2be2ae51a115aa9431afc"
+    },
+    {
+      "path": "tests/maintenance-server.test.mjs",
+      "bytes": 2346,
+      "modifiedAt": "2026-11-21T18:07:17.965Z",
+      "sha256": "ae58cdfd3cdfd09fffa67e634025a25877d9360d98f0ab58ce570ab301896e0e"
+    },
+    {
+      "path": "tests/maintenance.test.mjs",
+      "bytes": 4777,
+      "modifiedAt": "2026-11-21T18:07:17.665Z",
+      "sha256": "8f15fbdd595a6281d4a96f00595b1a31921e886802456ff064380fd8cbd00c7f"
+    },
+    {
+      "path": "tests/operations.test.mjs",
+      "bytes": 5957,
+      "modifiedAt": "2026-11-21T02:17:30.365Z",
+      "sha256": "0838016b2bab1cff90224f787acad115707912ab3052e467b6de2f487753f446"
+    },
+    {
+      "path": "tests/pipeline.test.mjs",
+      "bytes": 2303,
+      "modifiedAt": "2026-11-21T02:15:57.103Z",
+      "sha256": "956fadb82f609c7828e3630de6421d5b4d6fa88173559e52af1ba9805aed590c"
+    },
+    {
+      "path": "tests/publication.test.mjs",
+      "bytes": 4075,
+      "modifiedAt": "2026-11-21T16:52:17.778Z",
+      "sha256": "f35a7ea93073788442222ca5da20bfc1d3a449fd9009e7503812be84578d0acb"
+    },
+    {
+      "path": "worlds-site/content/autumn/site-guide-en.md",
+      "bytes": 1842,
+      "modifiedAt": "2026-11-20T18:09:01.700Z",
+      "sha256": "597f6e21bda6e8921781d8b52be075327f563c7b7b9b52f31b2719e340a2c7fb"
+    },
+    {
+      "path": "worlds-site/content/autumn/site-guide.md",
+      "bytes": 1981,
+      "modifiedAt": "2026-11-22T13:20:42.812Z",
+      "sha256": "baf3c4d12f7f63d4730e6e4c70e1a2a465767d4e33da4faf2754e820d9df7fed"
+    },
+    {
+      "path": "worlds-site/content/autumn/tailscale-deskflow-global-proxy.md",
+      "bytes": 48530,
+      "modifiedAt": "2026-11-21T15:32:18.135Z",
+      "sha256": "56340c42a4bc7045b038a4258315274b622ad21d648091680697a17ec059b24e"
+    },
+    {
+      "path": "worlds-site/content/spring/site-guide-en.md",
+      "bytes": 1812,
+      "modifiedAt": "2026-11-20T18:09:01.695Z",
+      "sha256": "67f04e0c2ec8fb33090bc5e2bdd9f50f8ae238fa93c31f5d83bec6fb81c3a365"
+    },
+    {
+      "path": "worlds-site/content/spring/site-guide.md",
+      "bytes": 1950,
+      "modifiedAt": "2026-11-22T13:20:42.805Z",
+      "sha256": "b83199af99fe23e678adefd27eb394ffac616e024f3ed871b8d82667fbfd48c5"
+    },
+    {
+      "path": "worlds-site/content/summer/site-guide-en.md",
+      "bytes": 1812,
+      "modifiedAt": "2026-11-20T18:09:01.698Z",
+      "sha256": "d8eadb587bb7ff2d4adc4a01ddc01368d8f67ec8b2631c62bdd6fd4ced122191"
+    },
+    {
+      "path": "worlds-site/content/summer/site-guide.md",
+      "bytes": 1950,
+      "modifiedAt": "2026-11-22T13:20:42.808Z",
+      "sha256": "928addefeb801cb01684cc93a31c4689694570468e285af49b6b8a946790d880"
+    },
+    {
+      "path": "worlds-site/content/winter/site-guide-en.md",
+      "bytes": 1808,
+      "modifiedAt": "2026-11-20T18:09:01.703Z",
+      "sha256": "7878167cfbc22f433844715191b070f208762b46b5991dea3c825153ff786b86"
+    },
+    {
+      "path": "worlds-site/content/winter/site-guide.md",
+      "bytes": 1929,
+      "modifiedAt": "2026-11-22T13:20:42.816Z",
+      "sha256": "cddc1dcb105a008ec0b2fa8436aa36fec9398426b41a49b7006d39511dd25231"
+    },
+    {
+      "path": "worlds-site/package.json",
+      "bytes": 737,
+      "modifiedAt": "2026-11-21T00:32:25.403Z",
+      "sha256": "e8e0b68cbb01ab8a6c194f49331c0102a49b9b3e18bec2c0352c8a1df60a3df7"
+    },
+    {
+      "path": "worlds-site/pnpm-lock.yaml",
+      "bytes": 19325,
+      "modifiedAt": "2026-11-20T16:25:46.037Z",
+      "sha256": "ebedfb0724a0c3656d9bd11891dbe8b56591d84bb5f4c825c7a183a4ed82c9f7"
+    },
+    {
+      "path": "worlds-site/public/media.json",
+      "bytes": 9588,
+      "modifiedAt": "2026-11-22T13:32:12.784Z",
+      "sha256": "594005cc3e6a4817a6ae847b497ff04d9852aac063a6258d0fec17d4af5d92bf"
+    },
+    {
+      "path": "worlds-site/server/app.mjs",
+      "bytes": 467,
+      "modifiedAt": "2026-11-21T00:32:25.979Z",
+      "sha256": "9d9d0b166221eb163ca0caddc690e3d6ccf3a1e39f64015a76a76e12c590d192"
+    },
+    {
+      "path": "worlds-site/server/index.mjs",
+      "bytes": 25909,
+      "modifiedAt": "2026-11-22T10:10:29.933Z",
+      "sha256": "f87076bf007a56ef0218bc645059c7f82f706d28067ec9d2486962a061a90f29"
+    },
+    {
+      "path": "worlds-site/server/knowledge.mjs",
+      "bytes": 3352,
+      "modifiedAt": "2026-11-21T00:26:52.556Z",
+      "sha256": "b457149fa8a2e7246ef74e1f136bd135079b0453b0983062ff0dad9a61391589"
+    },
+    {
+      "path": "worlds-site/server/vip-manager.mjs",
+      "bytes": 3334,
+      "modifiedAt": "2026-11-22T10:10:29.625Z",
+      "sha256": "d7f8eb20f25c747ee24d7055b3a07f7faec90a71f9794c1a8ca739062275b4c4"
+    },
+    {
+      "path": "worlds-site/src/Admin.jsx",
+      "bytes": 34366,
+      "modifiedAt": "2026-11-22T10:06:38.952Z",
+      "sha256": "afb7462dfdc28c8dda7cbca37c04b7219b9a0867ffa54cf9735cbe4111ea585a"
+    },
+    {
+      "path": "worlds-site/src/App.jsx",
+      "bytes": 5840,
+      "modifiedAt": "2026-11-21T18:12:45.414Z",
+      "sha256": "1d0d24c2dc72538780eafd1d1eef77d8eeb6be9cd085e3793de11bcbf0de63a8"
+    },
+    {
+      "path": "worlds-site/src/Artwork.jsx",
+      "bytes": 803,
+      "modifiedAt": "2026-11-22T13:19:53.945Z",
+      "sha256": "8b2678df59509360bd05a154521877d0342f8444990d81fe3eb1e07aa2cefe7c"
+    },
+    {
+      "path": "worlds-site/src/AutumnFilm.jsx",
+      "bytes": 7119,
+      "modifiedAt": "2026-11-21T04:31:10.223Z",
+      "sha256": "31807a571f5cf80f1b596d81f6ca9445d5a9776166db9a1d071d39e1fc589917"
+    },
+    {
+      "path": "worlds-site/src/AutumnMoments.jsx",
+      "bytes": 898,
+      "modifiedAt": "2026-11-22T04:29:05.809Z",
+      "sha256": "7272027fc766cd8485e56270c9cb6cc55119ed9d5354b9ce7322b37244c253aa"
+    },
+    {
+      "path": "worlds-site/src/AutumnSecret.jsx",
+      "bytes": 3472,
+      "modifiedAt": "2026-11-21T18:14:58.125Z",
+      "sha256": "bba4ad2754a8762862bf8e90544c0ae4733db1a6418b688ea42e70c5a3a42fe4"
+    },
+    {
+      "path": "worlds-site/src/Homes.jsx",
+      "bytes": 12896,
+      "modifiedAt": "2026-11-22T13:24:06.354Z",
+      "sha256": "6a343cfb7ffd9c00611358802882ada67db78c97a3977319b67f18baf45544d3"
+    },
+    {
+      "path": "worlds-site/src/Knowledge.jsx",
+      "bytes": 10448,
+      "modifiedAt": "2026-11-21T16:44:13.641Z",
+      "sha256": "5cdbde31efb0b7a4eb929a44078c1ac4174b0e015b5bba509b140b699eb38e66"
+    },
+    {
+      "path": "worlds-site/src/KnowledgeArtwork.jsx",
+      "bytes": 571,
+      "modifiedAt": "2026-11-21T04:31:10.224Z",
+      "sha256": "22f5645c25fd749e88f252834c28d3fcc9e7a9f79ebde1a8f7ab7dc4c004da9e"
+    },
+    {
+      "path": "worlds-site/src/Memberships.jsx",
+      "bytes": 714,
+      "modifiedAt": "2026-11-22T10:15:27.333Z",
+      "sha256": "5a38c26442a4b83de3a0b30d364b7158161ed1d03a6d742838d7f55ce19686db"
+    },
+    {
+      "path": "worlds-site/src/Pages.jsx",
+      "bytes": 49072,
+      "modifiedAt": "2026-11-22T13:31:24.971Z",
+      "sha256": "e28cac79c88a200cca6e842b7a302a504725880f3d50ecd6608fd5128a2dbfa0"
+    },
+    {
+      "path": "worlds-site/src/SpringReminders.jsx",
+      "bytes": 1094,
+      "modifiedAt": "2026-11-21T16:44:12.614Z",
+      "sha256": "84e3facf918fdff5d8a56bef4a2e975d21a900447298ceab94392b207c74fa74"
+    },
+    {
+      "path": "worlds-site/src/SummerAtmosphere.jsx",
+      "bytes": 2678,
+      "modifiedAt": "2026-11-22T13:20:42.775Z",
+      "sha256": "e7b233eb514936318c5f4244dad098704ddf23decc997c3bad179d621d45c17d"
+    },
+    {
+      "path": "worlds-site/src/adminDrafts.mjs",
+      "bytes": 1066,
+      "modifiedAt": "2026-11-20T18:06:26.546Z",
+      "sha256": "9b4cc5842a33ca206530a15ba32d7ba2dd644c5abc0bfb3d74b694761d0cc3ec"
+    },
+    {
+      "path": "worlds-site/src/artwork-direction.css",
+      "bytes": 10011,
+      "modifiedAt": "2026-11-22T13:28:35.833Z",
+      "sha256": "003077b30beefd70fb5d571fbc5fc402a5e99b31f79ed96655b49f4668888e8d"
+    },
+    {
+      "path": "worlds-site/src/artwork-palettes.json",
+      "bytes": 6834,
+      "modifiedAt": "2026-11-22T13:19:58.171Z",
+      "sha256": "e11d7d71adb7f23970ee0f0dbb5c01e74497f0e537a92c7e1058e8a9dc78738b"
+    },
+    {
+      "path": "worlds-site/src/autumn-moments.css",
+      "bytes": 1100,
+      "modifiedAt": "2026-11-22T04:29:06.178Z",
+      "sha256": "b5988b8530c4d7dc3b3eff9d0518a358569be9cb81849bbec179af87582466f1"
+    },
+    {
+      "path": "worlds-site/src/autumn-secret.css",
+      "bytes": 2948,
+      "modifiedAt": "2026-11-21T18:14:58.134Z",
+      "sha256": "983eac3bbeb21ca045ac5acc6585e74fb715724a56bab270165e88f8296d159d"
+    },
+    {
+      "path": "worlds-site/src/autumn-spectrum.css",
+      "bytes": 6328,
+      "modifiedAt": "2026-11-21T01:17:20.231Z",
+      "sha256": "a1607a007e7bee40cc71b57dba1b8fee15d61f04658b206f29f5b64aaab9e2ac"
+    },
+    {
+      "path": "worlds-site/src/design-refinements.css",
+      "bytes": 7325,
+      "modifiedAt": "2026-11-22T10:15:27.661Z",
+      "sha256": "29f7497a1e63a4baeeb9b80b09eac8437ce3736ef959317b5dfdc5b055cae5d0"
+    },
+    {
+      "path": "worlds-site/src/designPolicy.mjs",
+      "bytes": 565,
+      "modifiedAt": "2026-11-21T17:41:59.516Z",
+      "sha256": "1a4166d7aae2d364d39833f7c097ffbf1947b1fbbc760ce625f4e7dfba804385"
+    },
+    {
+      "path": "worlds-site/src/domain.mjs",
+      "bytes": 2131,
+      "modifiedAt": "2026-11-21T16:44:13.639Z",
+      "sha256": "33d67eca3f719fc339a56e7d4ae9fabb0b185a76f572b4ce9f7f7ead093431f7"
+    },
+    {
+      "path": "worlds-site/src/effects/Effects.jsx",
+      "bytes": 5611,
+      "modifiedAt": "2026-11-20T18:41:34.869Z",
+      "sha256": "6d53032d0c796d4d34fd9b0dbdfd7eba8314fd58132da76d6f4bfc60655d2e26"
+    },
+    {
+      "path": "worlds-site/src/effects/autumnExposure.mjs",
+      "bytes": 487,
+      "modifiedAt": "2026-11-21T00:50:16.685Z",
+      "sha256": "e82c5cbd977b87ab4c464dc16b4aa539112d9d2e0d4e1f6c6d4abac32d5373c9"
+    },
+    {
+      "path": "worlds-site/src/effects/fluid.js",
+      "bytes": 48216,
+      "modifiedAt": "2026-11-21T02:17:07.248Z",
+      "sha256": "ad8f813ab2098460557eeaefb59b8d69dc914ad5be8aea7c738362def81a4fc7"
+    },
+    {
+      "path": "worlds-site/src/effects/scrollFlip.mjs",
+      "bytes": 198,
+      "modifiedAt": "2026-11-20T18:39:52.968Z",
+      "sha256": "ffd6844b1f3539c9afa7cc1e5b6dd2207d57e7ff21bd5158824cb3fa6340976c"
+    },
+    {
+      "path": "worlds-site/src/knowledge-atmosphere.css",
+      "bytes": 4599,
+      "modifiedAt": "2026-11-21T00:42:25.085Z",
+      "sha256": "4d9421e3e667f2ec0b75e0f9be339c815ad5443e8d6314efb83195cc21c7818e"
+    },
+    {
+      "path": "worlds-site/src/knowledge.css",
+      "bytes": 4612,
+      "modifiedAt": "2026-11-21T00:42:25.084Z",
+      "sha256": "b315c28278d6cbbad2d1a785f4f063017be4216be3dea42cfac176f12362359f"
+    },
+    {
+      "path": "worlds-site/src/main.jsx",
+      "bytes": 217,
+      "modifiedAt": "2026-11-22T13:20:42.775Z",
+      "sha256": "e788539cabf42d3b952e7fd85a3fba6222ecdc6b127bd46ac449dedce1840f87"
+    },
+    {
+      "path": "worlds-site/src/pages.css",
+      "bytes": 44063,
+      "modifiedAt": "2026-11-20T18:17:19.948Z",
+      "sha256": "5c47b87b46048eb91d5ca82fd47a512902be7ce9d93417c1dd658f5608fbf9fd"
+    },
+    {
+      "path": "worlds-site/src/static.mjs",
+      "bytes": 4363,
+      "modifiedAt": "2026-11-21T16:44:13.639Z",
+      "sha256": "8e750aa660db07d5c321e9044a18b9230eb96aa421bef4be63181b917bd6afb8"
+    },
+    {
+      "path": "worlds-site/src/storage.mjs",
+      "bytes": 594,
+      "modifiedAt": "2026-11-20T17:58:29.688Z",
+      "sha256": "4345fad58cc28bbc2477d8a3f28bb6c336fa3b8aa5014315ccb94c045aba2f61"
+    },
+    {
+      "path": "worlds-site/src/style.css",
+      "bytes": 39873,
+      "modifiedAt": "2026-11-20T18:43:21.529Z",
+      "sha256": "3f48bab1ffb9748fc0606ac8747c2d39aeeb042986bfa38449984d51e020864a"
+    },
+    {
+      "path": "worlds-site/src/subscriptionPolicy.mjs",
+      "bytes": 983,
+      "modifiedAt": "2026-11-21T16:44:12.051Z",
+      "sha256": "b17535d563dd37686d834f97325c8cdccc9d654934a7389105845a791704a73d"
+    },
+    {
+      "path": "worlds-site/src/summer-atmosphere.css",
+      "bytes": 6875,
+      "modifiedAt": "2026-11-22T04:31:42.545Z",
+      "sha256": "4cfa4e7d710e77b3afcf06146af99f3c5308b41a0222ae927e65b686986dc808"
+    },
+    {
+      "path": "worlds-site/src/ui.jsx",
+      "bytes": 11511,
+      "modifiedAt": "2026-11-21T18:12:45.415Z",
+      "sha256": "2fd42c3d332220ef03f2cc720357f381f7c804c39fb15e1b30f2644fa2e40b4e"
+    },
+    {
+      "path": "worlds-site/tests/autumn-exposure.test.mjs",
+      "bytes": 1103,
+      "modifiedAt": "2026-11-21T00:48:37.453Z",
+      "sha256": "7d2e3d44ffb611d30e73fc5ba29e239c3a0d28a2480b1bfe47f5c56fa09f526a"
+    },
+    {
+      "path": "worlds-site/tests/confirmed-rules.test.mjs",
+      "bytes": 1753,
+      "modifiedAt": "2026-11-21T16:42:37.552Z",
+      "sha256": "8d87b30daec6896956064f7a8b61742750de95f0ddfd86205d767fdfaeef1a1b"
+    },
+    {
+      "path": "worlds-site/tests/design-routes.test.mjs",
+      "bytes": 472,
+      "modifiedAt": "2026-11-21T16:19:49.611Z",
+      "sha256": "f12bf4291c71cc244bfdc075a93712de7a910da7ceecb490e9507b2bf0975526"
+    },
+    {
+      "path": "worlds-site/tests/domain.test.mjs",
+      "bytes": 1895,
+      "modifiedAt": "2026-11-20T17:56:17.587Z",
+      "sha256": "97ca1945c2af5d4e4177ff37a6b192da41a969f93ef83679d522e53c06546fb5"
+    },
+    {
+      "path": "worlds-site/tests/drafts.test.mjs",
+      "bytes": 1745,
+      "modifiedAt": "2026-11-20T18:15:02.505Z",
+      "sha256": "57ffd110282e6288763aef0c4c97213c0768c910024b9678f68b3af276cef58a"
+    },
+    {
+      "path": "worlds-site/tests/gallery-room.test.mjs",
+      "bytes": 479,
+      "modifiedAt": "2026-11-21T17:41:59.005Z",
+      "sha256": "a246e8b57c4b5efe0f766d9c77f0258bd00a83f4bf1270f0aa2bfe3dcb355c3b"
+    },
+    {
+      "path": "worlds-site/tests/scrollFlip.test.mjs",
+      "bytes": 924,
+      "modifiedAt": "2026-11-20T18:39:53.268Z",
+      "sha256": "1a3011ecdd47a2d84bbaab8e534e8c5bfe534173bb38ba6f9555ada790b0688d"
+    },
+    {
+      "path": "worlds-site/tests/server.test.mjs",
+      "bytes": 15600,
+      "modifiedAt": "2026-11-21T16:42:37.554Z",
+      "sha256": "9178f9d75000afa680e7f817b5bdb38ddfa451b9b85e7d05270ca06a6163faf0"
+    },
+    {
+      "path": "worlds-site/tests/static-adapter.test.mjs",
+      "bytes": 3286,
+      "modifiedAt": "2026-11-21T16:45:43.777Z",
+      "sha256": "14769b63390762412d96d2b7d5c65d2fed850298f9d54e823c5f05cd1d2f35c8"
+    },
+    {
+      "path": "worlds-site/tests/storage.test.mjs",
+      "bytes": 763,
+      "modifiedAt": "2026-11-20T18:08:52.447Z",
+      "sha256": "4992d83f752b0d9af737a669fc6bf713c42a37b87444cd2163217077d180dc1a"
+    },
+    {
+      "path": "worlds-site/tests/vip-integration.test.mjs",
+      "bytes": 3756,
+      "modifiedAt": "2026-11-22T10:20:23.979Z",
+      "sha256": "4b5f7404814b0afb3c8f4037f355177c777acf9635d7622cb4efd971e045ddc3"
+    },
+    {
+      "path": "worlds-site/tests/world-functions.test.mjs",
+      "bytes": 2457,
+      "modifiedAt": "2026-11-21T00:32:52.284Z",
+      "sha256": "389bf68e5fd3c3830e1e9db257986f6036ace3a43039561ff6ec796642451b6c"
+    },
+    {
+      "path": "worlds-site/vite.config.js",
+      "bytes": 306,
+      "modifiedAt": "2026-11-21T00:38:50.245Z",
+      "sha256": "51af5ecdf22d2f1a034b399e997eafc40eb8d92d3c578a615ff7cef59aef8abc"
+    },
+    {
+      "path": "从这里开始.md",
+      "bytes": 10960,
+      "modifiedAt": "2026-11-22T10:21:42.115Z",
+      "sha256": "261947e3cef99b5fc4a0c15f9706a722293c342be7438ada9384f4036dc8f5d5"
+    }
+  ],
+  "missing": []
+}

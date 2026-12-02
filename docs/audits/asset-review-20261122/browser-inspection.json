@@ -1,0 +1,411 @@
+{
+  "checkedAt": "2026-11-22T03:26:16.231Z",
+  "gallery": {
+    "desktop": {
+      "travel": [
+        {
+          "alt": "香港街头",
+          "coverSourceRetained": 93,
+          "height": 366,
+          "loaded": true,
+          "position": "field-piece field-piece-0",
+          "src": "/media/summer/collections/travel/5adc3d8c1002ff6b.webp",
+          "width": 556
+        },
+        {
+          "alt": "樱花树下",
+          "coverSourceRetained": 99,
+          "height": 203,
+          "loaded": true,
+          "position": "field-piece field-piece-1",
+          "src": "/media/summer/collections/travel/bdea6ad3f4e0de27.webp",
+          "width": 338
+        },
+        {
+          "alt": "湖边亭子",
+          "coverSourceRetained": 90,
+          "height": 330,
+          "loaded": true,
+          "position": "field-piece field-piece-2",
+          "src": "/media/summer/collections/travel/ae86250218ad1b75.webp",
+          "width": 515
+        },
+        {
+          "alt": "车站走廊",
+          "coverSourceRetained": 87,
+          "height": 302,
+          "loaded": true,
+          "position": "field-piece field-piece-3",
+          "src": "/media/summer/collections/travel/ac05e4c0760e41dc.webp",
+          "width": 424
+        },
+        {
+          "alt": "雪地",
+          "coverSourceRetained": 90,
+          "height": 295,
+          "loaded": true,
+          "position": "field-piece field-piece-4",
+          "src": "/media/summer/collections/travel/adc183049e70f7c6.webp",
+          "width": 452
+        }
+      ],
+      "silver": [
+        {
+          "alt": "白玫瑰",
+          "coverSourceRetained": 93,
+          "height": 366,
+          "loaded": true,
+          "position": "field-piece field-piece-0",
+          "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp",
+          "width": 556
+        },
+        {
+          "alt": "流光之间",
+          "coverSourceRetained": 99,
+          "height": 203,
+          "loaded": true,
+          "position": "field-piece field-piece-1",
+          "src": "/media/summer/collections/silver/d4c03733694182b3.webp",
+          "width": 338
+        },
+        {
+          "alt": "水下图",
+          "coverSourceRetained": 98,
+          "height": 330,
+          "loaded": true,
+          "position": "field-piece field-piece-2",
+          "src": "/media/summer/collections/silver/9c0150a691eb092f.webp",
+          "width": 515
+        },
+        {
+          "alt": "水中特写",
+          "coverSourceRetained": 87,
+          "height": 302,
+          "loaded": true,
+          "position": "field-piece field-piece-3",
+          "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp",
+          "width": 424
+        },
+        {
+          "alt": "海边白裙",
+          "coverSourceRetained": 96,
+          "height": 295,
+          "loaded": true,
+          "position": "field-piece field-piece-4",
+          "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp",
+          "width": 452
+        },
+        {
+          "alt": "钢琴图",
+          "coverSourceRetained": 93,
+          "height": 173,
+          "loaded": true,
+          "position": "field-piece field-piece-5",
+          "src": "/media/summer/collections/silver/f529234ab38e1333.webp",
+          "width": 271
+        }
+      ]
+    },
+    "mobile": {
+      "silver": [
+        {
+          "alt": "白玫瑰",
+          "box": {
+            "bottom": 378.3227844238281,
+            "height": 226.86715698242188,
+            "left": -286.36566162109375,
+            "right": 58.092926025390625,
+            "top": 151.45562744140625,
+            "width": 344.4585876464844,
+            "x": -286.36566162109375,
+            "y": 151.45562744140625
+          },
+          "objectFit": "cover",
+          "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp",
+          "viewportOverlapFraction": 17
+        },
+        {
+          "alt": "流光之间",
+          "box": {
+            "bottom": 54.4461669921875,
+            "height": 126.09909057617188,
+            "left": -68.80135345458984,
+            "right": 140.64347076416016,
+            "top": -71.65292358398438,
+            "width": 209.44482421875,
+            "x": -68.80135345458984,
+            "y": -71.65292358398438
+          },
+          "objectFit": "cover",
+          "src": "/media/summer/collections/silver/d4c03733694182b3.webp",
+          "viewportOverlapFraction": 29
+        },
+        {
+          "alt": "水下图",
+          "box": {
+            "bottom": 244.58865356445312,
+            "height": 204.76242065429688,
+            "left": 77.74671173095703,
+            "right": 397.3383865356446,
+            "top": 39.82623291015625,
+            "width": 319.5916748046875,
+            "x": 77.74671173095703,
+            "y": 39.82623291015625
+          },
+          "objectFit": "cover",
+          "src": "/media/summer/collections/silver/9c0150a691eb092f.webp",
+          "viewportOverlapFraction": 93
+        },
+        {
+          "alt": "水中特写",
+          "box": {
+            "bottom": 35.78007507324219,
+            "height": 187.15150451660156,
+            "left": 307.9932861328125,
+            "right": 571.0067138671875,
+            "top": -151.37142944335938,
+            "width": 263.013427734375,
+            "x": 307.9932861328125,
+            "y": -151.37142944335938
+          },
+          "objectFit": "cover",
+          "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp",
+          "viewportOverlapFraction": 5
+        },
+        {
+          "alt": "海边白裙",
+          "box": {
+            "bottom": 559.3409423828125,
+            "height": 183.19351196289065,
+            "left": 367.59478759765625,
+            "right": 648.1494140625,
+            "top": 376.1474304199219,
+            "width": 280.55462646484375,
+            "x": 367.59478759765625,
+            "y": 376.1474304199219
+          },
+          "objectFit": "cover",
+          "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp",
+          "viewportOverlapFraction": 3
+        },
+        {
+          "alt": "钢琴图",
+          "box": {
+            "bottom": 521.2858276367188,
+            "height": 107.3348388671875,
+            "left": 76.19721984863281,
+            "right": 244.3898162841797,
+            "top": 413.9509887695313,
+            "width": 168.19259643554688,
+            "x": 76.19721984863281,
+            "y": 413.9509887695313
+          },
+          "objectFit": "cover",
+          "src": "/media/summer/collections/silver/f529234ab38e1333.webp",
+          "viewportOverlapFraction": 100
+        }
+      ]
+    }
+  },
+  "artwork": [
+    {
+      "route": "/spring/about",
+      "images": [
+        {
+          "alt": "未闻花名的世界配图",
+          "fit": "cover",
+          "frame": [
+            332,
+            415
+          ],
+          "natural": [
+            2560,
+            1440
+          ],
+          "position": "60% 50%",
+          "src": "/media/spring/library/74070895c33aa6bc.webp"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "route": "/spring/memberships",
+      "images": [
+        {
+          "alt": "月夜花枝",
+          "fit": "cover",
+          "frame": [
+            917,
+            255
+          ],
+          "natural": [
+            2560,
+            1707
+          ],
+          "position": "50% 50%",
+          "src": "/media/spring/library/5354a95c73112922.webp"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "route": "/autumn/about",
+      "images": [
+        {
+          "alt": "只有我不存在的城市的世界配图",
+          "fit": "cover",
+          "frame": [
+            647,
+            294
+          ],
+          "natural": [
+            2400,
+            1500
+          ],
+          "position": "50% 55%",
+          "src": "/media/autumn/image-1.webp"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "route": "/autumn/projects",
+      "images": [
+        {
+          "alt": "【哲风壁纸】HH-伦敦-伦敦地标",
+          "fit": "cover",
+          "frame": [
+            917,
+            300
+          ],
+          "natural": [
+            2400,
+            1500
+          ],
+          "position": "50% 50%",
+          "src": "/media/autumn/image-2.webp"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "route": "/autumn/articles",
+      "images": [],
+      "backgrounds": [
+        "linear-gradient(rgba(21, 33, 44, 0.2), rgba(21, 33, 44, 0.69)), url(\"http://localhost:4313/media/autumn/image-3.webp\")"
+      ]
+    },
+    {
+      "route": "/winter/archive",
+      "images": [
+        {
+          "alt": "列车窗边",
+          "fit": "cover",
+          "frame": [
+            917,
+            300
+          ],
+          "natural": [
+            2560,
+            1420
+          ],
+          "position": "50% 50%",
+          "src": "/media/winter/library/83a83f6e12e3c729.webp"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "route": "/winter/guestbook",
+      "images": [
+        {
+          "alt": "【哲风壁纸】冬季-居民区-木屋",
+          "fit": "cover",
+          "frame": [
+            917,
+            300
+          ],
+          "natural": [
+            2400,
+            1676
+          ],
+          "position": "50% 50%",
+          "src": "/media/winter/image-4.webp"
+        }
+      ],
+      "backgrounds": []
+    },
+    {
+      "route": "/winter/notes",
+      "images": [
+        {
+          "alt": "【哲风壁纸】卡通-小木屋-手绘",
+          "fit": "cover",
+          "frame": [
+            917,
+            300
+          ],
+          "natural": [
+            2400,
+            1799
+          ],
+          "position": "50% 50%",
+          "src": "/media/winter/image-5.webp"
+        }
+      ],
+      "backgrounds": []
+    }
+  ],
+  "secret": [
+    {
+      "alt": "藏起来的片刻 1",
+      "fit": "contain",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/62820a3218ea767d.webp"
+    },
+    {
+      "alt": "藏起来的片刻 2",
+      "fit": "contain",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/7438b6e9768c4b2f.webp"
+    },
+    {
+      "alt": "藏起来的片刻 3",
+      "fit": "contain",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/153fc0b64be1a3d3.webp"
+    },
+    {
+      "alt": "藏起来的片刻 4",
+      "fit": "contain",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/c3c7e8944c048b58.webp"
+    },
+    {
+      "alt": "藏起来的片刻 5",
+      "fit": "contain",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/64203fecf47d8375.webp"
+    },
+    {
+      "alt": "藏起来的片刻 6",
+      "fit": "contain",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/62820a3218ea767d.webp"
+    }
+  ],
+  "summerOpening": {
+    "background": "url(\"http://localhost:4313/media/summer/opening/0d18f7a3628b06fb.webp\")",
+    "fit": "cover"
+  },
+  "summerReverse": {
+    "fit": "contain",
+    "loaded": true,
+    "src": "/media/summer/opening/873533860658922f.webp"
+  },
+  "notes": [
+    "Mobile geometry is viewport/ancestor rectangle overlap, not occlusion or source-area measurement.",
+    "Desktop hit-testing is not used as visibility evidence because pointer-events and transformed layers make it unreliable.",
+    "Source crop retention is derived from measured natural/frame aspect ratios, independently of screenshot judgment."
+  ]
+}

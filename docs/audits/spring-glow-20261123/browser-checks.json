@@ -1,0 +1,79 @@
+{
+  "states": [
+    {
+      "port": 4313,
+      "animation": "none",
+      "buttons": [
+        "静止画面"
+      ],
+      "canvas": [
+        1280,
+        800
+      ],
+      "fallback": false,
+      "mode": "spring-home glow  ",
+      "overflow": false,
+      "styleChoosers": 0,
+      "titleFill": "rgba(0, 0, 0, 0)",
+      "titleStroke": "rgba(185, 217, 229, 0.24)",
+      "width": 1280
+    },
+    {
+      "port": 4321,
+      "animation": "none",
+      "buttons": [
+        "静止画面"
+      ],
+      "canvas": [
+        1280,
+        800
+      ],
+      "fallback": false,
+      "mode": "spring-home glow  ",
+      "overflow": false,
+      "styleChoosers": 0,
+      "titleFill": "rgba(0, 0, 0, 0)",
+      "titleStroke": "rgba(185, 217, 229, 0.24)",
+      "width": 1280
+    },
+    {
+      "port": 4313,
+      "animation": "none",
+      "buttons": [
+        "静止画面"
+      ],
+      "canvas": [
+        390,
+        844
+      ],
+      "fallback": false,
+      "mode": "spring-home glow  ",
+      "overflow": false,
+      "styleChoosers": 0,
+      "titleFill": "rgba(0, 0, 0, 0)",
+      "titleStroke": "rgba(185, 217, 229, 0.24)",
+      "width": 390
+    },
+    {
+      "port": 4321,
+      "animation": "none",
+      "buttons": [
+        "静止画面"
+      ],
+      "canvas": [
+        390,
+        844
+      ],
+      "fallback": false,
+      "mode": "spring-home glow  ",
+      "overflow": false,
+      "styleChoosers": 0,
+      "titleFill": "rgba(0, 0, 0, 0)",
+      "titleStroke": "rgba(185, 217, 229, 0.24)",
+      "width": 390
+    }
+  ],
+  "pausedClass": "spring-home glow motion-paused has-interacted",
+  "resumedClass": "spring-home glow  has-interacted",
+  "errors": []
+}

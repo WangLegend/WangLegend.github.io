@@ -1,0 +1,11 @@
+{
+  "identity": "luxun-maintenance-v1",
+  "root": "E:\\个站",
+  "backend": false,
+  "preview": true,
+  "previewUrl": "http://127.0.0.1:4321/",
+  "job": {
+    "action": "preview",
+    "state": "success"
+  }
+}

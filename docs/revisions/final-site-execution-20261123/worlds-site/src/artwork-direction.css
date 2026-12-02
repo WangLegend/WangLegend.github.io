@@ -1,0 +1,105 @@
+/* Shared image treatments and the four approved seasonal directions. */
+.site-shell.world-spring{--paper:#fbf4f6;--panel:#f6e9ee;--ink:#493740;--muted:#886d79;--line:#ddc5cf;--accent:#a45c7d;--accent-soft:#f0dbe5;--radius:14px}
+.site-shell.world-summer{--paper:#eef6f1;--panel:#e0eee7;--ink:#24453d;--muted:#617e73;--line:#c0d8cc;--accent:#39836d;--accent-soft:#d2e8dc;--radius:6px}
+.site-shell.world-autumn{--paper:#0b171c;--panel:#12252b;--ink:#d9e9e7;--muted:#8da9aa;--line:#29454a;--accent:#6dc6ba;--accent-soft:#183a3c;--title:var(--sans);--radius:2px;--shadow:0 16px 45px #030a0d55}
+.site-shell.world-winter{--paper:#eef3f7;--panel:#e2eaf2;--ink:#304555;--muted:#6d8394;--line:#c2d0df;--accent:#668da8;--accent-soft:#dce8f3;--radius:9px}
+.site-shell{background:var(--paper);color:var(--ink);min-height:100svh}
+.site-shell.world-autumn .site-header,.site-shell.world-autumn .site-footer{color:var(--ink);border-color:var(--line)}
+.site-shell.world-autumn:not(.page-home) .site-header{background:var(--paper)}
+.site-shell.world-autumn .page-shell{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 160px;background-position:0 100px}
+.site-shell.world-autumn :is(.panel,.entry-preview,.autumn-reading-page,.knowledge-locked,.knowledge-entries>button,.knowledge-search input,.form-grid input,.form-grid textarea){background:var(--panel);color:var(--ink);border-color:var(--line);border-radius:2px}
+.site-shell.world-autumn :is(.knowledge-header p,.knowledge-locked p,.knowledge-directory button,.knowledge-related button){color:var(--muted)}
+.site-shell.world-autumn .page-head h1{font-family:var(--sans);letter-spacing:.025em;font-weight:500}
+.site-shell.world-autumn .entry.active{background:var(--accent-soft)}
+.site-shell.world-autumn .knowledge-directory nav button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.site-shell.world-autumn .site-footer{background:var(--paper)}
+
+.artwork{--art-back:var(--panel);--art-edge:var(--line);--art-line:var(--line);--art-shadow:#10282b;--art-ink:var(--ink);margin:0;min-width:0;color:var(--art-ink)}
+.artwork .artwork-surface{position:relative;isolation:isolate;padding:clamp(5px,.65vw,9px);overflow:hidden;border:1px solid var(--art-line);border-radius:6px;background:var(--art-back);box-shadow:0 14px 35px -22px color-mix(in srgb,var(--art-shadow) 65%,transparent)}
+.artwork .artwork-surface:before{content:"";position:absolute;inset:-25px;z-index:-1;background-image:var(--art-image);background-size:cover;background-position:center;filter:blur(24px);opacity:.24;transform:scale(1.08)}
+.artwork .artwork-surface img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;opacity:1;border:0;border-radius:2px}
+.artwork figcaption{margin-top:9px;font:11px/1.6 var(--sans);color:var(--muted)}
+.artwork-fade .artwork-surface{padding:0;border:0;box-shadow:none;border-radius:0;mask-image:linear-gradient(#000 75%,transparent);background:none}
+.about-text-only{max-width:720px;padding:20px 0 70px}
+.about-text-only .about-copy{padding:0;background:none;border:0;max-width:650px}
+.about-text-only .about-copy h2{margin:0 0 35px}
+.about-text-only .about-copy p{line-height:2.2}
+.world-spring .spring-home.pigment{background:radial-gradient(ellipse at 70% 30%,#f1dbe8a0,transparent 52%),#fbf2f6;color:#634858}
+.world-spring .spring-home.pigment .spring-function-list a{color:#634858;background:#f7e6ee80;border-color:#b984a34d}
+.world-spring .spring-home.pigment .welcome-script,.world-spring .spring-home.pigment .spring-motto{color:#865d75}
+
+.entry-thumbnail{width:100%;max-width:330px;margin:0 0 22px}
+.entry-thumbnail .artwork-surface{padding:5px}
+.entry-thumbnail figcaption{font-size:10px}
+.site-shell .entry-list .entry{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:20px;padding-left:0;padding-right:15px}
+.site-shell .entry-list .entry>.entry-thumbnail{grid-row:1/6;grid-column:1;margin:0}
+.site-shell .entry-list .entry>:not(.entry-thumbnail){grid-column:2}
+.site-shell .entry-list .entry>.entry-number{position:static}
+.site-shell .page-shell .entry-preview{background:var(--art-back,var(--panel));border:1px solid var(--art-line,var(--line));color:var(--art-ink,var(--ink));box-shadow:0 18px 42px -32px var(--art-shadow,var(--ink))}
+.site-shell.world-autumn .page-shell .entry-preview{background:var(--art-back,var(--panel));color:var(--art-ink,var(--ink));border-color:var(--art-line,var(--line))}
+.entry-preview .entry-thumbnail{max-width:none}
+.summer-journal-line .entry>.entry-thumbnail{width:90px;float:left;margin:0 20px 12px 0}
+.site-shell .winter-entry-ledger>a{grid-template-columns:110px 100px minmax(0,1fr) 130px 20px;align-items:center}
+.site-shell .winter-entry-ledger>a>.entry-thumbnail{margin:0;grid-column:1;grid-row:1}
+.site-shell .winter-entry-ledger>a time{grid-column:2}
+.site-shell .winter-entry-ledger>a>div{grid-column:3}
+.site-shell .winter-entry-ledger>a>.tags{grid-column:4}
+.site-shell .winter-entry-ledger>a>svg{grid-column:5}
+.winter-entry-ledger>header{display:none}
+.friend-avatar{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 0 18px;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;color:var(--accent);font-size:23px;overflow:hidden}
+.friend-avatar>img{position:absolute;inset:8px;width:28px;height:28px;object-fit:contain;border-radius:3px}
+.friend-avatar>span{line-height:1}
+.friend-avatar:has(img.is-loaded)>span{opacity:0}
+.world-autumn .friend-card .friend-avatar{display:grid;border-radius:2px}
+.article-body img{height:auto;max-width:100%;background:var(--art-back,var(--panel));padding:8px;border:1px solid var(--art-line,var(--line));box-shadow:0 15px 30px -23px var(--art-shadow,var(--ink));border-radius:4px}
+.world-winter .winter-scene{height:auto;overflow:visible;background:none;border-radius:0}
+.world-winter .winter-scene>.artwork{width:100%;max-width:850px;margin:0 auto}
+.world-winter .winter-scene>div{position:static;color:var(--ink);padding:28px 0 0}
+.world-winter .winter-scene h2{margin-bottom:0}
+
+/* Open picture fields: one tilt, safe headroom, no Z-axis clipping. */
+.site-shell .summer-atmosphere:is(.atmosphere-travel,.atmosphere-silver,.atmosphere-shade){--scene-ink:#24453d;--scene-muted:#617e73;--scene-line:#759f9060;background:radial-gradient(ellipse at 75% 20%,#b8dfd78c,transparent 60%),#eaf3ed;min-height:850px}
+.site-shell .summer-atmosphere .image-field-viewport{inset:65px 0 145px;perspective:none;overflow:visible}
+.site-shell .summer-atmosphere .image-field{max-width:1300px;transform-style:flat}
+.site-shell .summer-atmosphere .field-piece{--angle:-1.5deg;--z:0px;box-shadow:none;filter:none;opacity:1}
+.field-piece>.artwork{width:100%;height:auto}
+.site-shell .summer-atmosphere .field-piece-0{left:3%;top:35%;width:30%}
+.site-shell .summer-atmosphere .field-piece-1{left:5%;top:3%;width:29%}
+.site-shell .summer-atmosphere .field-piece-2{left:35%;top:27%;width:33%}
+.site-shell .summer-atmosphere .field-piece-3{left:auto;right:4%;top:3%;width:29%}
+.site-shell .summer-atmosphere .field-piece-4{left:auto;right:4%;top:61%;width:29%}
+.site-shell .summer-atmosphere .field-piece-5{left:35%;top:72%;width:25%}
+.site-shell .summer-atmosphere .atmosphere-heading{left:5%;bottom:42px;top:auto;max-width:40%;text-shadow:none}
+.site-shell .summer-atmosphere .atmosphere-switch{left:auto;right:5%;bottom:40px;gap:20px;background:#e4efe9e6;color:var(--scene-ink);padding:0 16px;border-radius:5px;max-width:55%;flex-wrap:wrap}
+.site-shell .summer-atmosphere.atmosphere-shade .field-piece{left:16%;right:auto;top:6%;width:68%;--angle:0deg}
+.site-shell .summer-atmosphere.atmosphere-shade{min-height:900px}
+@media(max-width:760px){
+ .site-shell .entry-list .entry{grid-template-columns:76px minmax(0,1fr);gap:14px}
+ .site-shell .winter-entry-ledger>a{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:20px 0}
+ .site-shell .winter-entry-ledger>a>.entry-thumbnail{grid-column:1;grid-row:1/4}
+ .site-shell .winter-entry-ledger>a time,.site-shell .winter-entry-ledger>a>div,.site-shell .winter-entry-ledger>a>.tags{grid-column:2}
+ .site-shell .winter-entry-ledger>a>svg{display:none}
+ .site-shell .summer-atmosphere:is(.atmosphere-travel,.atmosphere-silver,.atmosphere-shade){min-height:1420px}
+ .site-shell .summer-atmosphere .image-field-viewport{inset:48px 0 260px}
+ .site-shell .summer-atmosphere .field-piece{transform:rotate(-1.5deg)}
+ .site-shell .summer-atmosphere .field-piece-0{left:5%;top:41%;width:65%}
+ .site-shell .summer-atmosphere .field-piece-1{left:6%;top:2%;width:67%}
+ .site-shell .summer-atmosphere .field-piece-2{left:15%;top:24%;width:78%}
+ .site-shell .summer-atmosphere .field-piece-3{left:auto;right:5%;top:15%;width:66%}
+ .site-shell .summer-atmosphere .field-piece-4{left:auto;right:5%;top:63%;width:66%}
+ .site-shell .summer-atmosphere .field-piece-5{left:8%;top:81%;width:63%}
+ .site-shell .summer-atmosphere .atmosphere-heading{left:24px;bottom:110px;top:auto;max-width:90%}
+ .site-shell .summer-atmosphere .atmosphere-switch{left:24px;right:24px;bottom:25px;max-width:none;gap:14px}
+ .site-shell .summer-atmosphere.atmosphere-shade{min-height:700px}
+ .site-shell .summer-atmosphere.atmosphere-shade .field-piece{left:6%;width:88%;top:8%;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.site-shell .summer-atmosphere .field-piece{transform:rotate(-1.5deg)}.site-shell .summer-atmosphere.atmosphere-shade .field-piece{transform:none}}
+
+.site-shell .entry-thumbnail .artwork-surface img{max-height:230px;object-fit:contain}
+.site-shell .entry-list .entry .entry-thumbnail .artwork-surface img{max-height:105px}
+
+.site-shell .summer-atmosphere .artwork .artwork-surface{padding:6px}
+
+.friend-avatar>img{opacity:0}.friend-avatar>img.is-loaded{opacity:1}
+.site-shell .winter-entry-ledger>header{display:none}
+.site-shell.world-autumn .page-label,.site-shell.world-autumn .filter-row button,.site-shell.world-autumn .friend-number{color:var(--muted)}

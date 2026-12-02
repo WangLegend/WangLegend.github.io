@@ -1,0 +1,12 @@
+import {createApp} from '../../../worlds-site/server/index.mjs';
+import {mkdtemp,mkdir,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,resolve} from 'node:path';
+const root=await mkdtemp(join(tmpdir(),'site-review-20261123-'));
+await mkdir(join(root,'content'));await mkdir(join(root,'data'));
+const app=createApp({dataDir:join(root,'data'),contentDir:join(root,'content'),publicDir:resolve('worlds-site/public'),distDir:resolve('worlds-site/dist')});
+await new Promise(done=>app.listen(4314,'127.0.0.1',done));
+const result=await fetch('http://127.0.0.1:4314/api/setup',{method:'POST',headers:{Origin:'http://127.0.0.1:4314','Content-Type':'application/json'},body:JSON.stringify({password:'isolated-ui-review-20261123'})});
+if(!result.ok)throw Error('Temporary setup failed '+result.status);
+await writeFile('docs/audits/final-site-execution-20261123/isolated-preview.json',JSON.stringify({root,port:4314,pid:process.pid,temporary:true,financialRecordsCreated:0},null,2));
+console.log('Isolated UI review listening on 4314.');

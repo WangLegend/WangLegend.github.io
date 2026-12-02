@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-23",
+  "server": {
+    "version": "1.6.2",
+    "url": "https://github.com/komari-monitor/komari/releases/download/1.6.2/komari-linux-amd64",
+    "sha256": "dab1a00dd273fc741795e18a2fdf4fe1b3b057478110911084abbe6929829bb2"
+  },
+  "agent": {
+    "version": "1.6.20",
+    "url": "https://github.com/komari-monitor/komari-agent/releases/download/1.6.20/komari-agent-linux-amd64",
+    "sha256": "8edd948cc99119a925bd3b69d31535357a7f76c15ec277cabe6bd0b1668b01fa"
+  },
+  "theme": {
+    "version": "v2.0.2",
+    "url": "https://github.com/WAOR/Komari-Theme-SAO/releases/download/v2.0.2/Komari-Theme-SAO-v2.0.2.zip",
+    "sha256": "e4dcb59e2fe436a044411344b20813e720486b4a761a85b2269c644377bb40b5"
+  }
+}

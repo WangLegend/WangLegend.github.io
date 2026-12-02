@@ -1,0 +1,20 @@
+[
+  {
+    "name": "site.sqlite",
+    "integrity": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "sha256": "46adc07d379ba7064ba7a7459f90f3af79d4022fc5c85b479bbcc52c6e9a6a82"
+  },
+  {
+    "name": "vip-manager.sqlite",
+    "integrity": [
+      {
+        "integrity_check": "ok"
+      }
+    ],
+    "sha256": "5eb93b36b0b70ad8423e91eda196f2729efc96b91afd98369f417b7a8653aa65"
+  }
+]

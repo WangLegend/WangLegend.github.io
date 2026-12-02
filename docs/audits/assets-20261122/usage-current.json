@@ -1,0 +1,320 @@
+[
+  {
+    "source": "冬/列车窗边.jpg",
+    "sourceSha256": "83a83f6e12e3c729fefcf7758a68f49fea636044ea5a3ab49d8352b184cacecf",
+    "world": "winter",
+    "src": "/media/winter/library/83a83f6e12e3c729.webp",
+    "routes": [
+      "/winter/archive"
+    ],
+    "placement": "冬季未命名空间布景",
+    "status": "displayed"
+  },
+  {
+    "source": "冬/【哲风壁纸】二次元-冬日.jpg",
+    "sourceSha256": "6f08822da52957966201f2bc412593f8eede4a8f2eb0fb4bb7ec3f7c4192057d",
+    "world": "winter",
+    "src": "/media/winter/image-1.webp",
+    "routes": [
+      "/winter"
+    ],
+    "placement": "原有冬季首页清晰人物图",
+    "status": "displayed"
+  },
+  {
+    "source": "冬/【哲风壁纸】傍晚路灯-山脉-水面.png",
+    "sourceSha256": "7b4a9a1158e06d13308d3d5061a4b1f11163883c9261a59a9bc49a3f1ced4543",
+    "world": "winter",
+    "src": "/media/winter/image-3.webp",
+    "routes": [
+      "/winter"
+    ],
+    "placement": "首页下段原夜景横幅与图内叠字",
+    "status": "displayed"
+  },
+  {
+    "source": "冬/【哲风壁纸】冬季-居民区-木屋.jpg",
+    "sourceSha256": "b68f2da7d742e7fe6b443d442964f86b685d88b14a394a5c5d4cbf8eed90f942",
+    "world": "winter",
+    "src": "/media/winter/image-4.webp",
+    "routes": [],
+    "placement": "保留原文件；退出已撤条目装饰，不新增正文用途",
+    "status": "archived"
+  },
+  {
+    "source": "冬/【哲风壁纸】卡通-小木屋-手绘.png",
+    "sourceSha256": "9a442d3d67f31d5541f86d6a57405a8b107f99bb227e186acc74721ca2042021",
+    "world": "winter",
+    "src": "/media/winter/image-5.webp",
+    "routes": [
+      "/winter/notes"
+    ],
+    "placement": "冬季碎碎念齐宽手绘雪景开场",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/专题2/4K 超分图.jpg",
+    "sourceSha256": "d4c03733694182b357cdacd24d2633aabfc8e01c2cf5b7cde2d86b6f0e7fc64d",
+    "world": "summer",
+    "src": "/media/summer/collections/silver/d4c03733694182b3.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "芙琳娜多图氛围布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/专题2/水下图 4K.jpg",
+    "sourceSha256": "9c0150a691eb092fa024888f0c03ccd7807e6da985e92653eb4ffc96c44bbadf",
+    "world": "summer",
+    "src": "/media/summer/collections/silver/9c0150a691eb092f.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "芙琳娜多图氛围布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/专题2/水中特写 4K.jpg",
+    "sourceSha256": "b166484e1b69f3dd0bd83ddd72d22f2c5a75f555872d37f83dfbd6cc1dd473ff",
+    "world": "summer",
+    "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "芙琳娜多图氛围布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/专题2/海边白裙 4K.jpg",
+    "sourceSha256": "59eed3b1efcfc592e9dc6de966248b86939bececbf2bc7a432b91b3b280536ac",
+    "world": "summer",
+    "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "芙琳娜多图氛围布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/专题2/钢琴图 8K 版.jpg",
+    "sourceSha256": "f529234ab38e13335c1957e1c70ab9da650f725dc4eb72f1f5eea2ede0bd1959",
+    "world": "summer",
+    "src": "/media/summer/collections/silver/f529234ab38e1333.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "芙琳娜多图氛围布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/画廊专题/jk__-wink.jpg",
+    "sourceSha256": "bdea6ad3f4e0de27cea0c9b703a9b729d200c59b0ecd852348599371a4633211",
+    "world": "summer",
+    "src": "/media/summer/collections/travel/bdea6ad3f4e0de27.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "装饰画廊多图布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/画廊专题/湖边亭子 4K.jpg",
+    "sourceSha256": "ae86250218ad1b75345bb8e7b9aace8dc8e3251e5cbc31cbf839095ad0a93672",
+    "world": "summer",
+    "src": "/media/summer/collections/travel/ae86250218ad1b75.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "装饰画廊多图布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/画廊专题/车站走廊 8K.jpg",
+    "sourceSha256": "ac05e4c0760e41dc1e83e1c4c05eb722fbebd7d62434e738f727f777f9ff4f1d",
+    "world": "summer",
+    "src": "/media/summer/collections/travel/ac05e4c0760e41dc.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "装饰画廊多图布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/画廊专题/雪地 4K.jpg",
+    "sourceSha256": "adc183049e70f7c68447b8fd9787e50b8c378639af5ed97a14806bdf0bcb2e0e",
+    "world": "summer",
+    "src": "/media/summer/collections/travel/adc183049e70f7c6.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "装饰画廊交叠布景",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/画廊专题/香港街头 4K.jpg",
+    "sourceSha256": "5adc3d8c1002ff6bc6054a521b9d1f0fc8a8315b2b049f44d081a991c3fc7c5a",
+    "world": "summer",
+    "src": "/media/summer/collections/travel/5adc3d8c1002ff6b.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "装饰画廊交叠布景",
+    "status": "displayed"
+  },
+  {
+    "source": "春/月夜花枝.jpg",
+    "sourceSha256": "5354a95c73112922a574dfff20c3fe189e541c5aa09c9c6d46906292b80f4f91",
+    "world": "spring",
+    "src": "/media/spring/library/5354a95c73112922.webp",
+    "routes": [
+      "/spring/archive",
+      "/spring/monitor"
+    ],
+    "placement": "春季未命名空间与服务探针齐宽月夜花枝",
+    "status": "displayed"
+  },
+  {
+    "source": "春/【哲风壁纸】jk制服-夏日.jpg",
+    "sourceSha256": "74070895c33aa6bc5acae9b880fae3697d73632ee88a410900503281a8fa4e4f",
+    "world": "summer",
+    "src": "/media/spring/library/74070895c33aa6bc.webp",
+    "routes": [
+      "/spring/memberships"
+    ],
+    "placement": "会员看板顶部，完整静态原图",
+    "status": "displayed"
+  },
+  {
+    "source": "秋/wallhaven-1py859_2560x1600.png",
+    "sourceSha256": "ad127e3d39af13960711bb727064b2b4414aa87cfa5b224ce276b09c31aef638",
+    "world": "autumn",
+    "src": "/media/autumn/image-1.webp",
+    "routes": [
+      "/autumn/archive",
+      "/autumn/projects"
+    ],
+    "placement": "秋季未命名空间及项目空间布景",
+    "status": "displayed"
+  },
+  {
+    "source": "秋/【哲风壁纸】HH-伦敦-伦敦地标.jpg",
+    "sourceSha256": "c26bf4e9a188354e7aecb195550ced7a3fef2f8672368f0e565192fed304bbbc",
+    "world": "autumn",
+    "src": "/media/autumn/image-2.webp",
+    "routes": [],
+    "placement": "按最新秋季科技肃穆方向移出普通页面；原图保留",
+    "status": "archived"
+  },
+  {
+    "source": "秋/【哲风壁纸】中式古建-传统建筑.jpg",
+    "sourceSha256": "e3ddd51d270e9166c5fc6e9e219ac6324af8a7d8425e1c8869dd1562af86d037",
+    "world": "autumn",
+    "src": "/media/autumn/image-3.webp",
+    "routes": [
+      "/autumn/articles"
+    ],
+    "placement": "技术文章栏目开场，非条目装饰",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/img12b-bouquet-filled-4k.jpg",
+    "sourceSha256": "0d18f7a3628b06fb0e5847d61b06f8bf77faca8c456f75b0f7fd345b478d2778",
+    "world": "summer",
+    "src": "/media/summer/opening/0d18f7a3628b06fb.webp",
+    "routes": [
+      "/summer"
+    ],
+    "placement": "夏季首页翻页正面",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/img13-polaroid-pool-4k.jpg",
+    "sourceSha256": "873533860658922f2ad667fae76c3d29a638bb0a3d9770719b7d506f745ec139",
+    "world": "summer",
+    "src": "/media/summer/opening/873533860658922f.webp",
+    "routes": [
+      "/summer",
+      "/summer/archive"
+    ],
+    "placement": "夏季首页翻页背面",
+    "status": "displayed"
+  },
+  {
+    "source": "夏/专题2/img20-white-roses-4k.jpg",
+    "sourceSha256": "dc39007ef15e7d39d9f160c77636965edfcb3d8fe4cf4b2dcfbdb980ff6ab6ad",
+    "world": "summer",
+    "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp",
+    "routes": [
+      "/summer/photos"
+    ],
+    "placement": "芙琳娜第六幅多层布景",
+    "status": "displayed"
+  },
+  {
+    "source": "秋/秋季彩蛋素材/img14-robot-sunset-selfie-4k.jpg",
+    "sourceSha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e",
+    "world": "autumn",
+    "src": "/media/autumn/easter-egg/62820a3218ea767d.webp",
+    "routes": [
+      "/autumn"
+    ],
+    "placement": "隐藏彩蛋互动，普通页面不再大幅铺图",
+    "status": "interactive"
+  },
+  {
+    "source": "秋/秋季彩蛋素材/img17-robot-rooftop-hug-4k.jpg",
+    "sourceSha256": "7438b6e9768c4b2f4dd3809bf87d63e2522d7205f5d2d78a903f2072f82d7e3c",
+    "world": "autumn",
+    "src": "/media/autumn/easter-egg/7438b6e9768c4b2f.webp",
+    "routes": [
+      "/autumn"
+    ],
+    "placement": "隐藏彩蛋互动，普通页面不再大幅铺图",
+    "status": "interactive"
+  },
+  {
+    "source": "秋/秋季彩蛋素材/img18-robot-night-road-4k.jpg",
+    "sourceSha256": "153fc0b64be1a3d3d2d20051c4f35207eb23378cd4bb4689f6480239b67f1810",
+    "world": "autumn",
+    "src": "/media/autumn/easter-egg/153fc0b64be1a3d3.webp",
+    "routes": [
+      "/autumn"
+    ],
+    "placement": "隐藏彩蛋互动，普通页面不再大幅铺图",
+    "status": "interactive"
+  },
+  {
+    "source": "秋/秋季彩蛋素材/img19-robot-mcdonalds-4k.jpg",
+    "sourceSha256": "c3c7e8944c048b587920a68488f92acd4a2f9c2756cdf423c3cf9f353361a313",
+    "world": "autumn",
+    "src": "/media/autumn/easter-egg/c3c7e8944c048b58.webp",
+    "routes": [
+      "/autumn"
+    ],
+    "placement": "隐藏彩蛋互动，普通页面不再大幅铺图",
+    "status": "interactive"
+  },
+  {
+    "source": "秋/秋季彩蛋素材/机器人冰淇淋车日落 4K.jpg",
+    "sourceSha256": "64203fecf47d8375d01759b9f92200392492cc0457fb385b07ef06b4d79c7f2b",
+    "world": "autumn",
+    "src": "/media/autumn/easter-egg/64203fecf47d8375.webp",
+    "routes": [
+      "/autumn"
+    ],
+    "placement": "隐藏彩蛋互动，普通页面不再大幅铺图",
+    "status": "interactive"
+  },
+  {
+    "source": "秋/秋季彩蛋素材/机器人日落自拍 4K.jpg",
+    "sourceSha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e",
+    "world": "autumn",
+    "src": "/media/autumn/easter-egg/62820a3218ea767d.webp",
+    "routes": [
+      "/autumn"
+    ],
+    "placement": "隐藏彩蛋互动，普通页面不再大幅铺图",
+    "status": "interactive"
+  }
+]

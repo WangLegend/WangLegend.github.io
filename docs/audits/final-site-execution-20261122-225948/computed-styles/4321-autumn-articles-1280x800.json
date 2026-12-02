@@ -1,0 +1,403 @@
+{
+  "name": "4321-autumn-articles-1280x800",
+  "capturedAfterBackendRestart": true,
+  "bodyClass": "",
+  "headings": [
+    "文字与片刻",
+    "站点使用说明 · 只有我不存在的城市",
+    "全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Windows 主机路由",
+    "站点使用说明 · 只有我不存在的城市"
+  ],
+  "htmlClass": "",
+  "iframes": [],
+  "images": [
+    {
+      "complete": true,
+      "loading": "lazy",
+      "naturalHeight": 2130,
+      "naturalWidth": 1280,
+      "src": "http://127.0.0.1:4321/media/autumn/knowledge-left.jpg"
+    },
+    {
+      "complete": true,
+      "loading": "lazy",
+      "naturalHeight": 1080,
+      "naturalWidth": 1920,
+      "src": "http://127.0.0.1:4321/media/autumn/hero-original.jpg"
+    },
+    {
+      "complete": true,
+      "loading": "lazy",
+      "naturalHeight": 2130,
+      "naturalWidth": 1280,
+      "src": "http://127.0.0.1:4321/media/autumn/knowledge-left.jpg"
+    }
+  ],
+  "language": "zh-CN",
+  "loading": false,
+  "rootVariables": {
+    "ink": "#292620",
+    "paper": "#f6f2eb"
+  },
+  "scrollWidth": 1265,
+  "sheets": [
+    "http://127.0.0.1:4321/_astro/Knowledge.Cg_Aygm3.css",
+    "http://127.0.0.1:4321/_astro/Pages.Ba4fBcnF.css",
+    "http://127.0.0.1:4321/_astro/WorldApp.CSkpVmI1.css",
+    "http://127.0.0.1:4321/_astro/knowledge.hhmRwGDA.css",
+    null
+  ],
+  "styles": [
+    {
+      "bounds": {
+        "height": 2194.578125,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "font": "\"Noto Sans SC\"",
+        "fontSize": "16px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip visible",
+        "transform": "none"
+      },
+      "tag": "HTML"
+    },
+    {
+      "bounds": {
+        "height": 2194.578125,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "",
+      "style": {
+        "background": "rgb(246, 242, 235)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip visible",
+        "transform": "none"
+      },
+      "tag": "BODY"
+    },
+    {
+      "bounds": {
+        "height": 92,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "site-header",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "flex",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "HEADER"
+    },
+    {
+      "bounds": {
+        "height": 1923.1875,
+        "width": 1265,
+        "x": 0,
+        "y": 92
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "MAIN"
+    },
+    {
+      "bounds": {
+        "height": 220.859375,
+        "width": 1053,
+        "x": 106,
+        "y": 162
+      },
+      "class": "page-head",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "HEADER"
+    },
+    {
+      "bounds": {
+        "height": 669.171875,
+        "width": 386.8125,
+        "x": 181,
+        "y": 631.9375
+      },
+      "class": "artwork artwork-framed entry-thumbnail",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "FIGURE"
+    },
+    {
+      "bounds": {
+        "height": 643.671875,
+        "width": 386.8125,
+        "x": 181,
+        "y": 631.9375
+      },
+      "class": "artwork-surface",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "DIV"
+    },
+    {
+      "bounds": {
+        "height": 643.671875,
+        "width": 386.796875,
+        "x": 181,
+        "y": 631.9375
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 243.078125,
+        "width": 386.8125,
+        "x": 181,
+        "y": 1491.609375
+      },
+      "class": "artwork artwork-framed entry-thumbnail",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "FIGURE"
+    },
+    {
+      "bounds": {
+        "height": 217.578125,
+        "width": 386.8125,
+        "x": 181,
+        "y": 1491.609375
+      },
+      "class": "artwork-surface",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "DIV"
+    },
+    {
+      "bounds": {
+        "height": 217.578125,
+        "width": 386.796875,
+        "x": 181,
+        "y": 1491.609375
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 531.65625,
+        "width": 304.171875,
+        "x": 774.8125,
+        "y": 644.9375
+      },
+      "class": "artwork artwork-framed entry-thumbnail",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "FIGURE"
+    },
+    {
+      "bounds": {
+        "height": 506.15625,
+        "width": 304.171875,
+        "x": 774.8125,
+        "y": 644.9375
+      },
+      "class": "artwork-surface",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "DIV"
+    },
+    {
+      "bounds": {
+        "height": 506.15625,
+        "width": 304.15625,
+        "x": 774.8125,
+        "y": 644.9375
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 99.390625,
+        "width": 1153,
+        "x": 56,
+        "y": 2095.1875
+      },
+      "class": "site-footer",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "",
+        "boxShadow": "none",
+        "color": "rgb(149, 129, 106)",
+        "display": "flex",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "12px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "FOOTER"
+    }
+  ],
+  "title": "只有我不存在的城市 — 陆循",
+  "url": "http://127.0.0.1:4321/autumn/articles/",
+  "viewport": {
+    "height": 800,
+    "width": 1280
+  }
+}

@@ -1,0 +1,720 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "posts/one-manuscript",
+  "valid": true,
+  "frontmatter": {
+    "title": "一篇手稿，如何成为网站里的文章",
+    "description": "从一篇真实的帖子开始，把 Markdown、结构化内容和页面连接起来。",
+    "layout": "article",
+    "tags": [
+      "个站",
+      "Markdown",
+      "构建记录"
+    ],
+    "lang": "zh",
+    "status": "published",
+    "date": "2026-11-21"
+  },
+  "blocks": [
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "写下这篇文章，是想先把一件小事做完整：",
+          "id": "posts/one-manuscript:b0.children.0"
+        },
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "value": "在编辑器里写好手稿，打开网站时，它已经是一篇可以阅读的帖子。",
+              "id": "posts/one-manuscript:b0.children.1.children.0"
+            }
+          ],
+          "id": "posts/one-manuscript:b0.children.1"
+        }
+      ],
+      "id": "posts/one-manuscript:b0"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "这篇由 ",
+          "id": "posts/one-manuscript:b1.children.0"
+        },
+        {
+          "type": "text",
+          "value": "陆循",
+          "id": "posts/one-manuscript:b1.children.1"
+        },
+        {
+          "type": "text",
+          "value": " 写下的文章，也是「",
+          "id": "posts/one-manuscript:b1.children.2"
+        },
+        {
+          "type": "text",
+          "value": "四个世界",
+          "id": "posts/one-manuscript:b1.children.3"
+        },
+        {
+          "type": "text",
+          "value": "」的第一份编译测试。它不是占位文字；你现在读到的标题、段落和提示块，都从同一个 Markdown 文件生成。",
+          "id": "posts/one-manuscript:b1.children.4"
+        }
+      ],
+      "id": "posts/one-manuscript:b1"
+    },
+    {
+      "type": "heading",
+      "depth": 2,
+      "slug": "为什么多留一层-json",
+      "children": [
+        {
+          "type": "text",
+          "value": "为什么多留一层 JSON",
+          "id": "posts/one-manuscript:b2.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b2"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "文字应该跟着作者走。今天的页面可以是 Astro，明天也可能换一种布局；手稿没有必要随着每次换框架重写。",
+          "id": "posts/one-manuscript:b3.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b3"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "所以，手稿与页面之间留下一份结构化内容：",
+          "id": "posts/one-manuscript:b4.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b4"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "meta": null,
+      "value": "Markdown 手稿 → SiteIR JSON → Astro / React 组件 → 读者看到的页面",
+      "id": "posts/one-manuscript:b5"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "JSON 记录「这里是一段提醒」，具体的边线、颜色和图标由页面决定。文章不负责描述每一个像素。",
+          "id": "posts/one-manuscript:b6.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b6"
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": [
+        {
+          "type": "text",
+          "value": "这一段就是提示块",
+          "id": "posts/one-manuscript:b7.title.0"
+        }
+      ],
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "手稿里只写 ",
+              "id": "posts/one-manuscript:b7.children.0.children.0"
+            },
+            {
+              "type": "inlineCode",
+              "value": ":::note[标题]",
+              "id": "posts/one-manuscript:b7.children.0.children.1"
+            },
+            {
+              "type": "text",
+              "value": "，编译后保存为 ",
+              "id": "posts/one-manuscript:b7.children.0.children.2"
+            },
+            {
+              "type": "inlineCode",
+              "value": "type: callout",
+              "id": "posts/one-manuscript:b7.children.0.children.3"
+            },
+            {
+              "type": "text",
+              "value": " 和 ",
+              "id": "posts/one-manuscript:b7.children.0.children.4"
+            },
+            {
+              "type": "inlineCode",
+              "value": "variant: note",
+              "id": "posts/one-manuscript:b7.children.0.children.5"
+            },
+            {
+              "type": "text",
+              "value": "。页面接收的是内容含义。",
+              "id": "posts/one-manuscript:b7.children.0.children.6"
+            }
+          ],
+          "id": "posts/one-manuscript:b7.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b7"
+    },
+    {
+      "type": "heading",
+      "depth": 2,
+      "slug": "变量在构建时落定",
+      "children": [
+        {
+          "type": "text",
+          "value": "变量在构建时落定",
+          "id": "posts/one-manuscript:b8.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b8"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "作者写在文件顶部的 ",
+          "id": "posts/one-manuscript:b9.children.0"
+        },
+        {
+          "type": "inlineCode",
+          "value": "vars.author",
+          "id": "posts/one-manuscript:b9.children.1"
+        },
+        {
+          "type": "text",
+          "value": " 中，正文用 ",
+          "id": "posts/one-manuscript:b9.children.2"
+        },
+        {
+          "type": "inlineCode",
+          "value": "{{vars.author}}",
+          "id": "posts/one-manuscript:b9.children.3"
+        },
+        {
+          "type": "text",
+          "value": " 引用它。这里再次引用，得到的名字仍然是：",
+          "id": "posts/one-manuscript:b9.children.4"
+        },
+        {
+          "type": "strong",
+          "children": [
+            {
+              "type": "text",
+              "value": "陆循",
+              "id": "posts/one-manuscript:b9.children.5.children.0"
+            }
+          ],
+          "id": "posts/one-manuscript:b9.children.5"
+        },
+        {
+          "type": "text",
+          "value": "。",
+          "id": "posts/one-manuscript:b9.children.6"
+        }
+      ],
+      "id": "posts/one-manuscript:b9"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "变量只在构建时解析。它的值作为文字插入，不会变成新的 Markdown，也不会在读者浏览时重新运行。",
+          "id": "posts/one-manuscript:b10.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b10"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": [
+        {
+          "type": "text",
+          "value": "代码里的变量不执行",
+          "id": "posts/one-manuscript:b11.title.0"
+        }
+      ],
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "行内代码 ",
+              "id": "posts/one-manuscript:b11.children.0.children.0"
+            },
+            {
+              "type": "inlineCode",
+              "value": "{{vars.author}}",
+              "id": "posts/one-manuscript:b11.children.0.children.1"
+            },
+            {
+              "type": "text",
+              "value": " 与代码围栏中的同名表达式都会保留原样。展示语法和使用语法，应该能在同一篇文章里共存。",
+              "id": "posts/one-manuscript:b11.children.0.children.2"
+            }
+          ],
+          "id": "posts/one-manuscript:b11.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b11"
+    },
+    {
+      "type": "heading",
+      "depth": 2,
+      "slug": "展开看看手稿的结构",
+      "children": [
+        {
+          "type": "text",
+          "value": "展开看看手稿的结构",
+          "id": "posts/one-manuscript:b12.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b12"
+    },
+    {
+      "type": "details",
+      "summary": [
+        {
+          "type": "text",
+          "value": "一个折叠区块，里面还有提示",
+          "id": "posts/one-manuscript:b13.summary.0"
+        }
+      ],
+      "open": false,
+      "children": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "value": "折叠只改变阅读方式，不改变内容顺序。这里可以继续写普通段落和列表。",
+              "id": "posts/one-manuscript:b13.children.0.children.0"
+            }
+          ],
+          "id": "posts/one-manuscript:b13.children.0"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "start": 1,
+          "spread": false,
+          "items": [
+            {
+              "type": "listItem",
+              "checked": null,
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "读取文件顶部的元数据。",
+                      "id": "posts/one-manuscript:b13.children.1.items.0.children.0.children.0"
+                    }
+                  ],
+                  "id": "posts/one-manuscript:b13.children.1.items.0.children.0"
+                }
+              ],
+              "id": "posts/one-manuscript:b13.children.1.items.0"
+            },
+            {
+              "type": "listItem",
+              "checked": null,
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "把正文解析成语法树。",
+                      "id": "posts/one-manuscript:b13.children.1.items.1.children.0.children.0"
+                    }
+                  ],
+                  "id": "posts/one-manuscript:b13.children.1.items.1.children.0"
+                }
+              ],
+              "id": "posts/one-manuscript:b13.children.1.items.1"
+            },
+            {
+              "type": "listItem",
+              "checked": null,
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "在语法树上解析变量并生成 JSON。",
+                      "id": "posts/one-manuscript:b13.children.1.items.2.children.0.children.0"
+                    }
+                  ],
+                  "id": "posts/one-manuscript:b13.children.1.items.2.children.0"
+                }
+              ],
+              "id": "posts/one-manuscript:b13.children.1.items.2"
+            },
+            {
+              "type": "listItem",
+              "checked": null,
+              "children": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "将 JSON 节点映射到页面组件。",
+                      "id": "posts/one-manuscript:b13.children.1.items.3.children.0.children.0"
+                    }
+                  ],
+                  "id": "posts/one-manuscript:b13.children.1.items.3.children.0"
+                }
+              ],
+              "id": "posts/one-manuscript:b13.children.1.items.3"
+            }
+          ],
+          "id": "posts/one-manuscript:b13.children.1"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": [
+            {
+              "type": "text",
+              "value": "也是一项嵌套测试",
+              "id": "posts/one-manuscript:b13.children.2.title.0"
+            }
+          ],
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "外层使用四个冒号，内层使用三个冒号。编译器需要知道当前关闭的是哪一层。",
+                  "id": "posts/one-manuscript:b13.children.2.children.0.children.0"
+                }
+              ],
+              "id": "posts/one-manuscript:b13.children.2.children.0"
+            }
+          ],
+          "id": "posts/one-manuscript:b13.children.2"
+        }
+      ],
+      "id": "posts/one-manuscript:b13"
+    },
+    {
+      "type": "heading",
+      "depth": 2,
+      "slug": "公式也保留自己的含义",
+      "children": [
+        {
+          "type": "text",
+          "value": "公式也保留自己的含义",
+          "id": "posts/one-manuscript:b14.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b14"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "假设一篇文章由 ",
+          "id": "posts/one-manuscript:b15.children.0"
+        },
+        {
+          "type": "math",
+          "display": false,
+          "tex": "n",
+          "renderer": "tex-v1",
+          "id": "posts/one-manuscript:b15.children.1"
+        },
+        {
+          "type": "text",
+          "value": " 个内容块组成，可以把页面记为：",
+          "id": "posts/one-manuscript:b15.children.2"
+        }
+      ],
+      "id": "posts/one-manuscript:b15"
+    },
+    {
+      "type": "math",
+      "display": true,
+      "tex": "P = R(B_1, B_2, \\ldots, B_n)",
+      "renderer": "tex-v1",
+      "id": "posts/one-manuscript:b16"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "这里 ",
+          "id": "posts/one-manuscript:b17.children.0"
+        },
+        {
+          "type": "math",
+          "display": false,
+          "tex": "B_i",
+          "renderer": "tex-v1",
+          "id": "posts/one-manuscript:b17.children.1"
+        },
+        {
+          "type": "text",
+          "value": " 是一个内容块，",
+          "id": "posts/one-manuscript:b17.children.2"
+        },
+        {
+          "type": "math",
+          "display": false,
+          "tex": "R",
+          "renderer": "tex-v1",
+          "id": "posts/one-manuscript:b17.children.3"
+        },
+        {
+          "type": "text",
+          "value": " 是渲染层。更换 ",
+          "id": "posts/one-manuscript:b17.children.4"
+        },
+        {
+          "type": "math",
+          "display": false,
+          "tex": "R",
+          "renderer": "tex-v1",
+          "id": "posts/one-manuscript:b17.children.5"
+        },
+        {
+          "type": "text",
+          "value": " 可以改变页面的外观，而不改变块里保存的文字和结构。这个式子只是用来解释分工，不是性能或正确性的证明。",
+          "id": "posts/one-manuscript:b17.children.6"
+        }
+      ],
+      "id": "posts/one-manuscript:b17"
+    },
+    {
+      "type": "heading",
+      "depth": 2,
+      "slug": "这篇帖子实际检查什么",
+      "children": [
+        {
+          "type": "text",
+          "value": "这篇帖子实际检查什么",
+          "id": "posts/one-manuscript:b18.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b18"
+    },
+    {
+      "type": "table",
+      "align": [
+        null,
+        null,
+        null
+      ],
+      "header": [
+        [
+          {
+            "type": "text",
+            "value": "手稿里的内容",
+            "id": "posts/one-manuscript:b19.header.0.0"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "JSON 中的含义",
+            "id": "posts/one-manuscript:b19.header.1.0"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "value": "页面上的表现",
+            "id": "posts/one-manuscript:b19.header.2.0"
+          }
+        ]
+      ],
+      "rows": [
+        [
+          [
+            {
+              "type": "text",
+              "value": "YAML 顶部信息",
+              "id": "posts/one-manuscript:b19.rows.0.0.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "frontmatter",
+              "id": "posts/one-manuscript:b19.rows.0.1.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "标题、日期和标签",
+              "id": "posts/one-manuscript:b19.rows.0.2.0"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "作者变量",
+              "id": "posts/one-manuscript:b19.rows.1.0.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "text",
+              "id": "posts/one-manuscript:b19.rows.1.1.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "构建时确定的名字",
+              "id": "posts/one-manuscript:b19.rows.1.2.0"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "提示块",
+              "id": "posts/one-manuscript:b19.rows.2.0.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "callout",
+              "id": "posts/one-manuscript:b19.rows.2.1.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "带标题的提示区",
+              "id": "posts/one-manuscript:b19.rows.2.2.0"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "折叠块",
+              "id": "posts/one-manuscript:b19.rows.3.0.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "details",
+              "id": "posts/one-manuscript:b19.rows.3.1.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "可展开的内容",
+              "id": "posts/one-manuscript:b19.rows.3.2.0"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "数学表达式",
+              "id": "posts/one-manuscript:b19.rows.4.0.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "math",
+              "id": "posts/one-manuscript:b19.rows.4.1.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "公式排版",
+              "id": "posts/one-manuscript:b19.rows.4.2.0"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "text",
+              "value": "代码围栏",
+              "id": "posts/one-manuscript:b19.rows.5.0.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "code",
+              "id": "posts/one-manuscript:b19.rows.5.1.0"
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "value": "保留原文的代码区",
+              "id": "posts/one-manuscript:b19.rows.5.2.0"
+            }
+          ]
+        ]
+      ],
+      "id": "posts/one-manuscript:b19"
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "type": "text",
+          "value": "完成这一小段闭环以后，再把它放回四个世界的页面中。先让一篇文章可靠地出现，再让更多文字有地方停留。",
+          "id": "posts/one-manuscript:b20.children.0"
+        }
+      ],
+      "id": "posts/one-manuscript:b20"
+    }
+  ],
+  "footnotes": [],
+  "dependencies": [],
+  "diagnostics": []
+}

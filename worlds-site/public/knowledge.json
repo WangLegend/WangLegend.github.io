@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "catalog": [
+    {
+      "slug": "knowledge-maintenance-guide",
+      "title": "知识库维护说明",
+      "category": "站点说明",
+      "tags": [
+        "知识库",
+        "维护"
+      ],
+      "links": [],
+      "visibility": "private",
+      "updatedAt": "2026-11-21T00:35:40.755Z"
+    }
+  ],
+  "documents": []
+}

@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-11-22T13:19:16.545Z",
+  "imageFiles": 29,
+  "uniqueImages": 28,
+  "musicFiles": 2,
+  "images": [
+    {
+      "sha256": "83a83f6e12e3c729fefcf7758a68f49fea636044ea5a3ab49d8352b184cacecf",
+      "season": "冬"
+    },
+    {
+      "sha256": "6f08822da52957966201f2bc412593f8eede4a8f2eb0fb4bb7ec3f7c4192057d",
+      "season": "冬"
+    },
+    {
+      "sha256": "7b4a9a1158e06d13308d3d5061a4b1f11163883c9261a59a9bc49a3f1ced4543",
+      "season": "冬"
+    },
+    {
+      "sha256": "b68f2da7d742e7fe6b443d442964f86b685d88b14a394a5c5d4cbf8eed90f942",
+      "season": "冬"
+    },
+    {
+      "sha256": "9a442d3d67f31d5541f86d6a57405a8b107f99bb227e186acc74721ca2042021",
+      "season": "冬"
+    },
+    {
+      "sha256": "0d18f7a3628b06fb0e5847d61b06f8bf77faca8c456f75b0f7fd345b478d2778",
+      "season": "夏"
+    },
+    {
+      "sha256": "873533860658922f2ad667fae76c3d29a638bb0a3d9770719b7d506f745ec139",
+      "season": "夏"
+    },
+    {
+      "sha256": "d4c03733694182b357cdacd24d2633aabfc8e01c2cf5b7cde2d86b6f0e7fc64d",
+      "season": "夏"
+    },
+    {
+      "sha256": "dc39007ef15e7d39d9f160c77636965edfcb3d8fe4cf4b2dcfbdb980ff6ab6ad",
+      "season": "夏"
+    },
+    {
+      "sha256": "9c0150a691eb092fa024888f0c03ccd7807e6da985e92653eb4ffc96c44bbadf",
+      "season": "夏"
+    },
+    {
+      "sha256": "b166484e1b69f3dd0bd83ddd72d22f2c5a75f555872d37f83dfbd6cc1dd473ff",
+      "season": "夏"
+    },
+    {
+      "sha256": "59eed3b1efcfc592e9dc6de966248b86939bececbf2bc7a432b91b3b280536ac",
+      "season": "夏"
+    },
+    {
+      "sha256": "f529234ab38e13335c1957e1c70ab9da650f725dc4eb72f1f5eea2ede0bd1959",
+      "season": "夏"
+    },
+    {
+      "sha256": "bdea6ad3f4e0de27cea0c9b703a9b729d200c59b0ecd852348599371a4633211",
+      "season": "夏"
+    },
+    {
+      "sha256": "ae86250218ad1b75345bb8e7b9aace8dc8e3251e5cbc31cbf839095ad0a93672",
+      "season": "夏"
+    },
+    {
+      "sha256": "ac05e4c0760e41dc1e83e1c4c05eb722fbebd7d62434e738f727f777f9ff4f1d",
+      "season": "夏"
+    },
+    {
+      "sha256": "adc183049e70f7c68447b8fd9787e50b8c378639af5ed97a14806bdf0bcb2e0e",
+      "season": "夏"
+    },
+    {
+      "sha256": "5adc3d8c1002ff6bc6054a521b9d1f0fc8a8315b2b049f44d081a991c3fc7c5a",
+      "season": "夏"
+    },
+    {
+      "sha256": "5354a95c73112922a574dfff20c3fe189e541c5aa09c9c6d46906292b80f4f91",
+      "season": "春"
+    },
+    {
+      "sha256": "74070895c33aa6bc5acae9b880fae3697d73632ee88a410900503281a8fa4e4f",
+      "season": "春"
+    },
+    {
+      "sha256": "ad127e3d39af13960711bb727064b2b4414aa87cfa5b224ce276b09c31aef638",
+      "season": "秋"
+    },
+    {
+      "sha256": "c26bf4e9a188354e7aecb195550ced7a3fef2f8672368f0e565192fed304bbbc",
+      "season": "秋"
+    },
+    {
+      "sha256": "e3ddd51d270e9166c5fc6e9e219ac6324af8a7d8425e1c8869dd1562af86d037",
+      "season": "秋"
+    },
+    {
+      "sha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e",
+      "season": "秋"
+    },
+    {
+      "sha256": "7438b6e9768c4b2f4dd3809bf87d63e2522d7205f5d2d78a903f2072f82d7e3c",
+      "season": "秋"
+    },
+    {
+      "sha256": "153fc0b64be1a3d3d2d20051c4f35207eb23378cd4bb4689f6480239b67f1810",
+      "season": "秋"
+    },
+    {
+      "sha256": "c3c7e8944c048b587920a68488f92acd4a2f9c2756cdf423c3cf9f353361a313",
+      "season": "秋"
+    },
+    {
+      "sha256": "64203fecf47d8375d01759b9f92200392492cc0457fb385b07ef06b4d79c7f2b",
+      "season": "秋"
+    },
+    {
+      "sha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e",
+      "season": "秋"
+    }
+  ],
+  "music": [
+    {
+      "sha256": "a90d770c4b6005a3fa973904d344b135d87f9abfebc50e8c37d924a49bf3fd38"
+    },
+    {
+      "sha256": "3c5e94b4f9751ce4c5e888ad6fa4cc01a7760fbf214ab11cd1f2919a193cfcaa"
+    }
+  ]
+}

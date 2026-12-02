@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-11-22T02:31:53.812Z",
+  "autumnMoments": [
+    {
+      "alt": "藏起来的片刻 1",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/62820a3218ea767d.webp"
+    },
+    {
+      "alt": "藏起来的片刻 2",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/7438b6e9768c4b2f.webp"
+    },
+    {
+      "alt": "藏起来的片刻 3",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/153fc0b64be1a3d3.webp"
+    },
+    {
+      "alt": "藏起来的片刻 4",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/c3c7e8944c048b58.webp"
+    },
+    {
+      "alt": "藏起来的片刻 5",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/64203fecf47d8375.webp"
+    },
+    {
+      "alt": "藏起来的片刻 6",
+      "loaded": true,
+      "src": "/media/autumn/easter-egg/62820a3218ea767d.webp"
+    }
+  ],
+  "staticGalleryImages": [
+    {
+      "loaded": true,
+      "src": "/media/summer/collections/silver/59eed3b1efcfc592.webp"
+    },
+    {
+      "loaded": true,
+      "src": "/media/summer/collections/silver/f529234ab38e1333.webp"
+    },
+    {
+      "loaded": true,
+      "src": "/media/summer/collections/silver/dc39007ef15e7d39.webp"
+    },
+    {
+      "loaded": true,
+      "src": "/media/summer/collections/silver/d4c03733694182b3.webp"
+    },
+    {
+      "loaded": true,
+      "src": "/media/summer/collections/silver/9c0150a691eb092f.webp"
+    },
+    {
+      "loaded": true,
+      "src": "/media/summer/collections/silver/b166484e1b69f3dd.webp"
+    }
+  ],
+  "actionsVerified": [
+    "Autumn brand double click",
+    "Autumn brand two Enter presses",
+    "Robot found three times",
+    "All six scenes",
+    "Previous and next scene",
+    "Replay",
+    "Escape close and brand focus restoration",
+    "Tab focus loop",
+    "Summer scroll flip and reverse",
+    "Summer pool back image loaded",
+    "Gallery 5 and Furina 6 images loaded",
+    "Mobile 390x844 summer and autumn views",
+    "Winter portrait and lazy lower landscape",
+    "Spring and winter added page artwork",
+    "Static Pages game and readonly admin"
+  ],
+  "responsive": {
+    "width": 390,
+    "height": 844,
+    "summerOverflow": false,
+    "autumnOverflow": false,
+    "overrideReset": true
+  },
+  "limitations": [
+    "Reduced motion fallback inspected in source, OS setting not changed",
+    "Real admin not initialized or logged in"
+  ]
+}

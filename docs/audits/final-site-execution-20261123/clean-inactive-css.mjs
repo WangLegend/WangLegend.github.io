@@ -1,0 +1,12 @@
+import {createRequire} from 'node:module';
+import {readFile,writeFile,realpath,cp,mkdir} from 'node:fs/promises';
+const require=createRequire(await realpath('worlds-site/node_modules/vite/package.json'));
+const postcss=require('postcss');
+const path='worlds-site/src/pages.css',source=await readFile(path,'utf8'),css=postcss.parse(source),removed=[];
+const dead=/\.(?:about-art(?:-note)?|about-(?:autumn|summer|chapters|destinations|grid|margin)|spring-about-card|winter-about-(?:content|directory|panorama))(?![\w-])/;
+css.walkRules(rule=>{const selectors=postcss.list.comma(rule.selector),live=selectors.filter(s=>!dead.test(s));if(live.length===selectors.length)return;removed.push(...selectors.filter(s=>dead.test(s)));if(live.length)rule.selector=live.join(',');else rule.remove();});
+await mkdir('docs/revisions/final-site-execution-20261123/worlds-site/src',{recursive:true});
+await cp(path,'docs/revisions/final-site-execution-20261123/'+path);
+await writeFile(path,css.toString());
+await writeFile('docs/audits/final-site-execution-20261123/inactive-css.json',JSON.stringify({removed,retained:['about-copy','summer-about-letter']},null,2));
+console.log('Removed inactive about selectors:',removed.length);

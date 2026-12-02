@@ -1,0 +1,764 @@
+{
+  "name": "4313-autumn-friends-1280x800",
+  "capturedAfterBackendRestart": true,
+  "bodyClass": "",
+  "headings": [
+    "友链",
+    "GX404",
+    "Divergence",
+    "鸢尾花 Iris",
+    "Miao’s Blog",
+    "Suffine Hub",
+    "江木源",
+    "Traveritas",
+    "ivean",
+    "StackTao",
+    "Kallka",
+    "life journal"
+  ],
+  "htmlClass": "",
+  "iframes": [],
+  "images": [
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://gx404.com/favicon.ico"
+    },
+    {
+      "complete": true,
+      "loading": "lazy",
+      "naturalHeight": 64,
+      "naturalWidth": 64,
+      "src": "https://www.drleaves.icu/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://sakuraovo.site/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://nyachen.cn/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.sufine.top/favicon.ico"
+    },
+    {
+      "complete": true,
+      "loading": "lazy",
+      "naturalHeight": 256,
+      "naturalWidth": 256,
+      "src": "https://johnmuyuan.com/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://traveritas.is-a.dev/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://www.ivean.com/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://stacktao.cn/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://my-website-kallka.vercel.app/favicon.ico"
+    },
+    {
+      "complete": false,
+      "loading": "lazy",
+      "naturalHeight": 0,
+      "naturalWidth": 0,
+      "src": "https://blog.eigentime.org/favicon.ico"
+    }
+  ],
+  "language": "zh-CN",
+  "loading": false,
+  "rootVariables": {
+    "ink": "#292620",
+    "paper": "#f6f2eb"
+  },
+  "scrollWidth": 1265,
+  "sheets": [
+    "http://127.0.0.1:4313/assets/index-BVM53vjs.css",
+    "http://127.0.0.1:4313/assets/Knowledge-Cg_Aygm3.css",
+    "http://127.0.0.1:4313/assets/Pages-DyBaKbJE.css"
+  ],
+  "styles": [
+    {
+      "bounds": {
+        "height": 2418.15625,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "color": "rgb(0, 0, 0)",
+        "display": "block",
+        "font": "\"Noto Sans SC\"",
+        "fontSize": "16px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip visible",
+        "transform": "none"
+      },
+      "tag": "HTML"
+    },
+    {
+      "bounds": {
+        "height": 2418.15625,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "",
+      "style": {
+        "background": "rgb(246, 242, 235)",
+        "border": "0px none rgb(41, 38, 32)",
+        "boxShadow": "none",
+        "color": "rgb(41, 38, 32)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "clip visible",
+        "transform": "none"
+      },
+      "tag": "BODY"
+    },
+    {
+      "bounds": {
+        "height": 92,
+        "width": 1265,
+        "x": 0,
+        "y": 0
+      },
+      "class": "site-header",
+      "style": {
+        "background": "rgb(11, 23, 28)",
+        "border": "",
+        "boxShadow": "none",
+        "color": "rgb(217, 233, 231)",
+        "display": "flex",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "HEADER"
+    },
+    {
+      "bounds": {
+        "height": 2146.765625,
+        "width": 1265,
+        "x": 0,
+        "y": 92
+      },
+      "class": "",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(217, 233, 231)",
+        "boxShadow": "none",
+        "color": "rgb(217, 233, 231)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "MAIN"
+    },
+    {
+      "bounds": {
+        "height": 284.578125,
+        "width": 720,
+        "x": 106,
+        "y": 162
+      },
+      "class": "page-head",
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px none rgb(217, 233, 231)",
+        "boxShadow": "none",
+        "color": "rgb(217, 233, 231)",
+        "display": "block",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "15px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "HEADER"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 106,
+        "y": 621.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 115,
+        "y": 630.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 655.5,
+        "y": 621.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 664.5,
+        "y": 630.96875
+      },
+      "class": "is-loaded",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 106,
+        "y": 881.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 115,
+        "y": 890.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 655.5,
+        "y": 881.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 664.5,
+        "y": 890.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 106,
+        "y": 1141.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 115,
+        "y": 1150.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 655.5,
+        "y": 1141.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 664.5,
+        "y": 1150.96875
+      },
+      "class": "is-loaded",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 106,
+        "y": 1401.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 115,
+        "y": 1410.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 655.5,
+        "y": 1401.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 664.5,
+        "y": 1410.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 106,
+        "y": 1661.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 115,
+        "y": 1670.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 655.5,
+        "y": 1661.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 664.5,
+        "y": 1670.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 46,
+        "x": 106,
+        "y": 1921.96875
+      },
+      "class": "friend-avatar",
+      "style": {
+        "background": "rgb(24, 58, 60)",
+        "border": "1px solid rgb(41, 69, 74)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "hidden",
+        "transform": "none"
+      },
+      "tag": "SPAN"
+    },
+    {
+      "bounds": {
+        "height": 46,
+        "width": 44,
+        "x": 115,
+        "y": 1930.96875
+      },
+      "class": "",
+      "style": {
+        "background": "color(srgb 0.427451 0.776471 0.729412 / 0.07)",
+        "border": "0px none rgb(109, 198, 186)",
+        "boxShadow": "none",
+        "color": "rgb(109, 198, 186)",
+        "display": "grid",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "23px",
+        "objectFit": "cover",
+        "objectPosition": "50% 50%",
+        "overflow": "clip",
+        "transform": "none"
+      },
+      "tag": "IMG"
+    },
+    {
+      "bounds": {
+        "height": 99.390625,
+        "width": 1153,
+        "x": 56,
+        "y": 2318.765625
+      },
+      "class": "site-footer",
+      "style": {
+        "background": "rgb(11, 23, 28)",
+        "border": "",
+        "boxShadow": "none",
+        "color": "rgb(217, 233, 231)",
+        "display": "flex",
+        "font": "\"Microsoft YaHei\", \"PingFang SC\", system-ui, sans-serif",
+        "fontSize": "12px",
+        "objectFit": "fill",
+        "objectPosition": "50% 50%",
+        "overflow": "visible",
+        "transform": "none"
+      },
+      "tag": "FOOTER"
+    }
+  ],
+  "title": "只有我不存在的城市 — 陆循",
+  "url": "http://127.0.0.1:4313/autumn/friends",
+  "viewport": {
+    "height": 800,
+    "width": 1280
+  }
+}

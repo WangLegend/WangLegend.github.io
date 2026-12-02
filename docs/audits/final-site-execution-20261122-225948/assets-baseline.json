@@ -1,0 +1,661 @@
+{
+  "createdAt": "2026-11-22T15:00:35.370Z",
+  "desktopRoot": "C:/Users/Wang/Desktop/个站素材",
+  "desktop": [
+    {
+      "path": "图/冬/_cgi-bin_mmwebwx-bin_webwxgetmsgimg__&MsgID=1694892148757642012&skey=@crypt_fb406a62_dcd1cabd733a56b136f4a16d016fa29d&mmweb_appid=wx_webfilehelper.jfif",
+      "bytes": 2716542,
+      "modifiedAt": "2026-11-21T16:09:50.561Z",
+      "sha256": "83a83f6e12e3c729fefcf7758a68f49fea636044ea5a3ab49d8352b184cacecf"
+    },
+    {
+      "path": "图/冬/【哲风壁纸】二次元-冬日.jpg",
+      "bytes": 640393,
+      "modifiedAt": "2026-09-21T14:07:23.000Z",
+      "sha256": "6f08822da52957966201f2bc412593f8eede4a8f2eb0fb4bb7ec3f7c4192057d"
+    },
+    {
+      "path": "图/冬/【哲风壁纸】傍晚路灯-山脉-水面.png",
+      "bytes": 3129306,
+      "modifiedAt": "2025-11-12T04:27:44.000Z",
+      "sha256": "7b4a9a1158e06d13308d3d5061a4b1f11163883c9261a59a9bc49a3f1ced4543"
+    },
+    {
+      "path": "图/冬/【哲风壁纸】冬季-居民区-木屋.jpg",
+      "bytes": 1965622,
+      "modifiedAt": "2026-11-20T16:08:12.000Z",
+      "sha256": "b68f2da7d742e7fe6b443d442964f86b685d88b14a394a5c5d4cbf8eed90f942"
+    },
+    {
+      "path": "图/冬/【哲风壁纸】卡通-小木屋-手绘.png",
+      "bytes": 582636,
+      "modifiedAt": "2025-11-24T02:33:06.000Z",
+      "sha256": "9a442d3d67f31d5541f86d6a57405a8b107f99bb227e186acc74721ca2042021"
+    },
+    {
+      "path": "图/冬/冬.txt",
+      "bytes": 57,
+      "modifiedAt": "2026-11-20T16:18:48.000Z",
+      "sha256": "47831b1f6b1212130e3867122f215e56d918ebe2b3d7dc3967fb717c40ee4cc2"
+    },
+    {
+      "path": "图/夏/Invoice-27089501.pdf",
+      "bytes": 19765,
+      "modifiedAt": "2026-11-22T05:06:27.840Z",
+      "sha256": "06262d3ea6647c16586a0ad11edd63aa1729d829ae90c273a4d180b9692e5886"
+    },
+    {
+      "path": "图/夏/img12b-bouquet-filled-4k.jpg",
+      "bytes": 1996671,
+      "modifiedAt": "2026-11-21T18:06:24.253Z",
+      "sha256": "0d18f7a3628b06fb0e5847d61b06f8bf77faca8c456f75b0f7fd345b478d2778"
+    },
+    {
+      "path": "图/夏/img13-polaroid-pool-4k.jpg",
+      "bytes": 1420586,
+      "modifiedAt": "2026-11-21T18:06:15.578Z",
+      "sha256": "873533860658922f2ad667fae76c3d29a638bb0a3d9770719b7d506f745ec139"
+    },
+    {
+      "path": "图/夏/origin-cert.pem",
+      "bytes": 1671,
+      "modifiedAt": "2026-11-22T07:12:14.121Z",
+      "sha256": "bb40de027dd2085231f404638b771141e72701d63f49bcbc7c5e98180091a01a"
+    },
+    {
+      "path": "图/夏/origin-key.pem",
+      "bytes": 1704,
+      "modifiedAt": "2026-11-22T07:12:09.841Z",
+      "sha256": "243c17478d3e48723e6e8d8f7df60394fbd7191ff6301aa52e8f34e1a517210f"
+    },
+    {
+      "path": "图/夏/专题2/4K 超分图.jfif",
+      "bytes": 1754021,
+      "modifiedAt": "2026-11-21T15:35:54.485Z",
+      "sha256": "d4c03733694182b357cdacd24d2633aabfc8e01c2cf5b7cde2d86b6f0e7fc64d"
+    },
+    {
+      "path": "图/夏/专题2/img20-white-roses-4k.jpg",
+      "bytes": 1863050,
+      "modifiedAt": "2026-11-21T18:05:41.968Z",
+      "sha256": "dc39007ef15e7d39d9f160c77636965edfcb3d8fe4cf4b2dcfbdb980ff6ab6ad"
+    },
+    {
+      "path": "图/夏/专题2/水下图 4K.jfif",
+      "bytes": 573160,
+      "modifiedAt": "2026-11-21T15:16:13.469Z",
+      "sha256": "9c0150a691eb092fa024888f0c03ccd7807e6da985e92653eb4ffc96c44bbadf"
+    },
+    {
+      "path": "图/夏/专题2/水中特写 4K.jfif",
+      "bytes": 910247,
+      "modifiedAt": "2026-11-21T15:16:57.027Z",
+      "sha256": "b166484e1b69f3dd0bd83ddd72d22f2c5a75f555872d37f83dfbd6cc1dd473ff"
+    },
+    {
+      "path": "图/夏/专题2/海边白裙 4K.jfif",
+      "bytes": 845359,
+      "modifiedAt": "2026-11-21T15:16:54.552Z",
+      "sha256": "59eed3b1efcfc592e9dc6de966248b86939bececbf2bc7a432b91b3b280536ac"
+    },
+    {
+      "path": "图/夏/专题2/钢琴图 8K 版.jfif",
+      "bytes": 5003786,
+      "modifiedAt": "2026-11-21T15:16:50.252Z",
+      "sha256": "f529234ab38e13335c1957e1c70ab9da650f725dc4eb72f1f5eea2ede0bd1959"
+    },
+    {
+      "path": "图/夏/画廊专题/jk__-wink.jpg",
+      "bytes": 1591399,
+      "modifiedAt": "2026-11-21T16:22:57.836Z",
+      "sha256": "bdea6ad3f4e0de27cea0c9b703a9b729d200c59b0ecd852348599371a4633211"
+    },
+    {
+      "path": "图/夏/画廊专题/湖边亭子 4K.jfif",
+      "bytes": 1817571,
+      "modifiedAt": "2026-11-21T15:16:42.517Z",
+      "sha256": "ae86250218ad1b75345bb8e7b9aace8dc8e3251e5cbc31cbf839095ad0a93672"
+    },
+    {
+      "path": "图/夏/画廊专题/车站走廊 8K.jfif",
+      "bytes": 3603038,
+      "modifiedAt": "2026-11-21T16:10:36.808Z",
+      "sha256": "ac05e4c0760e41dc1e83e1c4c05eb722fbebd7d62434e738f727f777f9ff4f1d"
+    },
+    {
+      "path": "图/夏/画廊专题/雪地 4K.jfif",
+      "bytes": 1702403,
+      "modifiedAt": "2026-11-21T15:16:39.744Z",
+      "sha256": "adc183049e70f7c68447b8fd9787e50b8c378639af5ed97a14806bdf0bcb2e0e"
+    },
+    {
+      "path": "图/夏/画廊专题/香港街头 4K.jfif",
+      "bytes": 2065784,
+      "modifiedAt": "2026-11-21T15:16:36.817Z",
+      "sha256": "5adc3d8c1002ff6bc6054a521b9d1f0fc8a8315b2b049f44d081a991c3fc7c5a"
+    },
+    {
+      "path": "图/春/_cgi-bin_mmwebwx-bin_webwxgetmsgimg__&MsgID=4201490244993986519&skey=@crypt_fb406a62_dcd1cabd733a56b136f4a16d016fa29d&mmweb_appid=wx_webfilehelper.jfif",
+      "bytes": 1450679,
+      "modifiedAt": "2026-11-21T16:09:50.169Z",
+      "sha256": "5354a95c73112922a574dfff20c3fe189e541c5aa09c9c6d46906292b80f4f91"
+    },
+    {
+      "path": "图/春/【哲风壁纸】jk制服-夏日.jpg",
+      "bytes": 1932196,
+      "modifiedAt": "2026-09-28T01:57:48.000Z",
+      "sha256": "74070895c33aa6bc5acae9b880fae3697d73632ee88a410900503281a8fa4e4f"
+    },
+    {
+      "path": "图/秋/wallhaven-1py859_2560x1600.png",
+      "bytes": 8134361,
+      "modifiedAt": "2026-01-02T11:13:12.000Z",
+      "sha256": "ad127e3d39af13960711bb727064b2b4414aa87cfa5b224ce276b09c31aef638"
+    },
+    {
+      "path": "图/秋/【哲风壁纸】HH-伦敦-伦敦地标.jpg",
+      "bytes": 8728206,
+      "modifiedAt": "2026-11-20T15:22:48.000Z",
+      "sha256": "c26bf4e9a188354e7aecb195550ced7a3fef2f8672368f0e565192fed304bbbc"
+    },
+    {
+      "path": "图/秋/【哲风壁纸】中式古建-传统建筑.jpg",
+      "bytes": 1929865,
+      "modifiedAt": "2026-11-17T09:28:01.000Z",
+      "sha256": "e3ddd51d270e9166c5fc6e9e219ac6324af8a7d8425e1c8869dd1562af86d037"
+    },
+    {
+      "path": "图/秋/新建文本文档.txt",
+      "bytes": 42,
+      "modifiedAt": "2026-11-21T16:05:32.336Z",
+      "sha256": "de266cca31a93b19253d8a481ee6a865067620d69431ea9649649b28e3cc44ff"
+    },
+    {
+      "path": "图/秋/秋季彩蛋素材/img14-robot-sunset-selfie-4k.jpg",
+      "bytes": 901052,
+      "modifiedAt": "2026-11-21T18:04:49.627Z",
+      "sha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e"
+    },
+    {
+      "path": "图/秋/秋季彩蛋素材/img17-robot-rooftop-hug-4k.jpg",
+      "bytes": 2200977,
+      "modifiedAt": "2026-11-21T18:04:31.364Z",
+      "sha256": "7438b6e9768c4b2f4dd3809bf87d63e2522d7205f5d2d78a903f2072f82d7e3c"
+    },
+    {
+      "path": "图/秋/秋季彩蛋素材/img18-robot-night-road-4k.jpg",
+      "bytes": 1369212,
+      "modifiedAt": "2026-11-21T18:04:37.535Z",
+      "sha256": "153fc0b64be1a3d3d2d20051c4f35207eb23378cd4bb4689f6480239b67f1810"
+    },
+    {
+      "path": "图/秋/秋季彩蛋素材/img19-robot-mcdonalds-4k.jpg",
+      "bytes": 3195995,
+      "modifiedAt": "2026-11-21T18:04:44.369Z",
+      "sha256": "c3c7e8944c048b587920a68488f92acd4a2f9c2756cdf423c3cf9f353361a313"
+    },
+    {
+      "path": "图/秋/秋季彩蛋素材/机器人冰淇淋车日落 4K.jfif",
+      "bytes": 1446496,
+      "modifiedAt": "2026-11-21T18:04:21.285Z",
+      "sha256": "64203fecf47d8375d01759b9f92200392492cc0457fb385b07ef06b4d79c7f2b"
+    },
+    {
+      "path": "图/秋/秋季彩蛋素材/机器人日落自拍 4K.jfif",
+      "bytes": 901052,
+      "modifiedAt": "2026-11-21T18:04:19.108Z",
+      "sha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e"
+    },
+    {
+      "path": "音频/夏/小霞 _ 海洋Bo - 向云端 (V0).mp3",
+      "bytes": 8369890,
+      "modifiedAt": "2026-03-06T00:35:50.000Z",
+      "sha256": "a90d770c4b6005a3fa973904d344b135d87f9abfebc50e8c37d924a49bf3fd38"
+    },
+    {
+      "path": "音频/春/田馥甄 - 你就不要想起我.mp3",
+      "bytes": 12211303,
+      "modifiedAt": "2026-10-19T11:11:34.000Z",
+      "sha256": "3c5e94b4f9751ce4c5e888ad6fa4cc01a7760fbf214ab11cd1f2919a193cfcaa"
+    }
+  ],
+  "library": [
+    {
+      "path": "冬/【哲风壁纸】二次元-冬日.jpg",
+      "bytes": 640393,
+      "modifiedAt": "2026-09-21T14:07:23.000Z",
+      "sha256": "6f08822da52957966201f2bc412593f8eede4a8f2eb0fb4bb7ec3f7c4192057d"
+    },
+    {
+      "path": "冬/【哲风壁纸】傍晚路灯-山脉-水面.png",
+      "bytes": 3129306,
+      "modifiedAt": "2025-11-12T04:27:44.000Z",
+      "sha256": "7b4a9a1158e06d13308d3d5061a4b1f11163883c9261a59a9bc49a3f1ced4543"
+    },
+    {
+      "path": "冬/【哲风壁纸】冬季-居民区-木屋.jpg",
+      "bytes": 1965622,
+      "modifiedAt": "2026-11-20T16:08:12.000Z",
+      "sha256": "b68f2da7d742e7fe6b443d442964f86b685d88b14a394a5c5d4cbf8eed90f942"
+    },
+    {
+      "path": "冬/【哲风壁纸】卡通-小木屋-手绘.png",
+      "bytes": 582636,
+      "modifiedAt": "2025-11-24T02:33:06.000Z",
+      "sha256": "9a442d3d67f31d5541f86d6a57405a8b107f99bb227e186acc74721ca2042021"
+    },
+    {
+      "path": "冬/列车窗边.jpg",
+      "bytes": 2716542,
+      "modifiedAt": "2026-11-21T16:09:50.561Z",
+      "sha256": "83a83f6e12e3c729fefcf7758a68f49fea636044ea5a3ab49d8352b184cacecf"
+    },
+    {
+      "path": "夏/img12b-bouquet-filled-4k.jpg",
+      "bytes": 1996671,
+      "modifiedAt": "2026-11-21T18:06:24.253Z",
+      "sha256": "0d18f7a3628b06fb0e5847d61b06f8bf77faca8c456f75b0f7fd345b478d2778"
+    },
+    {
+      "path": "夏/img13-polaroid-pool-4k.jpg",
+      "bytes": 1420586,
+      "modifiedAt": "2026-11-21T18:06:15.578Z",
+      "sha256": "873533860658922f2ad667fae76c3d29a638bb0a3d9770719b7d506f745ec139"
+    },
+    {
+      "path": "夏/专题2/4K 超分图.jpg",
+      "bytes": 1754021,
+      "modifiedAt": "2026-11-21T15:35:54.485Z",
+      "sha256": "d4c03733694182b357cdacd24d2633aabfc8e01c2cf5b7cde2d86b6f0e7fc64d"
+    },
+    {
+      "path": "夏/专题2/img20-white-roses-4k.jpg",
+      "bytes": 1863050,
+      "modifiedAt": "2026-11-21T18:05:41.968Z",
+      "sha256": "dc39007ef15e7d39d9f160c77636965edfcb3d8fe4cf4b2dcfbdb980ff6ab6ad"
+    },
+    {
+      "path": "夏/专题2/水下图 4K.jpg",
+      "bytes": 573160,
+      "modifiedAt": "2026-11-21T15:16:13.469Z",
+      "sha256": "9c0150a691eb092fa024888f0c03ccd7807e6da985e92653eb4ffc96c44bbadf"
+    },
+    {
+      "path": "夏/专题2/水中特写 4K.jpg",
+      "bytes": 910247,
+      "modifiedAt": "2026-11-21T15:16:57.027Z",
+      "sha256": "b166484e1b69f3dd0bd83ddd72d22f2c5a75f555872d37f83dfbd6cc1dd473ff"
+    },
+    {
+      "path": "夏/专题2/海边白裙 4K.jpg",
+      "bytes": 845359,
+      "modifiedAt": "2026-11-21T15:16:54.552Z",
+      "sha256": "59eed3b1efcfc592e9dc6de966248b86939bececbf2bc7a432b91b3b280536ac"
+    },
+    {
+      "path": "夏/专题2/钢琴图 8K 版.jpg",
+      "bytes": 5003786,
+      "modifiedAt": "2026-11-21T15:16:50.252Z",
+      "sha256": "f529234ab38e13335c1957e1c70ab9da650f725dc4eb72f1f5eea2ede0bd1959"
+    },
+    {
+      "path": "夏/画廊专题/jk__-wink.jpg",
+      "bytes": 1591399,
+      "modifiedAt": "2026-11-21T16:22:57.836Z",
+      "sha256": "bdea6ad3f4e0de27cea0c9b703a9b729d200c59b0ecd852348599371a4633211"
+    },
+    {
+      "path": "夏/画廊专题/湖边亭子 4K.jpg",
+      "bytes": 1817571,
+      "modifiedAt": "2026-11-21T15:16:42.517Z",
+      "sha256": "ae86250218ad1b75345bb8e7b9aace8dc8e3251e5cbc31cbf839095ad0a93672"
+    },
+    {
+      "path": "夏/画廊专题/车站走廊 8K.jpg",
+      "bytes": 3603038,
+      "modifiedAt": "2026-11-21T16:10:36.808Z",
+      "sha256": "ac05e4c0760e41dc1e83e1c4c05eb722fbebd7d62434e738f727f777f9ff4f1d"
+    },
+    {
+      "path": "夏/画廊专题/雪地 4K.jpg",
+      "bytes": 1702403,
+      "modifiedAt": "2026-11-21T15:16:39.744Z",
+      "sha256": "adc183049e70f7c68447b8fd9787e50b8c378639af5ed97a14806bdf0bcb2e0e"
+    },
+    {
+      "path": "夏/画廊专题/香港街头 4K.jpg",
+      "bytes": 2065784,
+      "modifiedAt": "2026-11-21T15:16:36.817Z",
+      "sha256": "5adc3d8c1002ff6bc6054a521b9d1f0fc8a8315b2b049f44d081a991c3fc7c5a"
+    },
+    {
+      "path": "春/【哲风壁纸】jk制服-夏日.jpg",
+      "bytes": 1932196,
+      "modifiedAt": "2026-09-28T01:57:48.000Z",
+      "sha256": "74070895c33aa6bc5acae9b880fae3697d73632ee88a410900503281a8fa4e4f"
+    },
+    {
+      "path": "春/月夜花枝.jpg",
+      "bytes": 1450679,
+      "modifiedAt": "2026-11-21T16:09:50.169Z",
+      "sha256": "5354a95c73112922a574dfff20c3fe189e541c5aa09c9c6d46906292b80f4f91"
+    },
+    {
+      "path": "秋/wallhaven-1py859_2560x1600.png",
+      "bytes": 8134361,
+      "modifiedAt": "2026-01-02T11:13:12.000Z",
+      "sha256": "ad127e3d39af13960711bb727064b2b4414aa87cfa5b224ce276b09c31aef638"
+    },
+    {
+      "path": "秋/【哲风壁纸】HH-伦敦-伦敦地标.jpg",
+      "bytes": 8728206,
+      "modifiedAt": "2026-11-20T15:22:48.000Z",
+      "sha256": "c26bf4e9a188354e7aecb195550ced7a3fef2f8672368f0e565192fed304bbbc"
+    },
+    {
+      "path": "秋/【哲风壁纸】中式古建-传统建筑.jpg",
+      "bytes": 1929865,
+      "modifiedAt": "2026-11-17T09:28:01.000Z",
+      "sha256": "e3ddd51d270e9166c5fc6e9e219ac6324af8a7d8425e1c8869dd1562af86d037"
+    },
+    {
+      "path": "秋/秋季彩蛋素材/img14-robot-sunset-selfie-4k.jpg",
+      "bytes": 901052,
+      "modifiedAt": "2026-11-21T18:04:49.627Z",
+      "sha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e"
+    },
+    {
+      "path": "秋/秋季彩蛋素材/img17-robot-rooftop-hug-4k.jpg",
+      "bytes": 2200977,
+      "modifiedAt": "2026-11-21T18:04:31.364Z",
+      "sha256": "7438b6e9768c4b2f4dd3809bf87d63e2522d7205f5d2d78a903f2072f82d7e3c"
+    },
+    {
+      "path": "秋/秋季彩蛋素材/img18-robot-night-road-4k.jpg",
+      "bytes": 1369212,
+      "modifiedAt": "2026-11-21T18:04:37.535Z",
+      "sha256": "153fc0b64be1a3d3d2d20051c4f35207eb23378cd4bb4689f6480239b67f1810"
+    },
+    {
+      "path": "秋/秋季彩蛋素材/img19-robot-mcdonalds-4k.jpg",
+      "bytes": 3195995,
+      "modifiedAt": "2026-11-21T18:04:44.369Z",
+      "sha256": "c3c7e8944c048b587920a68488f92acd4a2f9c2756cdf423c3cf9f353361a313"
+    },
+    {
+      "path": "秋/秋季彩蛋素材/机器人冰淇淋车日落 4K.jpg",
+      "bytes": 1446496,
+      "modifiedAt": "2026-11-21T18:04:21.285Z",
+      "sha256": "64203fecf47d8375d01759b9f92200392492cc0457fb385b07ef06b4d79c7f2b"
+    },
+    {
+      "path": "秋/秋季彩蛋素材/机器人日落自拍 4K.jpg",
+      "bytes": 901052,
+      "modifiedAt": "2026-11-21T18:04:19.108Z",
+      "sha256": "62820a3218ea767d7f605bd23303d80adfac295f7e813329cd060a87b6aca62e"
+    }
+  ],
+  "desktopVsPrevious": {
+    "added": [
+      {
+        "path": "图/冬/冬.txt",
+        "bytes": 57,
+        "modifiedAt": "2026-11-20T16:18:48.000Z",
+        "sha256": "47831b1f6b1212130e3867122f215e56d918ebe2b3d7dc3967fb717c40ee4cc2"
+      },
+      {
+        "path": "图/夏/Invoice-27089501.pdf",
+        "bytes": 19765,
+        "modifiedAt": "2026-11-22T05:06:27.840Z",
+        "sha256": "06262d3ea6647c16586a0ad11edd63aa1729d829ae90c273a4d180b9692e5886"
+      },
+      {
+        "path": "图/夏/origin-cert.pem",
+        "bytes": 1671,
+        "modifiedAt": "2026-11-22T07:12:14.121Z",
+        "sha256": "bb40de027dd2085231f404638b771141e72701d63f49bcbc7c5e98180091a01a"
+      },
+      {
+        "path": "图/夏/origin-key.pem",
+        "bytes": 1704,
+        "modifiedAt": "2026-11-22T07:12:09.841Z",
+        "sha256": "243c17478d3e48723e6e8d8f7df60394fbd7191ff6301aa52e8f34e1a517210f"
+      },
+      {
+        "path": "图/秋/新建文本文档.txt",
+        "bytes": 42,
+        "modifiedAt": "2026-11-21T16:05:32.336Z",
+        "sha256": "de266cca31a93b19253d8a481ee6a865067620d69431ea9649649b28e3cc44ff"
+      },
+      {
+        "path": "音频/夏/小霞 _ 海洋Bo - 向云端 (V0).mp3",
+        "bytes": 8369890,
+        "modifiedAt": "2026-03-06T00:35:50.000Z",
+        "sha256": "a90d770c4b6005a3fa973904d344b135d87f9abfebc50e8c37d924a49bf3fd38"
+      },
+      {
+        "path": "音频/春/田馥甄 - 你就不要想起我.mp3",
+        "bytes": 12211303,
+        "modifiedAt": "2026-10-19T11:11:34.000Z",
+        "sha256": "3c5e94b4f9751ce4c5e888ad6fa4cc01a7760fbf214ab11cd1f2919a193cfcaa"
+      }
+    ],
+    "changed": [],
+    "missing": [],
+    "sameHashRenamed": []
+  },
+  "imageSourceWithoutIdenticalLibraryCopy": [],
+  "libraryManifestMismatch": [],
+  "webDerivatives": [
+    {
+      "path": "media/autumn/easter-egg/153fc0b64be1a3d3.webp",
+      "bytes": 120128,
+      "modifiedAt": "2026-11-21T18:10:19.589Z",
+      "sha256": "38dfc526dc307ac53d518eee4fa060cf893f12e39af27683a306f928bcf534a2"
+    },
+    {
+      "path": "media/autumn/easter-egg/62820a3218ea767d.webp",
+      "bytes": 142456,
+      "modifiedAt": "2026-11-21T18:10:22.776Z",
+      "sha256": "ff171a9db8e822f4e6dcaff9cbe8d0b8f322a46863ccc605664bcf89245dbe0c"
+    },
+    {
+      "path": "media/autumn/easter-egg/64203fecf47d8375.webp",
+      "bytes": 245672,
+      "modifiedAt": "2026-11-21T18:10:21.897Z",
+      "sha256": "ab4bd801acf048b7a7be2ada570d797752cbd1485238bd901344d9ddabd379d9"
+    },
+    {
+      "path": "media/autumn/easter-egg/7438b6e9768c4b2f.webp",
+      "bytes": 189834,
+      "modifiedAt": "2026-11-21T18:10:18.650Z",
+      "sha256": "3d81bd707f8568186c39b852a94ecd3349253afa93b25870364bc552033492b1"
+    },
+    {
+      "path": "media/autumn/easter-egg/c3c7e8944c048b58.webp",
+      "bytes": 291934,
+      "modifiedAt": "2026-11-21T18:10:20.662Z",
+      "sha256": "10f78bb301fcd6384c0ee414eb0c50568c4f186c17d57d1a7d4f92197f521d18"
+    },
+    {
+      "path": "media/autumn/hero-negative.jpg",
+      "bytes": 102147,
+      "modifiedAt": "2026-11-21T00:17:03.160Z",
+      "sha256": "79ed70a6763b157af269a98d51f68d4b6c4cb41bb23e686c77f7b0eccb0c0177"
+    },
+    {
+      "path": "media/autumn/hero-original.jpg",
+      "bytes": 358893,
+      "modifiedAt": "2026-11-21T00:20:29.048Z",
+      "sha256": "3bc5796044f5fd7e28d33a8fda92e19513402af5dd314488c5d5e5f5607fa434"
+    },
+    {
+      "path": "media/autumn/image-1.webp",
+      "bytes": 572598,
+      "modifiedAt": "2026-11-20T16:27:50.067Z",
+      "sha256": "b37d7b4e5d93b407db198a3438c08a4b01b31da8ffbaa15637bac3ad71f5320f"
+    },
+    {
+      "path": "media/autumn/image-2.webp",
+      "bytes": 217972,
+      "modifiedAt": "2026-11-20T16:27:51.186Z",
+      "sha256": "aae2a9afe89bea707efb2f96ab0fe1356e5d0e045485faf886e255e62335b929"
+    },
+    {
+      "path": "media/autumn/image-3.webp",
+      "bytes": 409958,
+      "modifiedAt": "2026-11-20T16:27:51.913Z",
+      "sha256": "209c051d19b1765a29719742486267277e2ead676f49ad61a979998871cceb7b"
+    },
+    {
+      "path": "media/autumn/knowledge-left.jpg",
+      "bytes": 209711,
+      "modifiedAt": "2026-11-21T00:37:05.788Z",
+      "sha256": "30706bc87f5bf5b22db4dc8fbfd5cb65f31e2aa48c5928ece8b2f1aace7fccba"
+    },
+    {
+      "path": "media/autumn/knowledge-right.jpg",
+      "bytes": 220459,
+      "modifiedAt": "2026-11-21T00:37:24.737Z",
+      "sha256": "6550127bbe7d355d6d19c73f4fd445d1db483a7e16fdb63cb49400b7ea097430"
+    },
+    {
+      "path": "media/spring/image-1.webp",
+      "bytes": 764532,
+      "modifiedAt": "2026-11-20T16:27:48.384Z",
+      "sha256": "be17c2bcb315a2ce0b491507f66a90e99a80cf27d8dedc0d68b75356f0c41c36"
+    },
+    {
+      "path": "media/spring/library/5354a95c73112922.webp",
+      "bytes": 148824,
+      "modifiedAt": "2026-11-21T18:02:19.591Z",
+      "sha256": "5f7147c0b606c17f0dd2c0fdca0e37d604e64d4033c13aaa3b40846d9950596a"
+    },
+    {
+      "path": "media/spring/library/74070895c33aa6bc.webp",
+      "bytes": 222528,
+      "modifiedAt": "2026-11-21T18:02:20.394Z",
+      "sha256": "636c1b5c70187bd2ca6b0b016a8cfe5a6feb95daf74320afce6aaf273b9a810d"
+    },
+    {
+      "path": "media/summer/collections/silver/59eed3b1efcfc592.webp",
+      "bytes": 154400,
+      "modifiedAt": "2026-11-21T16:25:03.212Z",
+      "sha256": "5e6d9b9b057c4a1d3533838d2403dc439b86d08b95d2237ebe1b40df97941891"
+    },
+    {
+      "path": "media/summer/collections/silver/9c0150a691eb092f.webp",
+      "bytes": 91520,
+      "modifiedAt": "2026-11-21T16:25:01.781Z",
+      "sha256": "a686b940cb0c2df492f5dad925bd157f9cacb537ebfdfd00dc05d552064e90b3"
+    },
+    {
+      "path": "media/summer/collections/silver/b166484e1b69f3dd.webp",
+      "bytes": 167538,
+      "modifiedAt": "2026-11-21T16:25:02.510Z",
+      "sha256": "624aeae7d341312d6534c4147215f04fbcc1b13465eb18e900e41a66d52d4ef8"
+    },
+    {
+      "path": "media/summer/collections/silver/d4c03733694182b3.webp",
+      "bytes": 389060,
+      "modifiedAt": "2026-11-21T16:25:01.051Z",
+      "sha256": "5fee61e7db8180dcc6697f7b9a5316dc0c431827c895f8ee451f388661600f6c"
+    },
+    {
+      "path": "media/summer/collections/silver/dc39007ef15e7d39.webp",
+      "bytes": 402964,
+      "modifiedAt": "2026-11-21T18:10:16.799Z",
+      "sha256": "9bcdfa692f039297592e5ecf97f8ffeb2092034b667f2e954c52da165f296fa7"
+    },
+    {
+      "path": "media/summer/collections/silver/f529234ab38e1333.webp",
+      "bytes": 426688,
+      "modifiedAt": "2026-11-21T16:25:04.489Z",
+      "sha256": "df1b743ef247e201edce9ba84533f86b1770f6a47dc02a0e48bed9abe0dfee9e"
+    },
+    {
+      "path": "media/summer/collections/travel/5adc3d8c1002ff6b.webp",
+      "bytes": 460460,
+      "modifiedAt": "2026-11-21T16:25:09.354Z",
+      "sha256": "f4b35c13ca91b7454e3a0f1807c070c7bb17ecc59884d7169dd8bdc3a6f84718"
+    },
+    {
+      "path": "media/summer/collections/travel/ac05e4c0760e41dc.webp",
+      "bytes": 275148,
+      "modifiedAt": "2026-11-21T16:25:07.563Z",
+      "sha256": "65c29ade73bb70221da79c5b38da37ece3a884f48f5a356135e356e48773513c"
+    },
+    {
+      "path": "media/summer/collections/travel/adc183049e70f7c6.webp",
+      "bytes": 381114,
+      "modifiedAt": "2026-11-21T16:25:08.422Z",
+      "sha256": "d31d6364f93eda27f3bc1b5040b378e40ee95f4a1228354ff21b0f447bf1bd5a"
+    },
+    {
+      "path": "media/summer/collections/travel/ae86250218ad1b75.webp",
+      "bytes": 420836,
+      "modifiedAt": "2026-11-21T16:25:06.415Z",
+      "sha256": "56647cb1c3e04b9afa5c4015c00c96941d45142f763c32c42a803f77e5d61be1"
+    },
+    {
+      "path": "media/summer/collections/travel/bdea6ad3f4e0de27.webp",
+      "bytes": 829442,
+      "modifiedAt": "2026-11-21T16:25:05.534Z",
+      "sha256": "65b8d9f5d1d65095d8fdb0f80d8362c3e49a3b6a3fa56e9fa5606d852ff454b6"
+    },
+    {
+      "path": "media/summer/image-1.webp",
+      "bytes": 207052,
+      "modifiedAt": "2026-11-20T16:27:49.076Z",
+      "sha256": "64394dbd763f69cb1e5007c582c4d2a8c332944c859bc6a61246167a3625002d"
+    },
+    {
+      "path": "media/summer/opening/0d18f7a3628b06fb.webp",
+      "bytes": 467868,
+      "modifiedAt": "2026-11-21T18:10:15.087Z",
+      "sha256": "5c53a3c50eb56780bf24806cb527a80bacaf39c49c97450260ae36a47a0f6aa4"
+    },
+    {
+      "path": "media/summer/opening/873533860658922f.webp",
+      "bytes": 286110,
+      "modifiedAt": "2026-11-21T18:10:15.899Z",
+      "sha256": "61a685a78b1f1fba4451555f81a2a4b9b34bfe08cc385e78daaa09da35e934f0"
+    },
+    {
+      "path": "media/winter/image-1.webp",
+      "bytes": 183818,
+      "modifiedAt": "2026-11-20T16:27:52.371Z",
+      "sha256": "48376be198b5f5ef43b4acdd77730e60a1a0ea34d18fe0c2c550385f59d0ff78"
+    },
+    {
+      "path": "media/winter/image-2.webp",
+      "bytes": 168712,
+      "modifiedAt": "2026-11-20T16:27:53.126Z",
+      "sha256": "6349527cd18d7a183817109f0353ee1d5b50f801bb878f10658b6040aa35c78f"
+    },
+    {
+      "path": "media/winter/image-3.webp",
+      "bytes": 173848,
+      "modifiedAt": "2026-11-20T16:27:54.245Z",
+      "sha256": "6b0f93aee11cbc5e09b8d8fc236ab1a678c2a1ecbd88064958ed3da93cfaa3b8"
+    },
+    {
+      "path": "media/winter/image-4.webp",
+      "bytes": 181262,
+      "modifiedAt": "2026-11-20T16:27:55.194Z",
+      "sha256": "cd4bff137c1e5a6b4053b74786a8b920e878c0e69e12b938404c9053453e1cdf"
+    },
+    {
+      "path": "media/winter/image-5.webp",
+      "bytes": 148222,
+      "modifiedAt": "2026-11-20T16:27:55.911Z",
+      "sha256": "24302192a27cf948230af3f5ee8bd0761a6e23395a0f85ce3fa935c54a6622f7"
+    },
+    {
+      "path": "media/winter/library/83a83f6e12e3c729.webp",
+      "bytes": 157848,
+      "modifiedAt": "2026-11-21T18:02:18.641Z",
+      "sha256": "a6c4c952ea8f09e210613c4818b81681f89188f7058b0db1d96962534c630c6f"
+    }
+  ]
+}

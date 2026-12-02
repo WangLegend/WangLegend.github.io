@@ -1,0 +1,13 @@
+{
+  "desktop": {
+    "panelLeft": 68.171875,
+    "panelRight": 916.5625,
+    "panelWidth": 848.390625,
+    "columns": 2
+  },
+  "mobile": {
+    "overflow": false,
+    "panelTop": 405.109375,
+    "panelWidth": 347
+  }
+}

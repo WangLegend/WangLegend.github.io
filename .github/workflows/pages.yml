@@ -1,0 +1,78 @@
+name: Verify and deploy Pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            worlds-site/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir worlds-site install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm --dir worlds-site test
+      - name: Check Pages configuration
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Derive safe Pages origin and base
+        env:
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_OVERRIDE: ${{ vars.PUBLIC_SITE }}
+          BASE_OVERRIDE: ${{ vars.PUBLIC_BASE }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {appendFileSync} from 'node:fs';
+          const match = /^([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)$/.exec(process.env.GITHUB_REPOSITORY || '');
+          if (!match) throw Error('Invalid GITHUB_REPOSITORY');
+          const [, owner, repo] = match;
+          const {PAGES_ORIGIN, PAGES_BASE_PATH, SITE_OVERRIDE, BASE_OVERRIDE} = process.env;
+          const site = new URL(SITE_OVERRIDE || PAGES_ORIGIN || `https://${owner}.github.io`);
+          if (site.protocol !== 'https:' || site.username || site.password || site.pathname !== '/' || site.search || site.hash) throw Error('PUBLIC_SITE must be an HTTPS origin');
+          const fallback = repo.toLowerCase() === `${owner.toLowerCase()}.github.io` ? '/' : `/${repo}/`;
+          const rawBase = BASE_OVERRIDE || (PAGES_ORIGIN ? PAGES_BASE_PATH || '/' : SITE_OVERRIDE ? '/' : fallback);
+          const base = rawBase === '/' ? '/' : rawBase.replace(/\/$/, '') + '/';
+          if (!/^\/(?:[A-Za-z0-9_.-]+\/)*$/.test(base) || base.split('/').some(p => p === '.' || p === '..')) throw Error('Invalid PUBLIC_BASE');
+          appendFileSync(process.env.GITHUB_ENV, `PUBLIC_SITE=${site.origin}\nPUBLIC_BASE=${base}\n`);
+          NODE
+      - run: pnpm build
+      - run: pnpm run check:dist
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,302 @@
+[
+  {
+    "path": "README.md",
+    "origin": "本轮操作前副本",
+    "before": "56c393460e268e2d1c32478cb97ced886b35162c414530bd5d7488cd7eb78d9a",
+    "after": "ef74d76711eb475b80b4b0764be987af7db808b7ad036daf5eea6cf7f206f992"
+  },
+  {
+    "path": "docs/audits/assets-20261122/usage-current.json",
+    "origin": "本轮操作前副本",
+    "before": "f0b72b10282bade1c0d0eed0651645fdd75859d5d69ca14ed4aa2b1be0c7c4a7",
+    "after": "e330fc8131519ca3c741df48520749a44803db6e12ef88b74ac4f5d38fedb230"
+  },
+  {
+    "path": "docs/superpowers/plans/2026-11-22-final-site-execution.md",
+    "origin": "本轮操作前副本",
+    "before": "6975e0a7e4495e0ef65b26f27fbf634727f281f46c2ce742bed70659714df026",
+    "after": "48ee92e44e385d9380aab06da8cc1c398b781cadfe8800bab4515d64a35911ac"
+  },
+  {
+    "path": "integrations/vip-manager/frontend/src/app/dashboard.tsx",
+    "origin": "本轮操作前副本",
+    "before": "00e71b7fa2bb16b4e1860a1fc7ed9aaea2c2ad73e7d7bccbc8c5fda5f61d6ba8",
+    "after": "c68c34e6a86de9e1dd9fa3180c5cea6fc2938bb1a21fd023e39af025006105bc"
+  },
+  {
+    "path": "scripts/build-vip-manager.mjs",
+    "origin": "本轮操作前副本",
+    "before": "d56525594d74e1c7350069de30e2e1088feec685a53ea7f22786c99cbdd95858",
+    "after": "f18d5d78bcbd54fc058ede486edfffc7414fc09454ba75015f52ae327c874c1f"
+  },
+  {
+    "path": "src/WorldApp.jsx",
+    "origin": "本轮操作前副本",
+    "before": "874c062fde08229ac7bb1a25135409bb243956da8dd45e3915778f0a2d71a441",
+    "after": "9fbcfc427a1eb0064b319d173d9bc95027300820c476a131a15fbee7a2ca1eba"
+  },
+  {
+    "path": "src/layouts/World.astro",
+    "origin": "本轮操作前副本",
+    "before": "af8df46b2d3328a017c20dc19ebe6fd25c50ae22a74305ecfe577c17d0fad973",
+    "after": "217548704baaeed15415af8954e6b6faba686fc12ace49282d072eebd556c082"
+  },
+  {
+    "path": "src/pages/[...path].astro",
+    "origin": "本轮操作前副本",
+    "before": "87918fb598b4a48884a3969403b4c6027e38c2239d433c1920bd99027a32675f",
+    "after": "7ec3aea937030261740f300c22b9945440d25052922a1e019ecc35e4166ad3d0"
+  },
+  {
+    "path": "src/pages/sitemap.xml.ts",
+    "origin": "本轮操作前副本",
+    "before": "adeca8aee7b8d6e1f11e7de29bc6decb2e6c961af404a45540e8376ee6d64cc3",
+    "after": "186b078e89cee7f044a7dad4713847101f4a45cfa69ed9e1a322dbd99cb9b035"
+  },
+  {
+    "path": "src/site.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "d36220c783e4bd704bdd588b613c7bc150485afb3adad97e148b197854f440dc",
+    "after": "f0a142426a27c0c519198bada1ef0b18f727046549276dd2e40e0e63dae9b66a"
+  },
+  {
+    "path": "tests/artwork-direction.test.mjs",
+    "origin": "本轮操作前副本",
+    "before": "84050b8a3d2d3224f96c39534bc586488bab8b3edbb6216306fefd863f19371f",
+    "after": "4c3f84ba4a143dd0017823780728e09db839a416aec2a08d84b7dbc70332e0d5"
+  },
+  {
+    "path": "tests/assets-use.test.mjs",
+    "origin": "本轮操作前副本",
+    "before": "69f92754b7bb028a8dd127054defa3e7589f610d983feb960d706db9fc4a7e27",
+    "after": "8ff43c3dfa65fbff53c7f90e5e9d6314d38808b3b4abf924dd188f73a0685ef6"
+  },
+  {
+    "path": "tests/compiler-readiness.test.mjs",
+    "origin": "本轮操作前副本",
+    "before": "c9c911b4dc347156af8210fadecf19ae3f57311d11e2dbf38495ac7dfc0d8764",
+    "after": "31c3b93c157c3393856dc5f66e233a47a404e345650d4e4cd91f62cb9b0a7979"
+  },
+  {
+    "path": "worlds-site/content/autumn/site-guide-en.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "597f6e21bda6e8921781d8b52be075327f563c7b7b9b52f31b2719e340a2c7fb",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/autumn/site-guide.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "baf3c4d12f7f63d4730e6e4c70e1a2a465767d4e33da4faf2754e820d9df7fed",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/spring/site-guide-en.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "67f04e0c2ec8fb33090bc5e2bdd9f50f8ae238fa93c31f5d83bec6fb81c3a365",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/spring/site-guide.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "b83199af99fe23e678adefd27eb394ffac616e024f3ed871b8d82667fbfd48c5",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/summer/site-guide-en.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "d8eadb587bb7ff2d4adc4a01ddc01368d8f67ec8b2631c62bdd6fd4ced122191",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/summer/site-guide.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "928addefeb801cb01684cc93a31c4689694570468e285af49b6b8a946790d880",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/winter/site-guide-en.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "7878167cfbc22f433844715191b070f208762b46b5991dea3c825153ff786b86",
+    "after": null
+  },
+  {
+    "path": "worlds-site/content/winter/site-guide.md",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "cddc1dcb105a008ec0b2fa8436aa36fec9398426b41a49b7006d39511dd25231",
+    "after": null
+  },
+  {
+    "path": "worlds-site/public/media.json",
+    "origin": "本轮操作前副本",
+    "before": "594005cc3e6a4817a6ae847b497ff04d9852aac063a6258d0fec17d4af5d92bf",
+    "after": "30ff77121694f9ffd794b2d1e9c117db2c5a3a976b177d98239eb98ea7eaf820"
+  },
+  {
+    "path": "worlds-site/server/index.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "f87076bf007a56ef0218bc645059c7f82f706d28067ec9d2486962a061a90f29",
+    "after": "dc49c68264821b812383fc8cceb1d7f012937529ba371c2a23636e8a72c4b066"
+  },
+  {
+    "path": "worlds-site/src/App.jsx",
+    "origin": "本轮操作前副本",
+    "before": "a2f79ee5dd81173fb98c553e0e274e350e62cc2785cd5e88d3bdfefe97a41bb2",
+    "after": "f1ef4f2485dcbee7c68bac3c94bbfad7a12b85ea7e5316b60093a355df62d429"
+  },
+  {
+    "path": "worlds-site/src/AutumnFilm.jsx",
+    "origin": "本轮操作前副本",
+    "before": "31807a571f5cf80f1b596d81f6ca9445d5a9776166db9a1d071d39e1fc589917",
+    "after": "ca50a9bbb41a133a09ec24b3bdbc88b828d1b3864833bcec5e2c28b6d10d1fb9"
+  },
+  {
+    "path": "worlds-site/src/AutumnMoments.jsx",
+    "origin": "本轮操作前副本",
+    "before": "7272027fc766cd8485e56270c9cb6cc55119ed9d5354b9ce7322b37244c253aa",
+    "after": "d77b27f486bd62e603d96e09cd5e8f1a225fad6e31f4e1754ba32ccffb67acda"
+  },
+  {
+    "path": "worlds-site/src/AutumnSecret.jsx",
+    "origin": "本轮操作前副本",
+    "before": "bba4ad2754a8762862bf8e90544c0ae4733db1a6418b688ea42e70c5a3a42fe4",
+    "after": "66714745d332c43320acd70dae000f290590b684ab0ea20d6f3924f239c68603"
+  },
+  {
+    "path": "worlds-site/src/Homes.jsx",
+    "origin": "本轮操作前副本",
+    "before": "6a343cfb7ffd9c00611358802882ada67db78c97a3977319b67f18baf45544d3",
+    "after": "59c2c02655bbd15f2cd616c0f176ee898c2dfb47cd102f35436d980c30752208"
+  },
+  {
+    "path": "worlds-site/src/Knowledge.jsx",
+    "origin": "本轮操作前副本",
+    "before": "5cdbde31efb0b7a4eb929a44078c1ac4174b0e015b5bba509b140b699eb38e66",
+    "after": "8d8f57722c93c6acb94daa33b6b8f10c5d145e566b36569201243bc5d0b7501f"
+  },
+  {
+    "path": "worlds-site/src/Memberships.jsx",
+    "origin": "本轮操作前副本",
+    "before": "5a38c26442a4b83de3a0b30d364b7158161ed1d03a6d742838d7f55ce19686db",
+    "after": "eb9a09ec8e8cca43be5fe9fec43c590e02648794a598ed15c6aeceb8cedebd4f"
+  },
+  {
+    "path": "worlds-site/src/Pages.jsx",
+    "origin": "本轮操作前副本",
+    "before": "c6cd84dcc2802e0ff3cce96c5b3840373a0d53a6748c065ec8823bcc6b9e0633",
+    "after": "1231bc7c01e2c75d7ccdcff348323f2d699024e056dc84bd5f54e9c8da2d33c0"
+  },
+  {
+    "path": "worlds-site/src/SummerAtmosphere.jsx",
+    "origin": "本轮操作前副本",
+    "before": "e7b233eb514936318c5f4244dad098704ddf23decc997c3bad179d621d45c17d",
+    "after": "99bf39c23fc008cfcb3c88753c504ef6ede73c2b19a1bbc0d3c2c8aa1fbe3a39"
+  },
+  {
+    "path": "worlds-site/src/artwork-direction.css",
+    "origin": "本轮操作前副本",
+    "before": "003077b30beefd70fb5d571fbc5fc402a5e99b31f79ed96655b49f4668888e8d",
+    "after": "d686625c57834c2c09f976bbb40dd7569b4abd8a99db54afbbb449be7e0b35f4"
+  },
+  {
+    "path": "worlds-site/src/design-refinements.css",
+    "origin": "本轮操作前副本",
+    "before": "29f7497a1e63a4baeeb9b80b09eac8437ce3736ef959317b5dfdc5b055cae5d0",
+    "after": "8355258803ca4bd44b044865f87e435f72631da44621b7dafbb8b69143167f14"
+  },
+  {
+    "path": "worlds-site/src/domain.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "33d67eca3f719fc339a56e7d4ae9fabb0b185a76f572b4ce9f7f7ead093431f7",
+    "after": "54a411d77cd0808ebd786e1c2e6615df19dfe1beda6c9659b34c38805a07897d"
+  },
+  {
+    "path": "worlds-site/src/main.jsx",
+    "origin": "本轮操作前副本",
+    "before": "e788539cabf42d3b952e7fd85a3fba6222ecdc6b127bd46ac449dedce1840f87",
+    "after": "e5dbaa01e2d7fcb4f4c819698a8db7327620fd0c6e5f77eb5daf81e79ace22cf"
+  },
+  {
+    "path": "worlds-site/src/pages.css",
+    "origin": "本轮操作前副本",
+    "before": "5c47b87b46048eb91d5ca82fd47a512902be7ce9d93417c1dd658f5608fbf9fd",
+    "after": "c78c53979a03cd47a638aa8e5db1fa7a2fdcbff101e0844e3d99b21e7f90c7f8"
+  },
+  {
+    "path": "worlds-site/src/style.css",
+    "origin": "本轮操作前副本",
+    "before": "3f48bab1ffb9748fc0606ac8747c2d39aeeb042986bfa38449984d51e020864a",
+    "after": "dfcc1c09ebff84eccdf805da9547894a19e6e9e05d9e95dc7d7e1e697f9f54fd"
+  },
+  {
+    "path": "worlds-site/src/summer-atmosphere.css",
+    "origin": "本轮操作前副本",
+    "before": "4cfa4e7d710e77b3afcf06146af99f3c5308b41a0222ae927e65b686986dc808",
+    "after": "c1852616e1cc7f4d28cc75f37e12a3216269bab562330f17766de2132ad9b8ca"
+  },
+  {
+    "path": "worlds-site/src/ui.jsx",
+    "origin": "本轮操作前副本",
+    "before": "36349e029c3f5280165f4809260cb003c2a600c61ed1f448efe4519a1da0d9fa",
+    "after": "b9adf6d711d507dc4f7555464ddb354c4bf047f8520f206baf10d1991bfcf985"
+  },
+  {
+    "path": "worlds-site/tests/confirmed-rules.test.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "8d87b30daec6896956064f7a8b61742750de95f0ddfd86205d767fdfaeef1a1b",
+    "after": "61741c62cd74b42c8a311a4e457e29bad8e20f55a237d1d3fbb65079ece93012"
+  },
+  {
+    "path": "worlds-site/tests/design-routes.test.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "f12bf4291c71cc244bfdc075a93712de7a910da7ceecb490e9507b2bf0975526",
+    "after": "8187d4cfeea8c75f7a505f4cf05dbc06925f7f3fa8ffb5a973308b53baefa4eb"
+  },
+  {
+    "path": "worlds-site/tests/domain.test.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "97ca1945c2af5d4e4177ff37a6b192da41a969f93ef83679d522e53c06546fb5",
+    "after": "4395d8f1d6b5cc78bc40cfbda7140082e324e5ca5e430055fb0b94c329b7197f"
+  },
+  {
+    "path": "worlds-site/tests/world-functions.test.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": "389bf68e5fd3c3830e1e9db257986f6036ace3a43039561ff6ec796642451b6c",
+    "after": "23473d0a2b7e2c7e8cc69c0d35af9ff0389c921cbf8f7da0ac631627bc0dd4df"
+  },
+  {
+    "path": "从这里开始.md",
+    "origin": "本轮操作前副本",
+    "before": "261947e3cef99b5fc4a0c15f9706a722293c342be7438ada9384f4036dc8f5d5",
+    "after": "1db4bb8f613a6c8f6f3fb6ec4333e98086798a95020e7d72fbbf695d6852e2dd"
+  },
+  {
+    "path": "worlds-site/src/public-styles.css",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": null,
+    "after": "d09b8504313c953ff2391d415673e04ec76210a90747d156db45a3f78c7dd8fe"
+  },
+  {
+    "path": "src/route-policy.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": null,
+    "after": "a4980117748b94abe79e101742fad77f50da262a9243a5b90747e302bf547b1b"
+  },
+  {
+    "path": "tests/final-public-routes.test.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": null,
+    "after": "8b08fe23d192eb39ac6bd4bbe0cb589cc163140618adc82eb92304a9423ae6a7"
+  },
+  {
+    "path": "worlds-site/tests/retired-pages.test.mjs",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": null,
+    "after": "115f558f5b1a96022aebc603c50ef6d8fbde216b7edbd390d1e335979f07c0c0"
+  },
+  {
+    "path": "tests/fixtures/retired-pages.json",
+    "origin": "阶段0副本（承接上轮变更）",
+    "before": null,
+    "after": "ffa7c9cd2be58a82eb76219f82cf96e81638bb3bd089dfc8a95c37e20acdb61e"
+  }
+]

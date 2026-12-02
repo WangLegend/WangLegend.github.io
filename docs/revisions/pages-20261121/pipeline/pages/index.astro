@@ -1,0 +1,10 @@
+---
+import Reading from '../layouts/Reading.astro';
+import documents from '../generated/content.json';
+const posts = documents.filter(doc => doc.frontmatter.status === 'published');
+---
+<Reading title="手稿与文章" description="从一篇真实的帖子开始。">
+  <p class="eyebrow">写作 / 构建记录</p><h1>让文字有地方停留。</h1>
+  <p class="lede">从一篇手稿开始，把写下的内容，变成可以阅读的页面。</p>
+  <section class="post-list">{posts.map(post => <article><time>{post.frontmatter.date}</time><h2><a href={`/${post.documentId}/`}>{post.frontmatter.title}</a></h2><p>{post.frontmatter.description}</p><a href={`/${post.documentId}/`}>阅读文章 →</a></article>)}</section>
+</Reading>

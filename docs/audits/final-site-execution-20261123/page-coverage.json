@@ -1,0 +1,194 @@
+[
+  {
+    "route": "spring",
+    "overflow": false,
+    "robots": 0,
+    "text": "WELCOME TO LUXUN'S LITTLE WORLD\n\nLuXun\n\nstay curious, keep a little wonder.\n\n一些文字，一些想法，一些尚未收束的事物。\n\n点击或按住拖动，让色彩流动。\n订阅备忘录\n服务探针\n流光颜料\n静止画面\n© 2026 陆循 LuXun",
+    "title": "未闻花名 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "summer",
+    "overflow": false,
+    "robots": 0,
+    "text": "L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N\nL U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N\nL U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N\nL U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N L U X U N\nL U X U N L U X U N ",
+    "title": "夏日重现 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn",
+    "overflow": false,
+    "robots": 0,
+    "text": "SPECTRAL SCAN\nEXPOSURE / 01\nVISIBLE SPECTRUM\n原色 · 点击切换底片\n\nWRITING / KNOWLEDGE / A DIFFERENT EXPOSURE\n\n把折腾的过程，\n慢慢写下来。\n\n写下可以分享的文字，也留住属于自己的理解。\n\n进入博客 ↗\n私人知识库 ↗\n看看项目 ↗\n移动扫描 · 点击换片 · 触屏按住拖动",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "winter",
+    "overflow": false,
+    "robots": 0,
+    "text": "First Love\n陆循 / a world within\nFirst\nLove.\n\n如果遇见你，我的人生现在会是什么样子？\n\n有些光，留在记忆里。\n\n再往前一点。\n进入碎碎念\n向下，慢慢展开\n↓\n\n那些一直放在手边的东西。\n\n一些碎碎念\n01\n碎碎念\n\n一句话、一个瞬间，慢慢留在这里。\n\n02\n未命名空间\n\n在这里停留片刻。",
+    "title": "First Love — 陆循",
+    "width": 390
+  },
+  {
+    "route": "spring/archive",
+    "overflow": false,
+    "robots": 0,
+    "text": "返回首页",
+    "title": "未闻花名 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "summer/archive",
+    "overflow": false,
+    "robots": 0,
+    "text": "返回首页",
+    "title": "夏日重现 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/archive",
+    "overflow": false,
+    "robots": 0,
+    "text": "返回首页",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "winter/archive",
+    "overflow": false,
+    "robots": 0,
+    "text": "返回首页",
+    "title": "First Love — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/projects",
+    "overflow": false,
+    "robots": 0,
+    "text": "返回首页",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/articles",
+    "overflow": false,
+    "robots": 0,
+    "text": "ARTICLES\n\n文字与片刻\n全部标签 1\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\n全部分类\n网络与桌面工具\nRSS\n01\n2026-11-21\n全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Windows 主机路由\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\nSELECTED ENTRY\n全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Windows 主机路由\n\n从约 450 毫秒到 1–3 毫秒，问题出在隧道外面的路。记录适用条件、两端分工、逐步命令与恢复方法。\n\nWindows\nTailscale\nDeskflow\n全局代理\n路由\n键鼠共享\n\n分类 / 网络与桌面工具\n\n阅读全文\n2026-11-21\nZH",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/read/tailscale-deskflow-global-proxy",
+    "overflow": false,
+    "robots": 0,
+    "text": "WRITING / NOTEBOOK\n本篇目录\n全局代理开着，也能低延迟共享键鼠\n1. 先看清两台电脑怎么连接\n私有地址、网关和 NAT 各是什么？\n服务器由键鼠所在的位置决定\n2. 三层分工：键鼠、隧道、隧道外面的路\n一次鼠标移动实际上经过了什么？\nTUN、TURN 和全局代理不要混在一起\n为什么已经有 Tailscale，还会卡？\n“direct”为什么不等于“一定很快”？\n为什么给 10.20.30.40 加路由，而不是只给 100.x 加规则？\n为什么是 /32，而不是整个校园网段？\n3. 复现前，确认适用条件\n4. 第一步：记录参数和修改前的状态\n4.1 先填好自己的参数表\n4.2 打开正确权限的 PowerShell\n4.3 查询物理与虚拟地址\n4.4 留下可以撤销的基线\n5. 第二步：先让 Deskflow 通过 Tailscale 连上\n笔记本：服务器\n台式机：客户端\n6. 第三步：只在笔记本添加临时路由，先试效果\n7. 第四步：把验证有效的临时路由保存下来\n7.1 先检查：是否已经保存过？\n7.2 删除刚才亲自创建的临时活动项\n7.3 重新创建，同时写入活动和持久存储",
+    "title": "全局代理开着，也能低延迟共享键鼠：Tailscale、Deskflow 与 Windows 主机路由 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/knowledge",
+    "overflow": false,
+    "robots": 0,
+    "text": "BETWEEN THE CROWD AND THE QUIET\n\nPERSONAL KNOWLEDGE / INDEX\n\n把理解，\n慢慢留在这里。\n\n目录对外开放，正文默认私密；标记为公开的笔记可以直接阅读。\n\n—\n查找知识条目\n全部条目 1\n站点说明\n站点说明\n私密\n知识库维护说明\n知识库 · 维护\n维护知识库 →\n∅\n从目录里，选一篇笔记\n\n按真实问题整理分类、标签和关联笔记；在后台新建，正文默认私密。",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/friends",
+    "overflow": false,
+    "robots": 0,
+    "text": "FRIENDS\n\n友链\n\n怀明亦未寝\n\n11 个站点 · 按收录顺序\n\n申请友链\n01 ↗\nG\nGX404\n\ngx404.com\n\n02 ↗\nD\nDivergence\n\nwww.drleaves.icu\n\n03 ↗\n鸢\n鸢尾花 Iris\n\nsakuraovo.site\n\n04 ↗\nM\nMiao’s Blog\n\nnyachen.cn\n\n05 ↗\nS\nSuffine Hub\n\nwww.sufine.top\n\n06 ↗\n江\n江木源\n\njohnmuyuan.com\n\n07 ↗\nT\nTraveritas\n\ntraveritas.is-a.dev\n\n08 ↗\ni\nivean\n\nwww.ivean.com\n\n09 ↗\nS\nStackTao\n\nstacktao.cn\n\n10 ↗\nK\nKallka\n\nmy-website-kallka.vercel.app\n\n11 ↗\nl\nlife journal\n\nblog.eigentime.org\n\n继续向下，发现别处的文字。参考收录不代表双方已互链。",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "summer/photos",
+    "overflow": false,
+    "robots": 0,
+    "text": "夏日一隅\n画廊\n装饰画廊\n芙琳娜空间",
+    "title": "夏日重现 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/about",
+    "overflow": false,
+    "robots": 0,
+    "text": "ABOUT\n\n关于陆循\nHELLO, I'M\n陆循\nLu Xun\n\n欢迎来到我的一小片网络空间。\n\n这里有四个彼此独立的世界，留给文字、影像、相遇，以及日常使用的东西。你可以从右上角的符号，去另一个世界走走。",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/guide",
+    "overflow": false,
+    "robots": 0,
+    "text": "GUIDE\n\n站点使用说明\nCONTENTS\n01 / 入口\n02 / 阅读\n03 / 留言\n04 / 声音\nRSS ↗\n01\n入口\n\n右上角的符号连接四个世界，可以随意走走。\n\n未闻花名 ↗ 夏日重现 ↗ 只有我不存在的城市 ↗ First Love ↗\n02\n阅读\n\n文章支持目录、阅读进度、代码复制和正文图片预览。\n\n03\n留言\n\n每个世界有独立留言。回复和编辑凭证留在当前浏览器，清理浏览器数据后可能无法再修改原留言。\n\n04\n声音\n\n有配乐时可以播放、暂停、静音和调整音量。浏览器可能需要先点击页面才能播放。",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/credits",
+    "overflow": false,
+    "robots": 0,
+    "text": "CREDITS\n\n由衷致谢\nCONTENTS\n01 / 建造这个小站的工具\n02 / 视觉实验与许可\n03 / 字体\n04 / 配图与音乐\nRSS ↗\n01\n建造这个小站的工具\n\nReact ↗\nVite ↗\nMarked ↗\nDOMPurify ↗\nhighlight.js ↗\nKaTeX ↗\n\n02\n视觉实验与许可\n\n流体交互参考 PavelDoGreat 的 WebGL Fluid Simulation（MIT）。原始来源与许可随项目保留。\n\nWebGL Fluid Simulation ↗ · 查看保留的 MIT 许可\n\n03\n字体\n\nGoogle Sans Code ↗ 用于等宽标签，正文采用系统字体回退；字体加载以实际运行环境为准。\n\n04\n配图与音乐\n\n配图和音乐来自站长本次提供的素材。文件名称保留在清单中；原作者与授权信息尚未完整提供，不将这些素材声明为本站原创。\n\n查看素材清单 ↗",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "spring/memberships",
+    "overflow": false,
+    "robots": 0,
+    "text": "",
+    "title": "未闻花名 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "spring/monitor",
+    "overflow": false,
+    "robots": 0,
+    "text": "MONITOR\n\n服务探针\n\n服务器的私人状态入口。\n\n这是站长的私人面板\n\n监测配置与主机信息仅在登录后读取。\n\n管理员登录",
+    "title": "未闻花名 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "winter/notes",
+    "overflow": false,
+    "robots": 0,
+    "text": "NOTES\n\n日子，慢慢写\n全部标签 0\nRSS\n∅\n这一页还很安静\n\n已发布的内容会按照日期出现在这里。",
+    "title": "First Love — 陆循",
+    "width": 390
+  },
+  {
+    "route": "spring/guestbook",
+    "overflow": false,
+    "robots": 0,
+    "text": "GUESTBOOK\n\n留下一点回声\n\n这里只保存这个世界的留言。路过也好，久坐也好。\n\n写给风的信，在花间停一停。\n\nWRITE A LITTLE NOTE\n风会替你送到\n称呼\n想说的话\n0 / 5000\n投递留言\n\n草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。\n\n回声 0\n未闻花名\n∅\n第一句话，留给你\n\n这个世界的信箱还是空的。",
+    "title": "未闻花名 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "summer/guestbook",
+    "overflow": false,
+    "robots": 0,
+    "text": "GUESTBOOK\n\n留下一点回声\n\n这里只保存这个世界的留言。路过也好，久坐也好。\n\nRECEIVED / LETTER POST\n回声 0\n夏日重现\n∅\n第一句话，留给你\n\n这个世界的信箱还是空的。\n\nPOST\nLETTERS\n寄一封来信\n称呼\n想说的话\n0 / 5000\n投递留言\n\n草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。",
+    "title": "夏日重现 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "autumn/guestbook",
+    "overflow": false,
+    "robots": 0,
+    "text": "GUESTBOOK\n\n留下一点回声\n\n这里只保存这个世界的留言。路过也好，久坐也好。\n\nMARGINALIA\n这一册的回声\n0\n\n条留言，保存在这一册。\n\n翻到空白页 ↓\nRSS ↗\n回声 0\n只有我不存在的城市\n∅\n第一句话，留给你\n\n这个世界的信箱还是空的。\n\nWRITE A LITTLE NOTE\n写在这一页边上\n称呼\n想说的话\n0 / 5000\n投递留言\n\n草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。",
+    "title": "只有我不存在的城市 — 陆循",
+    "width": 390
+  },
+  {
+    "route": "winter/guestbook",
+    "overflow": false,
+    "robots": 0,
+    "text": "GUESTBOOK\n\n留下一点回声\n\n这里只保存这个世界的留言。路过也好，久坐也好。\n\nWRITE A LITTLE NOTE\n在雪地留下一行字\n称呼\n想说的话\n0 / 5000\n投递留言\n\n草稿仅保存在当前浏览器。编辑凭证也保存在本机；清除浏览器数据后将失去编辑权限。\n\n回声 0\nFirst Love\n∅\n第一句话，留给你\n\n这个世界的信箱还是空的。",
+    "title": "First Love — 陆循",
+    "width": 390
+  }
+]

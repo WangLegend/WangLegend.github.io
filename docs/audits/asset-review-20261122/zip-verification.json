@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-22T04:39:19.3876143Z",
+  "packages": [
+    {
+      "path": "E:\\个站\\.maintenance\\exports\\LuXun-完整私密维护包-2026-11-22_12-37-59.zip",
+      "kind": "private",
+      "bytes": 171975321,
+      "checksumsMatch": true,
+      "sha256": "15c22dfb416fc51b12fb580f2cba1c3b56c0f5b243090cd0be2fe59a348848eb",
+      "archiveFiles": 1027,
+      "verifiedFiles": 1026
+    },
+    {
+      "path": "E:\\个站\\.maintenance\\exports\\LuXun-公开网页-2026-11-22_12-38-13.zip",
+      "kind": "public",
+      "bytes": 31784019,
+      "checksumsMatch": true,
+      "sha256": "17d497e85a8f059d5df1c5015f5fa0f26e3536ec4656300832d9adfa3d4ead95",
+      "archiveFiles": 189,
+      "verifiedFiles": 189
+    }
+  ],
+  "privateDatabaseCopiedForIntegrityCheck": true
+}

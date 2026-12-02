@@ -1,0 +1,30 @@
+{
+  "desktop": {
+    "parent": {
+      "frameTop": -303,
+      "height": 816
+    },
+    "dialog": {
+      "background": "rgb(255, 255, 255)",
+      "bottom": 1103,
+      "height": 784,
+      "top": 319,
+      "viewHeight": "816px",
+      "viewTop": "303px"
+    },
+    "saved": true
+  },
+  "mobile": {
+    "parent": {
+      "frameTop": -1466,
+      "height": 844,
+      "overflow": false
+    },
+    "dialog": {
+      "background": "rgb(255, 255, 255)",
+      "bottom": 2294,
+      "top": 1482
+    },
+    "saved": true
+  }
+}

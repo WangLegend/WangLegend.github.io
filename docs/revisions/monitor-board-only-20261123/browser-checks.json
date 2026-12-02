@@ -1,0 +1,17 @@
+{
+  "mobile": {
+    "bodyHeight": 1575,
+    "cardBackground": "rgba(244, 245, 247, 0.9)",
+    "clientHeight": 1577,
+    "hasEmbed": true,
+    "rootBackground": "rgba(0, 0, 0, 0)",
+    "scrollHeight": 1577
+  },
+  "standaloneUnchanged": true,
+  "desktop": {
+    "bodyHeight": 1588,
+    "clientHeight": 1591,
+    "embedded": true,
+    "scrollHeight": 1591
+  }
+}

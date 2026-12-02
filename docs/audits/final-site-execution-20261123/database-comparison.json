@@ -1,0 +1,118 @@
+[
+  {
+    "name": "site.sqlite",
+    "baseline": {
+      "integrity": "ok",
+      "tables": {
+        "kv": {
+          "rows": 1,
+          "sha256": "5d481ffad31e6bad905b93a401f8b37813e14d2fabdf3c1295f1fa61504e1951"
+        }
+      }
+    },
+    "current": {
+      "integrity": "ok",
+      "tables": {
+        "kv": {
+          "rows": 1,
+          "sha256": "5d481ffad31e6bad905b93a401f8b37813e14d2fabdf3c1295f1fa61504e1951"
+        }
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "name": "vip-manager.sqlite",
+    "baseline": {
+      "integrity": "ok",
+      "tables": {
+        "automatic_renewal_events": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "email_notification_deliveries": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "email_test_attempts": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "login_attempts": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sessions": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscription_billing_facts": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscription_preferences": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscription_renewal_logs": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscriptions": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "users": {
+          "rows": 1,
+          "sha256": "207d7f4340c3650139c0bd3cea6657b870f1d030c5369deeee35ffdcbd6b2b14"
+        }
+      }
+    },
+    "current": {
+      "integrity": "ok",
+      "tables": {
+        "automatic_renewal_events": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "email_notification_deliveries": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "email_test_attempts": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "login_attempts": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sessions": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscription_billing_facts": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscription_preferences": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscription_renewal_logs": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "subscriptions": {
+          "rows": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "users": {
+          "rows": 1,
+          "sha256": "207d7f4340c3650139c0bd3cea6657b870f1d030c5369deeee35ffdcbd6b2b14"
+        }
+      }
+    },
+    "unchanged": true
+  }
+]

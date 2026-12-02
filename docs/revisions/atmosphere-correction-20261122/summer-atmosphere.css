@@ -1,0 +1,17 @@
+/* Two quiet spaces. Images form the setting, with no catalogue or photo grid. */
+.world-summer .page-photos{width:100%;max-width:none;margin:0;padding:0}
+.summer-atmosphere{--scene-ink:#f7f3eb;--scene-muted:#f7f3ebbd;--scene-line:#ffffff42;--scene-shade:#101e28;position:relative;isolation:isolate;min-height:calc(100svh - 64px);overflow:hidden;background:var(--scene-shade);color:var(--scene-ink)}
+.atmosphere-backdrops,.atmosphere-backdrop,.atmosphere-shade{position:absolute;inset:0}
+.atmosphere-backdrop{opacity:0;transform:scale(1.035);transition:opacity 1s ease,transform 1.6s ease}
+.atmosphere-backdrop.active{opacity:1;transform:scale(1)}
+.atmosphere-backdrop img{width:100%;height:100%;object-fit:cover;object-position:center}
+.atmosphere-shade{background:linear-gradient(180deg,#101e2810 0%,#101e2800 30%,#101e2870 78%,#101e28bd 100%);pointer-events:none}
+.atmosphere-heading{position:absolute;left:7%;bottom:17%;z-index:1;text-shadow:0 2px 24px #07151c80;pointer-events:none}
+.atmosphere-heading>span{font-size:12px;color:var(--scene-muted)}
+.atmosphere-heading h1{font:clamp(40px,5.3vw,76px)/1.3 var(--serif);margin:14px 0 0;letter-spacing:.08em;overflow-wrap:break-word}
+.atmosphere-switch{position:absolute;right:7%;bottom:9%;z-index:2;display:flex;align-items:center;gap:24px}
+.atmosphere-switch button{padding:12px 0;border-bottom:1px solid transparent;color:var(--scene-muted);font-size:12px;transition:color .25s,border-color .25s}
+.atmosphere-switch button.active,.atmosphere-switch button:hover{color:var(--scene-ink);border-color:var(--scene-line)}
+.atmosphere-switch button:focus-visible{outline:2px solid var(--scene-ink);outline-offset:6px}
+@media(max-width:760px){.summer-atmosphere{min-height:calc(100svh - 64px)}.atmosphere-heading{left:25px;bottom:22%}.atmosphere-heading h1{font-size:42px}.atmosphere-switch{left:25px;right:auto;bottom:11%;gap:24px}.atmosphere-switch button{min-height:44px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.atmosphere-backdrop,.atmosphere-switch button{transition:none;transform:none}}

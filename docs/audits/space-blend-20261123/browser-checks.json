@@ -1,0 +1,172 @@
+[
+  {
+    "route": "spring/archive",
+    "background": "rgb(36, 54, 73)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 1180,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 7%, rgb(0, 0, 0) 93%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 9%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#243649",
+    "shadow": "none",
+    "width": 1280
+  },
+  {
+    "route": "summer/archive",
+    "background": "rgb(16, 83, 97)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 1180,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 7%, rgb(0, 0, 0) 93%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 9%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#105361",
+    "shadow": "none",
+    "width": 1280
+  },
+  {
+    "route": "autumn/archive",
+    "background": "rgb(97, 76, 68)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 1180,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 7%, rgb(0, 0, 0) 93%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 9%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#614c44",
+    "shadow": "none",
+    "width": 1280
+  },
+  {
+    "route": "autumn/projects",
+    "background": "rgb(97, 76, 68)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 1180,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 7%, rgb(0, 0, 0) 93%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 9%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#614c44",
+    "shadow": "none",
+    "width": 1280
+  },
+  {
+    "route": "winter/archive",
+    "background": "rgb(21, 35, 54)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 1180,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 7%, rgb(0, 0, 0) 93%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 9%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#152336",
+    "shadow": "none",
+    "width": 1280
+  },
+  {
+    "route": "spring/archive",
+    "background": "rgb(36, 54, 73)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 374.390625,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 6%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 8%, rgb(0, 0, 0) 91%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#243649",
+    "shadow": "none",
+    "width": 390
+  },
+  {
+    "route": "summer/archive",
+    "background": "rgb(16, 83, 97)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 374.390625,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 6%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 8%, rgb(0, 0, 0) 91%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#105361",
+    "shadow": "none",
+    "width": 390
+  },
+  {
+    "route": "autumn/archive",
+    "background": "rgb(97, 76, 68)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 374.390625,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 6%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 8%, rgb(0, 0, 0) 91%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#614c44",
+    "shadow": "none",
+    "width": 390
+  },
+  {
+    "route": "autumn/projects",
+    "background": "rgb(97, 76, 68)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 374.390625,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 6%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 8%, rgb(0, 0, 0) 91%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#614c44",
+    "shadow": "none",
+    "width": 390
+  },
+  {
+    "route": "winter/archive",
+    "background": "rgb(21, 35, 54)",
+    "border": "0px",
+    "composite": "intersect, intersect",
+    "imageWidth": 374.390625,
+    "loaded": true,
+    "mask": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(0, 0, 0) 6%, rgb(0, 0, 0) 94%, rgba(0, 0, 0, 0)), linear-gradient(rgba(0, 0, 0, 0), rgb(0, 0, 0) 8%, rgb(0, 0, 0) 91%, rgba(0, 0, 0, 0))",
+    "overflow": false,
+    "padding": "0px",
+    "returnLinks": [
+      "返回首页"
+    ],
+    "sampledBackground": "#152336",
+    "shadow": "none",
+    "width": 390
+  }
+]

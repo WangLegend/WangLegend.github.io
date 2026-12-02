@@ -1,0 +1,6 @@
+/* The surrounding canvas follows the integrated spring illustration. Cards retain the selected theme. */
+:root[data-site-integrated]{--background:var(--site-backdrop)}
+:root[data-site-integrated] body,:root[data-site-integrated] .app-shell{background:var(--site-backdrop)}
+:root[data-site-integrated] .brand h1,:root[data-site-integrated] .section-caption,:root[data-site-integrated] .section-caption .muted,:root[data-site-integrated] .page-footer{color:var(--site-ink)}
+
+.membership-price small.record-price-label, .row-amount small.record-price-label { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,rm} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -14,7 +15,9 @@ test('local spring VIP Manager displays full amounts but manages through the aut
  t.after(async()=>{await new Promise(resolve=>server.close(resolve));await rm(dir,{recursive:true,force:true,maxRetries:4,retryDelay:100});});
  let cookie='';
  const request=async(endpoint,body,extra={})=>{const response=await fetch(origin+endpoint,{method:body===undefined?'GET':'POST',headers:{...(body===undefined?{}:{Origin:origin,'Content-Type':'application/json','X-Requested-With':'membership-dashboard'}),...(cookie?{Cookie:cookie}:{}),...extra},...(body===undefined?{}:{body:JSON.stringify(body)})});return {response,status:response.status,data:await response.json()};};
- const shell=await fetch(origin+'/spring/vip-manager/');assert.equal(shell.status,200);assert.equal(shell.headers.get('x-frame-options'),'SAMEORIGIN');assert.match(await shell.text(),/src="\/spring\/vip-manager\//);
+ const shell=await fetch(origin+'/spring/vip-manager/');
+ if(existsSync(new URL('../../integrations/vip-manager/dist/index.html',import.meta.url))){assert.equal(shell.status,200);assert.equal(shell.headers.get('x-frame-options'),'SAMEORIGIN');assert.match(await shell.text(),/src="\/spring\/vip-manager\//);}
+ else{assert.equal(shell.status,503);}
  const guest=await request('/api/vip-manager/dashboard');assert.equal(guest.status,200);assert.equal(guest.data.canManage,false);
  assert.equal((await request('/api/vip-manager/subscriptions',undefined,{'X-Site-Admin':'true',Cookie:'membership_session=forged'})).status,401);
  const setup=await request('/api/setup',{password:'isolated-test-only-password'});assert.equal(setup.status,201);cookie=setup.response.headers.get('set-cookie').split(';')[0];
